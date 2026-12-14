@@ -19,14 +19,14 @@ class Array
   # an array. This is used in tandem with the before and after
   # methods of the {Insertion} class.
   #
-  # @example Places an item before another
-  #   [1, 2, 3].place(4).before(3) # => [1, 2, 4, 3]
   # @example Places an item after another
   #   [:a, :b, :c].place(:x).after(:a) # => [:a, :x, :b, :c]
+  # @example Places an item before another
+  #   [1, 2, 3].place(4).before(3) # => [1, 2, 4, 3]
   # @param values [Array] value to insert
   # @return [Insertion] an insertion object to
-  # @see Insertion#before
   # @see Insertion#after
+  # @see Insertion#before
   #
   # source://yard//lib/yard/core_ext/array.rb#15
   def place(*values); end
@@ -177,7 +177,7 @@ class Gem::SourceIndex
   # source://yard//lib/yard/rubygems/backports/source_index.rb#143
   def latest_specs(include_prerelease = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/rubygems/backports/source_index.rb#248
+  # source://yard//lib/yard/rubygems/backports/source_index.rb#251
   def length; end
 
   # Reconstruct the source index from the specifications in +spec_dirs+.
@@ -283,50 +283,50 @@ class Gem::SourceIndex
   end
 end
 
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#17
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#35
 class IRB::SLex
   # @return [SLex] a new instance of SLex
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#25
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#43
   def initialize; end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#60
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#78
   def create(token, preproc = T.unsafe(nil), postproc = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#29
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#47
   def def_rule(token, preproc = T.unsafe(nil), postproc = T.unsafe(nil), &block); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#36
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#54
   def def_rules(*tokens, &block); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#77
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#95
   def inspect; end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#64
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#82
   def match(token); end
 
   # need a check?
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#51
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#69
   def postproc(token); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#45
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#63
   def preproc(token, proc); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#56
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#74
   def search(token); end
 end
 
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#18
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#36
 IRB::SLex::DOUT = T.let(T.unsafe(nil), IRB::Notifier::CompositeNotifier)
 
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#20
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#38
 IRB::SLex::D_DEBUG = T.let(T.unsafe(nil), IRB::Notifier::LeveledNotifier)
 
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#21
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#39
 IRB::SLex::D_DETAIL = T.let(T.unsafe(nil), IRB::Notifier::LeveledNotifier)
 
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#19
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#37
 IRB::SLex::D_WARN = T.let(T.unsafe(nil), IRB::Notifier::LeveledNotifier)
 
 # ----------------------------------------------------------------------
@@ -335,17 +335,17 @@ IRB::SLex::D_WARN = T.let(T.unsafe(nil), IRB::Notifier::LeveledNotifier)
 #
 # ----------------------------------------------------------------------
 #
-# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#86
+# source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#104
 class IRB::SLex::Node
   # if postproc is nil, this node is an abstract node.
   # if postproc is non-nil, this node is a real node.
   #
   # @return [Node] a new instance of Node
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#89
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#107
   def initialize(preproc = T.unsafe(nil), postproc = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#113
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#131
   def create_subnode(chrs, preproc = T.unsafe(nil), postproc = T.unsafe(nil)); end
 
   # chrs: String
@@ -353,37 +353,37 @@ class IRB::SLex::Node
   #       io must have getc()/ungetc(); and ungetc() must be
   #       able to be called arbitrary number of times.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#161
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#179
   def match(chrs, op = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#198
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#216
   def match_io(io, op = T.unsafe(nil)); end
 
   # Returns the value of attribute postproc.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#96
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#114
   def postproc; end
 
   # Sets the attribute postproc
   #
   # @param value the value to set the attribute postproc to.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#96
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#114
   def postproc=(_arg0); end
 
   # Returns the value of attribute preproc.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#95
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#113
   def preproc; end
 
   # Sets the attribute preproc
   #
   # @param value the value to set the attribute preproc to.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#95
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#113
   def preproc=(_arg0); end
 
-  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#98
+  # source://yard//lib/yard/parser/ruby/legacy/irb/slex.rb#116
   def search(chrs, opt = T.unsafe(nil)); end
 end
 
@@ -410,8 +410,8 @@ class Insertion
   #
   # @example If subsections are ignored
   #   Insertion.new([1, [2], 3], :X).after(1) # => [1, [2], :X, 3]
-  # @param val [Object] the object the value will be inserted after
   # @param recursive [Boolean] look inside sublists
+  # @param val [Object] the object the value will be inserted after
   #
   # source://yard//lib/yard/core_ext/insertion.rb#30
   def after(val, recursive = T.unsafe(nil)); end
@@ -425,8 +425,8 @@ class Insertion
 
   # Inserts the value before +val+
   #
-  # @param val [Object] the object the value will be inserted before
   # @param recursive [Boolean] look inside sublists
+  # @param val [Object] the object the value will be inserted before
   #
   # source://yard//lib/yard/core_ext/insertion.rb#22
   def before(val, recursive = T.unsafe(nil)); end
@@ -442,11 +442,11 @@ class Insertion
 
   # This method performs the actual insertion
   #
-  # @param val [Object] the value to insert
+  # @param list [Array] the list to place objects into
+  # @param recursive [Boolean] look inside sublists
   # @param rel [Fixnum] the relative index (0 or 1) of where the object
   #   should be placed
-  # @param recursive [Boolean] look inside sublists
-  # @param list [Array] the list to place objects into
+  # @param val [Object] the value to insert
   #
   # source://yard//lib/yard/core_ext/insertion.rb#49
   def insertion(val, rel, recursive = T.unsafe(nil), list = T.unsafe(nil)); end
@@ -545,7 +545,7 @@ class SymbolHash < ::Hash
   # @param key [#to_sym] the key to test
   # @return [Boolean] whether the key exists
   #
-  # source://yard//lib/yard/core_ext/symbol_hash.rb#59
+  # source://yard//lib/yard/core_ext/symbol_hash.rb#60
   def has_key?(key); end
 
   # Tests if a symbolized key exists
@@ -570,7 +570,7 @@ class SymbolHash < ::Hash
   # @param hash [Hash] the hash object to copy the values from
   # @return [SymbolHash] self
   #
-  # source://yard//lib/yard/core_ext/symbol_hash.rb#67
+  # source://yard//lib/yard/core_ext/symbol_hash.rb#68
   def merge!(hash); end
 
   # Updates the object with the contents of another Hash object.
@@ -599,12 +599,7 @@ end
 # source://yard//lib/yard.rb#2
 module YARD
   class << self
-    # Loads gems that match the name 'yard-*' (recommended) or 'yard_*' except
-    # those listed in +~/.yard/ignored_plugins+. This is called immediately
-    # after YARD is loaded to allow plugin support.
-    #
     # @deprecated Use {Config.load_plugins}
-    # @return [Boolean] true if all plugins loaded successfully, false otherwise.
     #
     # source://yard//lib/yard.rb#31
     def load_plugins; end
@@ -699,9 +694,9 @@ class YARD::CLI::Command
 
   # Parses the option and gracefully handles invalid switches
   #
-  # @param opts [OptionParser] the option parser object
   # @param args [Array<String>] the arguments passed from input. This
   #   array will be modified.
+  # @param opts [OptionParser] the option parser object
   # @return [void]
   # @since 0.6.0
   #
@@ -944,84 +939,90 @@ end
 #
 # @since 0.6.0
 #
-# source://yard//lib/yard/cli/diff.rb#11
+# source://yard//lib/yard/cli/diff.rb#12
 class YARD::CLI::Diff < ::YARD::CLI::Command
   # @return [Diff] a new instance of Diff
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#12
+  # source://yard//lib/yard/cli/diff.rb#13
   def initialize; end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#24
+  # source://yard//lib/yard/cli/diff.rb#25
   def description; end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#28
+  # source://yard//lib/yard/cli/diff.rb#29
   def run(*args); end
 
   private
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#83
+  # source://yard//lib/yard/cli/diff.rb#84
   def added_objects(registry1, registry2); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#78
+  # source://yard//lib/yard/cli/diff.rb#79
   def all_objects; end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#233
+  # source://yard//lib/yard/cli/diff.rb#253
   def cleanup(gemfile); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#175
+  # source://yard//lib/yard/cli/diff.rb#180
   def expand_and_parse(gemfile, io); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#187
-  def expand_gem(gemfile, io); end
+  # source://yard//lib/yard/cli/diff.rb#194
+  def expand_gem(io, tmpdir); end
+
+  # @raise [Gem::Package::PathError]
+  # @since 0.6.0
+  #
+  # source://yard//lib/yard/cli/diff.rb#227
+  def gem_entry_path(root, name); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#181
+  # source://yard//lib/yard/cli/diff.rb#188
   def generate_yardoc(dir); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#118
+  # source://yard//lib/yard/cli/diff.rb#123
   def load_gem_data(gemfile); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#102
+  # source://yard//lib/yard/cli/diff.rb#103
   def load_git_commit(commit); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#87
+  # source://yard//lib/yard/cli/diff.rb#88
   def modified_objects(registry1, registry2); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#239
+  # source://yard//lib/yard/cli/diff.rb#259
   def optparse(*args); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#98
+  # source://yard//lib/yard/cli/diff.rb#99
   def removed_objects(registry1, registry2); end
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/cli/diff.rb#225
+  # source://yard//lib/yard/cli/diff.rb#245
   def require_rubygems; end
 end
 
@@ -1214,10 +1215,10 @@ class YARD::CLI::GraphOptions < ::YARD::Templates::TemplateOptions
 
   # @return [:dot] the default output format
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/graph.rb#7
   def format; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/graph.rb#7
   def format=(_arg0); end
 
   # @return [Boolean] whether to list the full class diagram
@@ -1439,10 +1440,10 @@ class YARD::CLI::Server < ::YARD::CLI::Command
   # source://yard//lib/yard/cli/server.rb#76
   def add_libraries(args); end
 
-  # @param library [String] The library name.
   # @param dir [String, nil] The argument provided on the CLI after the
   #   library name. Is supposed to point to either a project directory
   #   with a Yard options file, or a yardoc db.
+  # @param library [String] The library name.
   # @return [LibraryVersion, nil]
   # @since 0.6.0
   #
@@ -1509,10 +1510,10 @@ class YARD::CLI::Stats < ::YARD::CLI::Yardoc
   # Prints a statistic to standard out. This method is optimized for
   # getting Integer values, though it allows any data to be printed.
   #
-  # @param name [String] the statistic name
   # @param data [Integer, String] the numeric (or any) data representing
   #   the statistic. If +data+ is an Integer, it should represent the
   #   total objects of a type.
+  # @param name [String] the statistic name
   # @param undoc [Integer, nil] number of undocumented objects for the type
   # @return [void]
   # @since 0.6.0
@@ -1718,10 +1719,10 @@ class YARD::CLI::YRI < ::YARD::CLI::Command
   # Tries to load the object with name. If successful, caches the object
   # with the cache_path
   #
-  # @param name [String] the object path
   # @param cache_path [String] the location of the yardoc
   #   db containing the object to cache for future lookups.
   #   No caching is done if this is nil.
+  # @param name [String] the object path
   # @return [void]
   #
   # source://yard//lib/yard/cli/yri.rb#143
@@ -2046,8 +2047,8 @@ class YARD::CLI::Yardoc < ::YARD::CLI::YardoptsCommand
   # source://yard//lib/yard/cli/yardoc.rb#389
   def copy_assets; end
 
-  # @param file [String] the filename to validate
   # @param check_exists [Boolean] whether the file should exist on disk
+  # @param file [String] the filename to validate
   # @return [Boolean] whether the file is allowed to be used
   # @since 0.2.1
   #
@@ -2079,10 +2080,10 @@ class YARD::CLI::Yardoc < ::YARD::CLI::YardoptsCommand
   # Parses the file arguments into Ruby files and extra files, which are
   # separated by a '-' element.
   #
-  # @example Parses a set of Ruby source files
-  #   parse_files %w(file1 file2 file3)
   # @example Parses a set of Ruby files with a separator and extra files
   #   parse_files %w(file1 file2 - extrafile1 extrafile2)
+  # @example Parses a set of Ruby source files
+  #   parse_files %w(file1 file2 file3)
   # @param files [Array<String>] the list of files to parse
   # @return [void]
   # @since 0.2.1
@@ -2154,18 +2155,18 @@ class YARD::CLI::YardocOptions < ::YARD::Templates::TemplateOptions
 
   # @return [Array<CodeObjects::ExtraFileObject>] the list of extra files rendered along with objects
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#11
   def files; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#11
   def files=(_arg0); end
 
   # @return [Symbol] the default output format (:html).
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#24
   def format; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#24
   def format=(_arg0); end
 
   # @return [Numeric] An index value for rendering sequentially related templates
@@ -2215,10 +2216,10 @@ class YARD::CLI::YardocOptions < ::YARD::Templates::TemplateOptions
   # @return [Boolean] whether the data should be rendered in a single page,
   #   if the template supports it.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#28
   def onefile; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#28
   def onefile=(_arg0); end
 
   # @return [CodeObjects::ExtraFileObject] the README file object rendered
@@ -2236,26 +2237,26 @@ class YARD::CLI::YardocOptions < ::YARD::Templates::TemplateOptions
   # @return [Serializers::Base] the default serializer for generating output
   #   to disk.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#21
   def serializer; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#21
   def serializer=(_arg0); end
 
   # @return [String] the default title appended to each generated page
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#14
   def title; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#14
   def title=(_arg0); end
 
   # @return [Verifier] the default verifier object to filter queries
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#17
   def verifier; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/cli/yardoc.rb#17
   def verifier=(_arg0); end
 end
 
@@ -2449,11 +2450,11 @@ YARD::CodeObjects::BUILTIN_MODULES = T.let(T.unsafe(nil), Array)
 #   subclass that implements {#path}, {#sep} or {#type}. You might also
 #   need to register custom separators if {#sep} uses alternate separator
 #   tokens.
-# @see Registry
-# @see #path
 # @see #[]=
-# @see NamespaceObject
+# @see #path
 # @see NamespaceMapper.register_separator
+# @see NamespaceObject
+# @see Registry
 #
 # source://yard//lib/yard/code_objects/base.rb#133
 class YARD::CodeObjects::Base
@@ -2464,10 +2465,10 @@ class YARD::CodeObjects::Base
   # @example Create class Z inside namespace X::Y
   #   CodeObjects::Base.new(P("X::Y"), :Z) # or
   #   CodeObjects::Base.new(Registry.root, "X::Y")
-  # @param namespace [NamespaceObject] the namespace the object belongs in,
+  # @param name [Symbol, String] the name (or complex path) of the object.
+  # @param namespace [NamespaceObject, :root, nil] the namespace the object belongs in,
   #   {Registry.root} or :root should be provided if it is associated with
   #   the top level namespace.
-  # @param name [Symbol, String] the name (or complex path) of the object.
   # @return [Base] the newly created object
   # @yield [self] a block to perform any extra initialization on the object
   # @yieldparam self [Base] the newly initialized code object
@@ -2481,7 +2482,7 @@ class YARD::CodeObjects::Base
   #   the paths are equal
   # @return [Boolean] whether or not the objects are considered the same
   #
-  # source://yard//lib/yard/code_objects/base.rb#323
+  # source://yard//lib/yard/code_objects/base.rb#330
   def ==(other); end
 
   # Accesses a custom attribute on the object
@@ -2507,10 +2508,10 @@ class YARD::CodeObjects::Base
   # By convention, '<stdin>' should be used to associate code that comes form standard input.
   #
   # @param file [String] the filename ('<stdin>' for standard input)
-  # @param line [Fixnum, nil] the line number where the object lies in the file
   # @param has_comments [Boolean] whether or not the definition has comments associated. This
   #   will allow {#file} to return the definition where the comments were made instead
   #   of any empty definitions that might have been parsed before (module namespaces for instance).
+  # @param line [Fixnum, nil] the line number where the object lies in the file
   # @raise [ArgumentError]
   #
   # source://yard//lib/yard/code_objects/base.rb#290
@@ -2529,7 +2530,7 @@ class YARD::CodeObjects::Base
   # @return [Docstring] the documentation string
   # @since 0.8.4
   #
-  # source://yard//lib/yard/code_objects/base.rb#166
+  # source://yard//lib/yard/code_objects/base.rb#164
   def base_docstring; end
 
   # Copies all data in this object to another code object, except for
@@ -2588,7 +2589,7 @@ class YARD::CodeObjects::Base
   #   the paths are equal
   # @return [Boolean] whether or not the objects are considered the same
   #
-  # source://yard//lib/yard/code_objects/base.rb#323
+  # source://yard//lib/yard/code_objects/base.rb#331
   def eql?(other); end
 
   # Tests if another object is equal to this, including a proxy
@@ -2713,7 +2714,7 @@ class YARD::CodeObjects::Base
   #
   # @return [NamespaceObject] the namespace object
   #
-  # source://yard//lib/yard/code_objects/base.rb#142
+  # source://yard//lib/yard/code_objects/base.rb#543
   def parent; end
 
   # Sets the namespace the object is defined in.
@@ -2722,7 +2723,7 @@ class YARD::CodeObjects::Base
   #   for {Registry.root}). If obj is nil, the object is unregistered
   #   from the Registry.
   #
-  # source://yard//lib/yard/code_objects/base.rb#522
+  # source://yard//lib/yard/code_objects/base.rb#544
   def parent=(obj); end
 
   # Represents the unique path of the object. The default implementation
@@ -2848,7 +2849,7 @@ class YARD::CodeObjects::Base
   # @return [String] the unique path of the object
   # @see #sep
   #
-  # source://yard//lib/yard/code_objects/base.rb#453
+  # source://yard//lib/yard/code_objects/base.rb#460
   def to_s; end
 
   # Default type is the lowercase class name without the "Object" suffix.
@@ -2866,7 +2867,7 @@ class YARD::CodeObjects::Base
 
   # @return [Symbol] the visibility of an object (:public, :private, :protected)
   #
-  # source://yard//lib/yard/code_objects/base.rb#183
+  # source://yard//lib/yard/code_objects/base.rb#181
   def visibility=(v); end
 
   protected
@@ -3051,7 +3052,7 @@ class YARD::CodeObjects::CodeObjectList < ::Array
   # @param value [Base] a code object to add
   # @return [CodeObjectList] self
   #
-  # source://yard//lib/yard/code_objects/base.rb#19
+  # source://yard//lib/yard/code_objects/base.rb#28
   def <<(value); end
 
   # Adds a new value to the list
@@ -3118,9 +3119,9 @@ end
 class YARD::CodeObjects::ExtraFileObject
   # Creates a new extra file object.
   #
-  # @param filename [String] the location on disk of the file
   # @param contents [String] the file contents. If not set, the contents
   #   will be read from disk using the +filename+.
+  # @param filename [String] the location on disk of the file
   # @return [ExtraFileObject] a new instance of ExtraFileObject
   #
   # source://yard//lib/yard/code_objects/extra_file_object.rb#18
@@ -3145,10 +3146,10 @@ class YARD::CodeObjects::ExtraFileObject
   # source://yard//lib/yard/code_objects/extra_file_object.rb#44
   def contents=(contents); end
 
-  # source://yard//lib/yard/code_objects/extra_file_object.rb#64
+  # source://yard//lib/yard/code_objects/extra_file_object.rb#68
   def eql?(other); end
 
-  # source://yard//lib/yard/code_objects/extra_file_object.rb#64
+  # source://yard//lib/yard/code_objects/extra_file_object.rb#69
   def equal?(other); end
 
   # Returns the value of attribute filename.
@@ -3195,13 +3196,13 @@ class YARD::CodeObjects::ExtraFileObject
 
   # Returns the value of attribute name.
   #
-  # source://yard//lib/yard/code_objects/extra_file_object.rb#10
+  # source://yard//lib/yard/code_objects/extra_file_object.rb#28
   def path; end
 
   # source://yard//lib/yard/code_objects/extra_file_object.rb#35
   def title; end
 
-  # source://yard//lib/yard/code_objects/extra_file_object.rb#57
+  # source://yard//lib/yard/code_objects/extra_file_object.rb#60
   def to_s; end
 
   # source://yard//lib/yard/code_objects/extra_file_object.rb#62
@@ -3277,11 +3278,11 @@ class YARD::CodeObjects::MacroObject < ::YARD::CodeObjects::Base
   # @example Expanding a Macro
   #   macro.expand(%w(property foo bar), 'property :foo, :bar', '') #=>
   #   "...macro data interpolating this line of code..."
+  # @param block_source [String] the source passed in the block of the method
+  #   call, if there is a block.
   # @param call_params [Array<String>] a list of tokens that are passed
   #   to the method call
   # @param full_source [String] the full method call (not including the block)
-  # @param block_source [String] the source passed in the block of the method
-  #   call, if there is a block.
   # @see expand
   #
   # source://yard//lib/yard/code_objects/macro_object.rb#166
@@ -3324,13 +3325,13 @@ class YARD::CodeObjects::MacroObject < ::YARD::CodeObjects::Base
     # the docstring first. Equivalent to calling {find_or_create} and {apply_macro}
     # on the new macro object.
     #
-    # @param docstring [Docstring] the docstring to create a macro out of
-    # @param call_params [Array<String>] the method name and parameters
-    #   to the method call. These arguments will fill $0-N
-    # @param full_source [String] the full source line (excluding block)
-    #   interpolated as $*
     # @param block_source [String] Currently unused. Will support
     #   interpolating the block data as a variable.
+    # @param call_params [Array<String>] the method name and parameters
+    #   to the method call. These arguments will fill $0-N
+    # @param docstring [Docstring] the docstring to create a macro out of
+    # @param full_source [String] the full source line (excluding block)
+    #   interpolated as $*
     # @return [String] the expanded macro data
     # @see find_or_create
     #
@@ -3341,13 +3342,13 @@ class YARD::CodeObjects::MacroObject < ::YARD::CodeObjects::Base
     # docstring and appending any extra local docstring data that was in
     # the original +docstring+ object.
     #
-    # @param macro [MacroObject] the macro object
+    # @param block_source [String] Currently unused. Will support
+    #   interpolating the block data as a variable.
     # @param call_params [Array<String>] the method name and parameters
     #   to the method call. These arguments will fill $0-N
     # @param full_source [String] the full source line (excluding block)
     #   interpolated as $*
-    # @param block_source [String] Currently unused. Will support
-    #   interpolating the block data as a variable.
+    # @param macro [MacroObject] the macro object
     # @return [String] the expanded macro data
     #
     # source://yard//lib/yard/code_objects/macro_object.rb#135
@@ -3355,8 +3356,8 @@ class YARD::CodeObjects::MacroObject < ::YARD::CodeObjects::Base
 
     # Creates a new macro and fills in the relevant properties.
     #
-    # @param macro_name [String] the name of the macro, must be unique.
     # @param data [String] the data the macro should expand when re-used
+    # @param macro_name [String] the name of the macro, must be unique.
     # @param method_object [CodeObjects::Base] an object to attach this
     #   macro to. If supplied, {#attached?} will be true
     # @return [MacroObject] the newly created object
@@ -3381,7 +3382,7 @@ class YARD::CodeObjects::MacroObject < ::YARD::CodeObjects::Base
     # @return [nil] if the +data+ has no macro tag or if the macro is
     #   not new and no macro by the macro name is found.
     #
-    # source://yard//lib/yard/code_objects/macro_object.rb#70
+    # source://yard//lib/yard/code_objects/macro_object.rb#73
     def create_docstring(macro_name, data, method_object = T.unsafe(nil)); end
 
     # Expands +macro_data+ using the interpolation parameters.
@@ -3442,8 +3443,8 @@ class YARD::CodeObjects::MethodObject < ::YARD::CodeObjects::Base
   # method in +:class+ scope, but also creates a new (empty) method
   # as a private +:instance+ method on the same class or module.
   #
-  # @param namespace [NamespaceObject] the namespace
   # @param name [String, Symbol] the method name
+  # @param namespace [NamespaceObject, :root, nil] the namespace
   # @param scope [Symbol] +:instance+, +:class+, or +:module+
   # @return [MethodObject] a new instance of MethodObject
   #
@@ -3519,10 +3520,10 @@ class YARD::CodeObjects::MethodObject < ::YARD::CodeObjects::Base
 
   # Returns the name of the object.
   #
-  # @example The name of an instance method (with prefix)
-  #   an_instance_method.name(true) # => "#mymethod"
   # @example The name of a class method (with prefix)
   #   a_class_method.name(true) # => "mymethod"
+  # @example The name of an instance method (with prefix)
+  #   an_instance_method.name(true) # => "#mymethod"
   # @param prefix [Boolean] whether or not to show the prefix
   # @return [String] returns {#sep} + +name+ for an instance method if
   #   prefix is true
@@ -3615,7 +3616,7 @@ class YARD::CodeObjects::ModuleObject < ::YARD::CodeObjects::NamespaceObject
   # @return [Array<NamespaceObject>] a list of namespace objects
   #
   # source://yard//lib/yard/code_objects/module_object.rb#12
-  def inheritance_tree(include_mods = T.unsafe(nil)); end
+  def inheritance_tree(include_mods = T.unsafe(nil), visited = T.unsafe(nil)); end
 end
 
 # Regular expression to match namespaces (const A or complex path A::B)
@@ -3781,10 +3782,10 @@ class YARD::CodeObjects::NamespaceObject < ::YARD::CodeObjects::Base
   # source://yard//lib/yard/code_objects/namespace_object.rb#56
   def initialize(namespace, name, *args, &block); end
 
-  # A hash containing two keys, :class and :instance, each containing
-  # a hash of objects and their alias names.
+  # Maps alias method objects to the names of the methods they alias.
+  # Class and instance aliases share this hash; each key records its scope.
   #
-  # @return [Hash] a list of methods
+  # @return [Hash{MethodObject => Symbol}] alias methods mapped to their target names
   #
   # source://yard//lib/yard/code_objects/namespace_object.rb#44
   def aliases; end
@@ -3852,14 +3853,14 @@ class YARD::CodeObjects::NamespaceObject < ::YARD::CodeObjects::Base
   # @param opts [Hash] a customizable set of options
   # @return [Array<ConstantObject>] a list of constant objects
   #
-  # source://yard//lib/yard/code_objects/namespace_object.rb#164
+  # source://yard//lib/yard/code_objects/namespace_object.rb#166
   def constants(opts = T.unsafe(nil)); end
 
   # Returns class variables defined in this namespace.
   #
   # @return [Array<ClassVariableObject>] a list of class variable objects
   #
-  # source://yard//lib/yard/code_objects/namespace_object.rb#186
+  # source://yard//lib/yard/code_objects/namespace_object.rb#188
   def cvars; end
 
   # @return [Array<String>] a list of ordered group names inside the namespace
@@ -3878,7 +3879,7 @@ class YARD::CodeObjects::NamespaceObject < ::YARD::CodeObjects::Base
   #
   # @return [Array<ConstantObject>] a list of constant objects
   #
-  # source://yard//lib/yard/code_objects/namespace_object.rb#172
+  # source://yard//lib/yard/code_objects/namespace_object.rb#174
   def included_constants; end
 
   # Returns methods included from any mixins that match the attributes
@@ -3930,7 +3931,7 @@ class YARD::CodeObjects::NamespaceObject < ::YARD::CodeObjects::Base
   #   return mixins for. If this is empty, all scopes will be returned.
   # @return [Array<ModuleObject>] a list of mixins
   #
-  # source://yard//lib/yard/code_objects/namespace_object.rb#194
+  # source://yard//lib/yard/code_objects/namespace_object.rb#196
   def mixins(*scopes); end
 end
 
@@ -3949,8 +3950,8 @@ YARD::CodeObjects::PROXY_MATCH = T.let(T.unsafe(nil), Regexp)
 #   # When the String class is parsed this method will
 #   # begin to act like the String ClassObject.
 #   Proxy.new(mymoduleobj, "String")
-# @see Registry.resolve
 # @see ProxyMethodError
+# @see Registry.resolve
 #
 # source://yard//lib/yard/code_objects/proxy.rb#24
 class YARD::CodeObjects::Proxy
@@ -3964,17 +3965,17 @@ class YARD::CodeObjects::Proxy
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#118
+  # source://yard//lib/yard/code_objects/proxy.rb#130
   def <=>(other); end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#127
+  # source://yard//lib/yard/code_objects/proxy.rb#146
   def ==(other); end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#113
+  # source://yard//lib/yard/code_objects/proxy.rb#125
   def ===(other); end
 
   # Returns the class name of the object the proxy is mimicking, if
@@ -3982,46 +3983,46 @@ class YARD::CodeObjects::Proxy
   #
   # @return [Class] the resolved object's class or +Proxy+
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#142
+  # source://yard//lib/yard/code_objects/proxy.rb#154
   def class; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#127
+  # source://yard//lib/yard/code_objects/proxy.rb#139
   def equal?(other); end
 
   # @return [Integer] the object's hash value (for equality checking)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#137
+  # source://yard//lib/yard/code_objects/proxy.rb#149
   def hash; end
 
   # Returns a text representation of the Proxy
   #
   # @return [String] the object's #inspect method or P(OBJECTPATH)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#91
+  # source://yard//lib/yard/code_objects/proxy.rb#103
   def inspect; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#161
+  # source://yard//lib/yard/code_objects/proxy.rb#173
   def instance_of?(klass); end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#108
+  # source://yard//lib/yard/code_objects/proxy.rb#120
   def is_a?(klass); end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#166
+  # source://yard//lib/yard/code_objects/proxy.rb#178
   def kind_of?(klass); end
 
   # Dispatches the method to the resolved object.
   #
   # @raise [ProxyMethodError] if the proxy cannot find the real object
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#178
+  # source://yard//lib/yard/code_objects/proxy.rb#190
   def method_missing(meth, *args, &block); end
 
   # The name of the object
@@ -4032,7 +4033,7 @@ class YARD::CodeObjects::Proxy
   # @return [String] if prefix is true, prefix + the name as a String.
   #   This must be implemented by the subclass.
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#85
+  # source://yard//lib/yard/code_objects/proxy.rb#97
   def name(prefix = T.unsafe(nil)); end
 
   # Returns the value of attribute namespace.
@@ -4042,7 +4043,7 @@ class YARD::CodeObjects::Proxy
 
   # Returns the value of attribute namespace.
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#27
+  # source://yard//lib/yard/code_objects/proxy.rb#28
   def parent; end
 
   # If the proxy resolves to an object, returns its path, otherwise
@@ -4051,19 +4052,19 @@ class YARD::CodeObjects::Proxy
   # @return [String] the assumed path of the proxy (or the real path
   #   of the resolved object)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#100
+  # source://yard//lib/yard/code_objects/proxy.rb#112
   def path; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#171
+  # source://yard//lib/yard/code_objects/proxy.rb#183
   def respond_to?(meth, include_private = T.unsafe(nil)); end
 
   # This class is never a root object
   #
   # @return [Boolean]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#200
+  # source://yard//lib/yard/code_objects/proxy.rb#212
   def root?; end
 
   # If the proxy resolves to an object, returns its path, otherwise
@@ -4072,7 +4073,7 @@ class YARD::CodeObjects::Proxy
   # @return [String] the assumed path of the proxy (or the real path
   #   of the resolved object)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#100
+  # source://yard//lib/yard/code_objects/proxy.rb#117
   def title; end
 
   # If the proxy resolves to an object, returns its path, otherwise
@@ -4081,7 +4082,7 @@ class YARD::CodeObjects::Proxy
   # @return [String] the assumed path of the proxy (or the real path
   #   of the resolved object)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#100
+  # source://yard//lib/yard/code_objects/proxy.rb#115
   def to_s; end
 
   # If the proxy resolves to an object, returns its path, otherwise
@@ -4090,7 +4091,7 @@ class YARD::CodeObjects::Proxy
   # @return [String] the assumed path of the proxy (or the real path
   #   of the resolved object)
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#100
+  # source://yard//lib/yard/code_objects/proxy.rb#116
   def to_str; end
 
   # Returns the type of the proxy. If it cannot be resolved at the
@@ -4100,7 +4101,7 @@ class YARD::CodeObjects::Proxy
   # @return [Symbol] the Proxy's type
   # @see #type=
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#151
+  # source://yard//lib/yard/code_objects/proxy.rb#163
   def type; end
 
   # Allows a parser to infer the type of the proxy by its path.
@@ -4108,17 +4109,17 @@ class YARD::CodeObjects::Proxy
   # @param type [#to_sym] the proxy's inferred type
   # @return [void]
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#158
+  # source://yard//lib/yard/code_objects/proxy.rb#170
   def type=(type); end
 
   private
 
-  # source://yard//lib/yard/code_objects/proxy.rb#228
+  # source://yard//lib/yard/code_objects/proxy.rb#240
   def proxy_path; end
 
-  # @note this method fixes a bug in 1.9.2: http://gist.github.com/437136
+  # @note this method fixes a bug in 1.9.2: https://gist.github.com/437136
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#205
+  # source://yard//lib/yard/code_objects/proxy.rb#217
   def to_ary; end
 
   # Attempts to find the object that this unresolved object
@@ -4127,7 +4128,7 @@ class YARD::CodeObjects::Proxy
   #
   # @return [Base, nil] the registered code object or nil
   #
-  # source://yard//lib/yard/code_objects/proxy.rb#212
+  # source://yard//lib/yard/code_objects/proxy.rb#224
   def to_obj; end
 
   class << self
@@ -4495,7 +4496,7 @@ class YARD::Docstring < ::String
   #
   # @param content [String] the raw comments to be parsed
   #
-  # source://yard//lib/yard/docstring.rb#132
+  # source://yard//lib/yard/docstring.rb#144
   def all=(content, parse = T.unsafe(nil)); end
 
   # Returns true if the docstring has no content that is visible to a template.
@@ -4703,14 +4704,14 @@ class YARD::Docstring < ::String
     # a {DocstringParser}. This method is called by +DocstringParser+
     # when creating the new docstring object.
     #
-    # @param text [String] the textual portion of the docstring
-    # @param tags [Array<Tags::Tag>] the list of tag objects in the docstring
     # @param object [CodeObjects::Base, nil] the object associated with the
     #   docstring. May be nil.
     # @param raw_data [String] the complete docstring, including all
     #   original formatting and any unparsed tags/directives.
     # @param ref_object [CodeObjects::Base, nil] a reference object used for
     #   the base set of documentation / tag information.
+    # @param tags [Array<Tags::Tag>] the list of tag objects in the docstring
+    # @param text [String] the textual portion of the docstring
     #
     # source://yard//lib/yard/docstring.rb#77
     def new!(text, tags = T.unsafe(nil), object = T.unsafe(nil), raw_data = T.unsafe(nil), ref_object = T.unsafe(nil)); end
@@ -4748,8 +4749,6 @@ YARD::Docstring::META_MATCH = T.let(T.unsafe(nil), Regexp)
 # subclass. This allows developers to change the way docstrings are
 # parsed, allowing for completely different docstring syntaxes.
 #
-# @example Creating a Docstring with a DocstringParser
-#   DocstringParser.new.parse("text here").to_docstring
 # @example Creating a Custom DocstringParser
 #   # Parses docstrings backwards!
 #   class ReverseDocstringParser
@@ -4760,6 +4759,8 @@ YARD::Docstring::META_MATCH = T.let(T.unsafe(nil), Regexp)
 #
 #   # Set the parser as default when parsing
 #   YARD::Docstring.default_parser = ReverseDocstringParser
+# @example Creating a Docstring with a DocstringParser
+#   DocstringParser.new.parse("text here").to_docstring
 # @see #parse_content
 # @since 0.8.0
 #
@@ -4794,8 +4795,8 @@ class YARD::DocstringParser
   #
   # To add an already created tag object, append it to {#tags}.
   #
-  # @param tag_name [String] the tag name
   # @param tag_buf [String] the text attached to the tag with newlines removed.
+  # @param tag_name [String] the tag name
   # @return [Tags::Tag, Tags::RefTag] a tag
   # @since 0.8.0
   #
@@ -4867,12 +4868,12 @@ class YARD::DocstringParser
   # Parses all content and returns itself.
   #
   # @param content [String] the docstring text to parse
-  # @param object [CodeObjects::Base] the object that the docstring
-  #   is attached to. Will be passed to directives to act on
-  #   this object.
   # @param handler [Handlers::Base, nil] the handler object that is
   #   parsing this object. May be nil if this parser is not being
   #   called from a {Parser::SourceParser} context.
+  # @param object [CodeObjects::Base] the object that the docstring
+  #   is attached to. Will be passed to directives to act on
+  #   this object.
   # @return [self] the parser object. To get the docstring,
   #   call {#to_docstring}.
   # @see #to_docstring
@@ -5200,22 +5201,22 @@ module YARD::Handlers; end
 #
 # @abstract Subclass this class to provide a handler for YARD to use
 #   during the processing phase.
+# @see #namespace
+# @see #owner
+# @see #parse_block
+# @see #register
 # @see CodeObjects::Base
 # @see CodeObjects::NamespaceObject
 # @see handles
-# @see #namespace
-# @see #owner
-# @see #register
-# @see #parse_block
 #
-# source://yard//lib/yard/handlers/base.rb#149
+# source://yard//lib/yard/handlers/base.rb#156
 class YARD::Handlers::Base
   include ::YARD::CodeObjects
   include ::YARD::Parser
 
   # @return [Base] a new instance of Base
   #
-  # source://yard//lib/yard/handlers/base.rb#276
+  # source://yard//lib/yard/handlers/base.rb#283
   def initialize(source_parser, stmt); end
 
   # Aborts a handler by raising {Handlers::HandlerAborted}.
@@ -5225,7 +5226,7 @@ class YARD::Handlers::Base
   # @raise [Handlers::HandlerAborted]
   # @since 0.8.4
   #
-  # source://yard//lib/yard/handlers/base.rb#355
+  # source://yard//lib/yard/handlers/base.rb#362
   def abort!; end
 
   # @abstract Implement this method to return the parameters in a method call
@@ -5234,7 +5235,7 @@ class YARD::Handlers::Base
   # @raise [NotImplementedError]
   # @return [Array<String>] a list of argument names
   #
-  # source://yard//lib/yard/handlers/base.rb#581
+  # source://yard//lib/yard/handlers/base.rb#610
   def call_params; end
 
   # @abstract Implement this method to return the method being called in
@@ -5244,7 +5245,7 @@ class YARD::Handlers::Base
   # @return [String] the method name being called
   # @return [nil] if the statement is not a method call
   #
-  # source://yard//lib/yard/handlers/base.rb#590
+  # source://yard//lib/yard/handlers/base.rb#619
   def caller_method; end
 
   # Ensures that a specific +object+ has been parsed and loaded into the
@@ -5253,55 +5254,57 @@ class YARD::Handlers::Base
   # in a file that has not been handled).
   #
   # Calling this method defers the handler until all other files have been
-  # processed. If the object gets resolved, the rest of the handler continues,
-  # otherwise an exception is raised.
+  # processed, at which point the handler is processed again from the
+  # beginning (see {Processor#process}). If the object cannot be
+  # resolved once all files have been processed, an exception is raised.
   #
   # @example Adding a mixin to the String class programmatically
   #   ensure_loaded! P('String')
   #   # "String" is now guaranteed to be loaded
   #   P('String').mixins << P('MyMixin')
+  # @param max_retries [Integer] deprecated and ignored. The handler is
+  #   deferred until +object+ is resolved or no more objects can be resolved.
   # @param object [Proxy, CodeObjects::Base] the object to resolve.
-  # @param max_retries [Integer] the number of times to defer the handler
-  #   before raising a +NamespaceMissingError+.
-  # @raise [NamespaceMissingError] if the object is not resolved within
-  #   +max_retries+ attempts, this exception is raised and the handler
-  #   finishes processing.
+  # @raise [HandlerDeferred] if the handler was deferred. This exception
+  #   is silenced by the {Processor}.
+  # @raise [NamespaceMissingError] if the object cannot be resolved, this
+  #   exception is raised and the handler finishes processing.
   #
-  # source://yard//lib/yard/handlers/base.rb#561
+  # source://yard//lib/yard/handlers/base.rb#592
   def ensure_loaded!(object, max_retries = T.unsafe(nil)); end
 
   # Returns the value of attribute extra_state.
   #
-  # source://yard//lib/yard/handlers/base.rb#348
+  # source://yard//lib/yard/handlers/base.rb#340
   def extra_state; end
 
   # Returns the value of attribute globals.
   #
-  # source://yard//lib/yard/handlers/base.rb#347
+  # source://yard//lib/yard/handlers/base.rb#337
   def globals; end
 
   # Returns the value of attribute namespace.
   #
-  # source://yard//lib/yard/handlers/base.rb#341
+  # source://yard//lib/yard/handlers/base.rb#328
   def namespace; end
 
   # Sets the attribute namespace
   #
   # @param value the value to set the attribute namespace to.
   #
-  # source://yard//lib/yard/handlers/base.rb#342
+  # source://yard//lib/yard/handlers/base.rb#328
   def namespace=(v); end
 
   # Returns the value of attribute owner.
   #
-  # source://yard//lib/yard/handlers/base.rb#339
+  # source://yard//lib/yard/handlers/base.rb#325
   def owner; end
 
   # Sets the attribute owner
   #
   # @param value the value to set the attribute owner to.
   #
-  # source://yard//lib/yard/handlers/base.rb#340
+  # source://yard//lib/yard/handlers/base.rb#325
   def owner=(v); end
 
   # Parses the semantic "block" contained in the statement node.
@@ -5309,13 +5312,13 @@ class YARD::Handlers::Base
   # @abstract Subclasses should call {Processor#process parser.process}
   # @raise [NotImplementedError]
   #
-  # source://yard//lib/yard/handlers/base.rb#304
+  # source://yard//lib/yard/handlers/base.rb#311
   def parse_block(*_arg0); end
 
   # @return [Processor] the processor object that manages all global state
   #   during handling.
   #
-  # source://yard//lib/yard/handlers/base.rb#310
+  # source://yard//lib/yard/handlers/base.rb#317
   def parser; end
 
   # The main handler method called by the parser on a statement
@@ -5330,10 +5333,10 @@ class YARD::Handlers::Base
   #   attributes. It is not necessary to return any objects and in
   #   some cases you may want to explicitly avoid the returning of
   #   any objects for post-processing by the register method.
-  # @see handles
   # @see #register
+  # @see handles
   #
-  # source://yard//lib/yard/handlers/base.rb#297
+  # source://yard//lib/yard/handlers/base.rb#304
   def process; end
 
   # Executes a given block with specific state values for {#owner},
@@ -5345,7 +5348,7 @@ class YARD::Handlers::Base
   # @param opts [Hash] a customizable set of options
   # @yield a block to execute with the given state values.
   #
-  # source://yard//lib/yard/handlers/base.rb#370
+  # source://yard//lib/yard/handlers/base.rb#377
   def push_state(opts = T.unsafe(nil)); end
 
   # Do some post processing on a list of code objects.
@@ -5357,7 +5360,7 @@ class YARD::Handlers::Base
   # @param objects [Array<CodeObjects::Base>] the list of objects to post-process.
   # @return [CodeObjects::Base, Array<CodeObjects::Base>] returns whatever is passed in, for chainability.
   #
-  # source://yard//lib/yard/handlers/base.rb#407
+  # source://yard//lib/yard/handlers/base.rb#414
   def register(*objects); end
 
   # Registers any docstring found for the object and expands macros
@@ -5366,7 +5369,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#450
+  # source://yard//lib/yard/handlers/base.rb#457
   def register_docstring(object, docstring = T.unsafe(nil), stmt = T.unsafe(nil)); end
 
   # Registers the object as dynamic if the object is defined inside
@@ -5376,7 +5379,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#537
+  # source://yard//lib/yard/handlers/base.rb#566
   def register_dynamic(object); end
 
   # Ensures that the object's namespace is loaded before attaching it
@@ -5386,7 +5389,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#429
+  # source://yard//lib/yard/handlers/base.rb#436
   def register_ensure_loaded(object); end
 
   # Registers the file/line of the declaration with the object
@@ -5395,7 +5398,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#441
+  # source://yard//lib/yard/handlers/base.rb#448
   def register_file_info(object, file = T.unsafe(nil), line = T.unsafe(nil), comments = T.unsafe(nil)); end
 
   # Registers the object as being inside a specific group
@@ -5404,7 +5407,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#473
+  # source://yard//lib/yard/handlers/base.rb#492
   def register_group(object, group = T.unsafe(nil)); end
 
   # Registers the same method information on the module function, if
@@ -5414,14 +5417,14 @@ class YARD::Handlers::Base
   #   to copy data for
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#523
+  # source://yard//lib/yard/handlers/base.rb#552
   def register_module_function(object); end
 
   # @param object [CodeObjects::Base] the object to register
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#499
+  # source://yard//lib/yard/handlers/base.rb#518
   def register_source(object, source = T.unsafe(nil), type = T.unsafe(nil)); end
 
   # Registers any transitive tags from the namespace on the object
@@ -5430,7 +5433,7 @@ class YARD::Handlers::Base
   # @return [void]
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#487
+  # source://yard//lib/yard/handlers/base.rb#506
   def register_transitive_tags(object); end
 
   # Registers visibility on a method object. If the object does not
@@ -5440,38 +5443,38 @@ class YARD::Handlers::Base
   # @param visibility [Symbol] the visibility to set on the object
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/base.rb#511
+  # source://yard//lib/yard/handlers/base.rb#530
   def register_visibility(object, visibility = T.unsafe(nil)); end
 
   # Returns the value of attribute scope.
   #
-  # source://yard//lib/yard/handlers/base.rb#345
+  # source://yard//lib/yard/handlers/base.rb#334
   def scope; end
 
   # Sets the attribute scope
   #
   # @param value the value to set the attribute scope to.
   #
-  # source://yard//lib/yard/handlers/base.rb#346
+  # source://yard//lib/yard/handlers/base.rb#334
   def scope=(v); end
 
   # @return [Object] the statement object currently being processed. Usually
   #   refers to one semantic language statement, though the strict definition
   #   depends on the parser used.
   #
-  # source://yard//lib/yard/handlers/base.rb#315
+  # source://yard//lib/yard/handlers/base.rb#322
   def statement; end
 
   # Returns the value of attribute visibility.
   #
-  # source://yard//lib/yard/handlers/base.rb#343
+  # source://yard//lib/yard/handlers/base.rb#331
   def visibility; end
 
   # Sets the attribute visibility
   #
   # @param value the value to set the attribute visibility to.
   #
-  # source://yard//lib/yard/handlers/base.rb#344
+  # source://yard//lib/yard/handlers/base.rb#331
   def visibility=(v); end
 
   class << self
@@ -5479,13 +5482,13 @@ class YARD::Handlers::Base
     #
     # @return [void]
     #
-    # source://yard//lib/yard/handlers/base.rb#159
+    # source://yard//lib/yard/handlers/base.rb#166
     def clear_subclasses; end
 
     # @return [Array] a list of matchers for the handler object.
     # @see handles?
     #
-    # source://yard//lib/yard/handlers/base.rb#211
+    # source://yard//lib/yard/handlers/base.rb#218
     def handlers; end
 
     # Declares the statement type which will be processed
@@ -5505,7 +5508,7 @@ class YARD::Handlers::Base
     #   token matches match only the first token of the
     #   statement.
     #
-    # source://yard//lib/yard/handlers/base.rb#192
+    # source://yard//lib/yard/handlers/base.rb#199
     def handles(*matches); end
 
     # This class is implemented by {Ruby::Base} and {Ruby::Legacy::Base}.
@@ -5519,7 +5522,7 @@ class YARD::Handlers::Base
     # @return [Boolean] whether or not this handler object should process
     #   the given statement
     #
-    # source://yard//lib/yard/handlers/base.rb#205
+    # source://yard//lib/yard/handlers/base.rb#212
     def handles?(statement); end
 
     # Declares that a handler should only be called when inside a filename
@@ -5529,19 +5532,19 @@ class YARD::Handlers::Base
     # @return [void]
     # @since 0.6.2
     #
-    # source://yard//lib/yard/handlers/base.rb#235
+    # source://yard//lib/yard/handlers/base.rb#242
     def in_file(filename); end
 
     # @private
     #
-    # source://yard//lib/yard/handlers/base.rb#169
+    # source://yard//lib/yard/handlers/base.rb#176
     def inherited(subclass); end
 
     # @return [Boolean] whether the filename matches the declared file
     #   match for a handler. If no file match is specified, returns true.
     # @since 0.6.2
     #
-    # source://yard//lib/yard/handlers/base.rb#242
+    # source://yard//lib/yard/handlers/base.rb#249
     def matches_file?(filename); end
 
     # Declares that the handler should only be called when inside a
@@ -5549,13 +5552,13 @@ class YARD::Handlers::Base
     #
     # @return [void]
     #
-    # source://yard//lib/yard/handlers/base.rb#219
+    # source://yard//lib/yard/handlers/base.rb#226
     def namespace_only; end
 
     # @return [Boolean] whether the handler should only be processed inside
     #   a namespace.
     #
-    # source://yard//lib/yard/handlers/base.rb#225
+    # source://yard//lib/yard/handlers/base.rb#232
     def namespace_only?; end
 
     # Generates a +process+ method, equivalent to +def process; ... end+.
@@ -5567,14 +5570,14 @@ class YARD::Handlers::Base
     # @see #process
     # @since 0.5.4
     #
-    # source://yard//lib/yard/handlers/base.rb#269
+    # source://yard//lib/yard/handlers/base.rb#276
     def process(&block); end
 
     # Returns all registered handler subclasses.
     #
     # @return [Array<Base>] a list of handlers
     #
-    # source://yard//lib/yard/handlers/base.rb#165
+    # source://yard//lib/yard/handlers/base.rb#172
     def subclasses; end
   end
 end
@@ -5583,7 +5586,7 @@ end
 #
 # @since 0.8.0
 #
-# source://yard//lib/yard/autoload.rb#74
+# source://yard//lib/yard/autoload.rb#86
 module YARD::Handlers::C; end
 
 # @since 0.8.0
@@ -5626,7 +5629,7 @@ class YARD::Handlers::C::Base < ::YARD::Handlers::Base
 
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/c/base.rb#94
+  # source://yard//lib/yard/handlers/c/base.rb#83
   def namespaces; end
 
   # @since 0.8.0
@@ -5636,17 +5639,17 @@ class YARD::Handlers::C::Base < ::YARD::Handlers::Base
 
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/c/base.rb#104
+  # source://yard//lib/yard/handlers/c/base.rb#93
   def parse_block(opts = T.unsafe(nil)); end
 
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/c/base.rb#113
+  # source://yard//lib/yard/handlers/c/base.rb#102
   def process_file(file, object); end
 
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/c/base.rb#98
+  # source://yard//lib/yard/handlers/c/base.rb#87
   def processed_files; end
 
   # @since 0.8.0
@@ -5678,7 +5681,7 @@ class YARD::Handlers::C::Base < ::YARD::Handlers::Base
 
   # @since 0.8.0
   #
-  # source://yard//lib/yard/handlers/c/base.rb#158
+  # source://yard//lib/yard/handlers/c/base.rb#147
   def remove_var_prefix(var); end
 
   class << self
@@ -5699,7 +5702,7 @@ end
 #
 # @since 0.8.0
 #
-# source://yard//lib/yard/handlers/c/base.rb#131
+# source://yard//lib/yard/handlers/c/base.rb#120
 YARD::Handlers::C::Base::ERROR_CLASS_NAMES = T.let(T.unsafe(nil), Hash)
 
 # @since 0.8.0
@@ -5913,29 +5916,39 @@ end
 # source://yard//lib/yard/handlers/base.rb#8
 class YARD::Handlers::HandlerAborted < ::RuntimeError; end
 
+# Raised by {Base#ensure_loaded!} when a handler cannot complete until
+# the remaining files in the {Parser::OrderedParser} have been parsed.
+# The {Processor} silences the exception and processes the handler
+# again once all files have been parsed.
+#
+# @see Processor#process
+#
+# source://yard//lib/yard/handlers/base.rb#15
+class YARD::Handlers::HandlerDeferred < ::RuntimeError; end
+
 # Raised during processing phase when a handler needs to perform
 # an operation on an object's namespace but the namespace could
 # not be resolved.
 #
-# source://yard//lib/yard/handlers/base.rb#13
+# source://yard//lib/yard/handlers/base.rb#20
 class YARD::Handlers::NamespaceMissingError < ::YARD::Parser::UndocumentableError
   # @return [NamespaceMissingError] a new instance of NamespaceMissingError
   #
-  # source://yard//lib/yard/handlers/base.rb#18
+  # source://yard//lib/yard/handlers/base.rb#25
   def initialize(object); end
 
   # The object the error occurred on
   #
   # @return [CodeObjects::Base] a code object
   #
-  # source://yard//lib/yard/handlers/base.rb#16
+  # source://yard//lib/yard/handlers/base.rb#23
   def object; end
 
   # The object the error occurred on
   #
   # @return [CodeObjects::Base] a code object
   #
-  # source://yard//lib/yard/handlers/base.rb#16
+  # source://yard//lib/yard/handlers/base.rb#23
   def object=(_arg0); end
 end
 
@@ -5961,7 +5974,7 @@ class YARD::Handlers::Processor
   # @param parser [Parser::SourceParser] the parser used to initialize the processor
   # @return [Processor] a new instance of Processor
   #
-  # source://yard//lib/yard/handlers/processor.rb#91
+  # source://yard//lib/yard/handlers/processor.rb#92
   def initialize(parser); end
 
   # Share state across different handlers inside of a file.
@@ -5974,7 +5987,7 @@ class YARD::Handlers::Processor
   # @return [OpenStruct] an open structure that can store arbitrary data
   # @see #globals
   #
-  # source://yard//lib/yard/handlers/processor.rb#87
+  # source://yard//lib/yard/handlers/processor.rb#88
   def extra_state; end
 
   # Share state across different handlers inside of a file.
@@ -5987,17 +6000,17 @@ class YARD::Handlers::Processor
   # @return [OpenStruct] an open structure that can store arbitrary data
   # @see #globals
   #
-  # source://yard//lib/yard/handlers/processor.rb#87
+  # source://yard//lib/yard/handlers/processor.rb#88
   def extra_state=(_arg0); end
 
   # @return [String] the filename
   #
-  # source://yard//lib/yard/handlers/processor.rb#40
+  # source://yard//lib/yard/handlers/processor.rb#41
   def file; end
 
   # @return [String] the filename
   #
-  # source://yard//lib/yard/handlers/processor.rb#40
+  # source://yard//lib/yard/handlers/processor.rb#41
   def file=(_arg0); end
 
   # Searches for all handlers in {Base.subclasses} that match the +statement+
@@ -6005,7 +6018,7 @@ class YARD::Handlers::Processor
   # @param statement the statement object to match.
   # @return [Array<Base>] a list of handlers to process the statement with.
   #
-  # source://yard//lib/yard/handlers/processor.rb#150
+  # source://yard//lib/yard/handlers/processor.rb#159
   def find_handlers(statement); end
 
   # Handlers can share state for the entire post processing stage through
@@ -6025,7 +6038,7 @@ class YARD::Handlers::Processor
   # @return [OpenStruct] global shared state for post-processing stage
   # @see #extra_state
   #
-  # source://yard//lib/yard/handlers/processor.rb#76
+  # source://yard//lib/yard/handlers/processor.rb#77
   def globals; end
 
   # Handlers can share state for the entire post processing stage through
@@ -6045,17 +6058,17 @@ class YARD::Handlers::Processor
   # @return [OpenStruct] global shared state for post-processing stage
   # @see #extra_state
   #
-  # source://yard//lib/yard/handlers/processor.rb#76
+  # source://yard//lib/yard/handlers/processor.rb#77
   def globals=(_arg0); end
 
   # @return [CodeObjects::NamespaceObject] the current namespace
   #
-  # source://yard//lib/yard/handlers/processor.rb#43
+  # source://yard//lib/yard/handlers/processor.rb#44
   def namespace; end
 
   # @return [CodeObjects::NamespaceObject] the current namespace
   #
-  # source://yard//lib/yard/handlers/processor.rb#43
+  # source://yard//lib/yard/handlers/processor.rb#44
   def namespace=(_arg0); end
 
   # @return [CodeObjects::Base, nil] unlike the namespace, the owner
@@ -6063,7 +6076,7 @@ class YARD::Handlers::Processor
   #   For instance, when parsing a method body, the {CodeObjects::MethodObject}
   #   is set as the owner, in case any extra method information is processed.
   #
-  # source://yard//lib/yard/handlers/processor.rb#55
+  # source://yard//lib/yard/handlers/processor.rb#56
   def owner; end
 
   # @return [CodeObjects::Base, nil] unlike the namespace, the owner
@@ -6071,7 +6084,7 @@ class YARD::Handlers::Processor
   #   For instance, when parsing a method body, the {CodeObjects::MethodObject}
   #   is set as the owner, in case any extra method information is processed.
   #
-  # source://yard//lib/yard/handlers/processor.rb#55
+  # source://yard//lib/yard/handlers/processor.rb#56
   def owner=(_arg0); end
 
   # Continue parsing the remainder of the files in the +globals.ordered_parser+
@@ -6081,46 +6094,48 @@ class YARD::Handlers::Processor
   # @return [void]
   # @see Parser::OrderedParser
   #
-  # source://yard//lib/yard/handlers/processor.rb#139
+  # source://yard//lib/yard/handlers/processor.rb#148
   def parse_remaining_files; end
 
   # @return [Symbol] the parser type (:ruby, :ruby18, :c)
   #
-  # source://yard//lib/yard/handlers/processor.rb#58
+  # source://yard//lib/yard/handlers/processor.rb#59
   def parser_type; end
 
   # @return [Symbol] the parser type (:ruby, :ruby18, :c)
   #
-  # source://yard//lib/yard/handlers/processor.rb#58
+  # source://yard//lib/yard/handlers/processor.rb#59
   def parser_type=(_arg0); end
 
   # Processes a list of statements by finding handlers to process each
-  # one.
+  # one. A handler that raises {HandlerDeferred} is processed again, with
+  # a copy of the current state, once the {Parser::OrderedParser} has
+  # parsed all files.
   #
   # @param statements [Array] a list of statements
   # @return [void]
   #
-  # source://yard//lib/yard/handlers/processor.rb#109
+  # source://yard//lib/yard/handlers/processor.rb#112
   def process(statements); end
 
   # @return [Symbol] the current scope (class, instance)
   #
-  # source://yard//lib/yard/handlers/processor.rb#49
+  # source://yard//lib/yard/handlers/processor.rb#50
   def scope; end
 
   # @return [Symbol] the current scope (class, instance)
   #
-  # source://yard//lib/yard/handlers/processor.rb#49
+  # source://yard//lib/yard/handlers/processor.rb#50
   def scope=(_arg0); end
 
   # @return [Symbol] the current visibility (public, private, protected)
   #
-  # source://yard//lib/yard/handlers/processor.rb#46
+  # source://yard//lib/yard/handlers/processor.rb#47
   def visibility; end
 
   # @return [Symbol] the current visibility (public, private, protected)
   #
-  # source://yard//lib/yard/handlers/processor.rb#46
+  # source://yard//lib/yard/handlers/processor.rb#47
   def visibility=(_arg0); end
 
   private
@@ -6129,7 +6144,7 @@ class YARD::Handlers::Processor
   #
   # @return [Base] the base class
   #
-  # source://yard//lib/yard/handlers/processor.rb#171
+  # source://yard//lib/yard/handlers/processor.rb#180
   def handler_base_class; end
 
   # The module holding the handlers to be loaded
@@ -6137,12 +6152,12 @@ class YARD::Handlers::Processor
   # @return [Module] the module containing the handlers depending on
   #   {#parser_type}.
   #
-  # source://yard//lib/yard/handlers/processor.rb#179
+  # source://yard//lib/yard/handlers/processor.rb#188
   def handler_base_namespace; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/handlers/processor.rb#160
+  # source://yard//lib/yard/handlers/processor.rb#169
   def handles?(handler, statement); end
 
   # Loads handlers from {#handler_base_namespace}. This ensures that
@@ -6151,7 +6166,7 @@ class YARD::Handlers::Processor
   #
   # @return [void]
   #
-  # source://yard//lib/yard/handlers/processor.rb#187
+  # source://yard//lib/yard/handlers/processor.rb#196
   def load_handlers; end
 
   class << self
@@ -6159,7 +6174,7 @@ class YARD::Handlers::Processor
     # @return [Hash] a list of registered parser type extensions
     # @since 0.6.0
     #
-    # source://yard//lib/yard/handlers/processor.rb#32
+    # source://yard//lib/yard/handlers/processor.rb#30
     def namespace_for_handler; end
 
     # Registers a new namespace for handlers of the given type.
@@ -6171,9 +6186,184 @@ class YARD::Handlers::Processor
   end
 end
 
+# Handlers for RBS (Ruby type signature) files.
+#
+# source://yard//lib/yard/autoload.rb#73
+module YARD::Handlers::RBS; end
+
+# Handles RBS method aliases: `alias new_name old_name` and
+# `alias self.new_name self.old_name`.
+#
+# source://yard//lib/yard/handlers/rbs/alias_handler.rb#4
+class YARD::Handlers::RBS::AliasHandler < ::YARD::Handlers::RBS::Base; end
+
+# Handles RBS attr_reader, attr_writer, and attr_accessor declarations.
+#
+# Registers one or two {YARD::CodeObjects::MethodObject} instances (reader
+# and/or writer) with @return / @param tags derived from the RBS type.
+#
+# source://yard//lib/yard/handlers/rbs/attribute_handler.rb#6
+class YARD::Handlers::RBS::AttributeHandler < ::YARD::Handlers::RBS::Base
+  private
+
+  # source://yard//lib/yard/handlers/rbs/attribute_handler.rb#68
+  def apply_tag_types(obj, tag_name, types, tag_param_name = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/handlers/rbs/attribute_handler.rb#57
+  def register_existing_attribute_method(attr_name, meth_name, type, scope); end
+
+  # source://yard//lib/yard/handlers/rbs/attribute_handler.rb#30
+  def register_reader(name, types, scope); end
+
+  # source://yard//lib/yard/handlers/rbs/attribute_handler.rb#43
+  def register_writer(name, types, scope); end
+end
+
+# Base class for all RBS handlers.
+# Handlers match on the {Parser::RBS::Statement#type} symbol of the
+# current statement and process it to create or annotate code objects.
+#
+# source://yard//lib/yard/handlers/rbs/base.rb#9
+class YARD::Handlers::RBS::Base < ::YARD::Handlers::Base
+  # Recurse into the body of a namespace statement.
+  #
+  # @param opts [Hash] state overrides
+  # @see #push_state
+  #
+  # source://yard//lib/yard/handlers/rbs/base.rb#29
+  def parse_block(opts = T.unsafe(nil)); end
+
+  class << self
+    # @return [Boolean] whether this handler matches the given statement
+    #
+    # source://yard//lib/yard/handlers/rbs/base.rb#11
+    def handles?(statement, _processor); end
+  end
+end
+
+# Handles RBS constant declarations: `Name: Type`, and class and module
+# aliases: `class Name = Other`, `module Name = Other`
+#
+# source://yard//lib/yard/handlers/rbs/constant_handler.rb#4
+class YARD::Handlers::RBS::ConstantHandler < ::YARD::Handlers::RBS::Base
+  private
+
+  # source://yard//lib/yard/handlers/rbs/constant_handler.rb#17
+  def rbs_types(type_str); end
+end
+
+# Handles RBS method definitions (def name: signature).
+#
+# Creates a {YARD::CodeObjects::MethodObject} for each declaration
+# and infers @param, @return, @yield, and @yieldparam tags from the
+# RBS type signature when those tags are absent from the docstring.
+#
+# source://yard//lib/yard/handlers/rbs/method_handler.rb#7
+class YARD::Handlers::RBS::MethodHandler < ::YARD::Handlers::RBS::Base
+  private
+
+  # Add an @overload tag for one signature overload.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#88
+  def add_overload_tag(obj, meth_name, sig); end
+
+  # Add @param / @return / @yield / @yieldparam from a single overload sig.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#68
+  def add_param_return_tags(obj, sig); end
+
+  # Add @yield and @yieldparam tags from a parsed block type.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#110
+  def add_yield_tags(obj, blk); end
+
+  # Apply tags from all overload signatures to the method object.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#55
+  def apply_signature_tags(obj, sigs); end
+
+  # Split a type+name string like "Array[String] names" into ["Array[String]", "names"].
+  # The name is the trailing lowercase identifier (if any).
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#223
+  def extract_type_and_name(str); end
+
+  # Find the index of the matching close bracket starting from +start+.
+  #
+  # @return [nil] if no matching bracket is found (malformed input).
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#257
+  def find_matching(str, start, open, close); end
+
+  # Parse the inside of a `{ ... }` block type, e.g. "(Integer) -> String".
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#237
+  def parse_block_type(inner); end
+
+  # Parse a single RBS function type string (one overload) into its components.
+  #
+  # @param sig [String] e.g. "(String name, Integer age) -> String"
+  # @return [Hash] { :params => [...], :block_param => Hash|nil, :return_types => [...] }
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#127
+  def parse_function_type(sig); end
+
+  # Parse a comma-separated parameter list (content inside outer parens).
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#172
+  def parse_params_list(str); end
+
+  # Parse one parameter from an RBS param list.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#180
+  def parse_single_param(param); end
+
+  # Split +str+ on commas that are not inside brackets.
+  #
+  # source://yard//lib/yard/handlers/rbs/method_handler.rb#271
+  def split_by_comma(str); end
+
+  class << self
+    # Return the bracket depth of the full string (should be 0 for well-formed types).
+    #
+    # source://yard//lib/yard/handlers/rbs/method_handler.rb#327
+    def bracket_depth(str); end
+
+    # Convert an RBS type string to an array of YARD type strings.
+    #
+    # @param rbs [String] e.g. "String | Integer", "Array[String]", "bool"
+    # @return [Array<String>]
+    #
+    # source://yard//lib/yard/handlers/rbs/method_handler.rb#32
+    def rbs_type_to_yard_types(rbs); end
+
+    # Split +str+ on `|` that are not inside brackets.
+    #
+    # source://yard//lib/yard/handlers/rbs/method_handler.rb#299
+    def split_on_pipe(str); end
+  end
+end
+
+# Handles RBS include, extend, and prepend declarations.
+#
+# source://yard//lib/yard/handlers/rbs/mixin_handler.rb#3
+class YARD::Handlers::RBS::MixinHandler < ::YARD::Handlers::RBS::Base; end
+
+# Handles RBS class, module, and interface declarations by registering
+# the corresponding namespace code objects and recursing into their bodies.
+#
+# source://yard//lib/yard/handlers/rbs/namespace_handler.rb#4
+class YARD::Handlers::RBS::NamespaceHandler < ::YARD::Handlers::RBS::Base; end
+
+# Handles RBS visibility sections: a bare `public` or `private` line sets
+# the visibility of the instance members declared after it.
+#
+# source://yard//lib/yard/handlers/rbs/visibility_handler.rb#4
+class YARD::Handlers::RBS::VisibilityHandler < ::YARD::Handlers::RBS::Base; end
+
 # All Ruby handlers
 #
-# source://yard//lib/yard/autoload.rb#92
+# source://yard//lib/yard/autoload.rb#104
 module YARD::Handlers::Ruby; end
 
 # Handles alias and alias_method calls
@@ -6194,7 +6384,7 @@ class YARD::Handlers::Ruby::AttributeHandler < ::YARD::Handlers::Ruby::Base
   # @raise [Parser::UndocumentableError] if the arguments are not valid.
   # @return [Array<String>] the validated attribute names
   #
-  # source://yard//lib/yard/handlers/ruby/attribute_handler.rb#75
+  # source://yard//lib/yard/handlers/ruby/attribute_handler.rb#78
   def validated_attribute_names(params); end
 end
 
@@ -6306,7 +6496,7 @@ class YARD::Handlers::Ruby::ClassHandler < ::YARD::Handlers::Ruby::Base
 
   private
 
-  # source://yard//lib/yard/handlers/ruby/class_handler.rb#73
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#75
   def create_struct_superclass(superclass, superclass_def); end
 
   # Extract the parameters from the Struct.new AST node, returning them as a list
@@ -6315,16 +6505,19 @@ class YARD::Handlers::Ruby::ClassHandler < ::YARD::Handlers::Ruby::Base
   # @param superclass [MethodCallNode] the AST node for the Struct.new call
   # @return [Array<String>] the member names to generate methods for
   #
-  # source://yard//lib/yard/handlers/ruby/class_handler.rb#67
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#69
   def extract_parameters(superclass); end
 
-  # source://yard//lib/yard/handlers/ruby/class_handler.rb#92
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#100
+  def parse_data_superclass(klass, superclass); end
+
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#94
   def parse_struct_superclass(klass, superclass); end
 
-  # source://yard//lib/yard/handlers/ruby/class_handler.rb#98
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#105
   def parse_superclass(superclass); end
 
-  # source://yard//lib/yard/handlers/ruby/class_handler.rb#82
+  # source://yard//lib/yard/handlers/ruby/class_handler.rb#84
   def struct_superclass_name(superclass); end
 end
 
@@ -6346,19 +6539,22 @@ class YARD::Handlers::Ruby::ConstantHandler < ::YARD::Handlers::Ruby::Base
 
   private
 
-  # Extract the parameters from the Struct.new AST node, returning them as a list
+  # Extract the parameters from the Struct.new or Data.define AST node, returning them as a list
   # of strings
   #
-  # @param superclass [MethodCallNode] the AST node for the Struct.new call
+  # @param superclass [MethodCallNode] the AST node for the Struct.new or Data.define call
   # @return [Array<String>] the member names to generate methods for
   #
-  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#49
+  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#63
   def extract_parameters(superclass); end
 
-  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#21
+  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#24
   def process_constant(statement); end
 
-  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#33
+  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#47
+  def process_dataclass(statement); end
+
+  # source://yard//lib/yard/handlers/ruby/constant_handler.rb#36
   def process_structclass(statement); end
 end
 
@@ -6487,7 +6683,7 @@ end
 
 # Handlers for old Ruby 1.8 parser
 #
-# source://yard//lib/yard/autoload.rb#93
+# source://yard//lib/yard/autoload.rb#105
 module YARD::Handlers::Ruby::Legacy; end
 
 # Handles alias and alias_method calls
@@ -6552,7 +6748,6 @@ class YARD::Handlers::Ruby::Legacy::Base < ::YARD::Handlers::Base
   #   tokval(TokenList.new('identifier').first, RubyToken::TkId) => "identifier"
   #   tokval(TokenList.new('3.25').first) => 3.25
   #   tokval(TokenList.new('/xyz/i').first) => /xyz/i
-  # @param token [Token] The token of the class
   # @param accepted_types [Array<Class<Token>>, Symbol] The allowed token types that this token can be. Defaults to [{TkVal}].
   #   A list of types would be, for example, [+TkSTRING+, +TkSYMBOL+], to return
   #   the token's value if it is either of those types. If +TkVal+ is accepted,
@@ -6564,6 +6759,7 @@ class YARD::Handlers::Ruby::Legacy::Base < ::YARD::Handlers::Base
   #   :attr         => +TkSYMBOL+ and +TkSTRING+
   #   :identifier   => +TkIDENTIFIER, +TkFID+ and +TkGVAR+.
   #   :number       => +TkFLOAT+, +TkINTEGER+
+  # @param token [Token] The token of the class
   # @return [Object] if the token is one of the accepted types, in its real value form.
   #   It should be noted that identifiers and constants are kept in String form.
   # @return [nil] if the token is not any of the specified accepted types
@@ -6587,8 +6783,8 @@ class YARD::Handlers::Ruby::Legacy::Base < ::YARD::Handlers::Base
   # any ruby keyword encountered:
   #   "attr_accessor :a, :b, :c if x == 5"  => ['a', 'b', 'c']
   #
-  # @param tokenlist [TokenList] The list of tokens to process.
   # @param accepted_types [Array<Class<Token>>] passed to {#tokval}
+  # @param tokenlist [TokenList] The list of tokens to process.
   # @return [Array<String>] the list of tokvalues in the list.
   # @return [Array<EMPTY>] if there are no symbols or Strings in the list
   # @see #tokval
@@ -6867,7 +7063,7 @@ class YARD::Handlers::Ruby::PublicClassMethodHandler < ::YARD::Handlers::Ruby::B
   include ::YARD::Handlers::Ruby::DecoratorHandlerMethods
 end
 
-# Helper methods to parse @attr_* tags on a class.
+# Helper methods to document generated Struct and Data members.
 #
 # @deprecated The use of +@attr+ tags are deprecated since 0.8.0 in favour of
 #   the +@!attribute+ directive. This module should not be relied on.
@@ -6886,7 +7082,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @return [String] a docstring to be attached to the getter method for this member
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#62
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#82
   def add_reader_tags(klass, new_method, member); end
 
   # Creates the auto-generated docstring for the setter method of a struct's
@@ -6898,7 +7094,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @return [String] a docstring to be attached to the setter method for this member
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#77
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#97
   def add_writer_tags(klass, new_method, member); end
 
   # Creates the given member methods and attaches them to the given ClassObject.
@@ -6907,7 +7103,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @param members [Array<String>] a list of member names
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#134
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#154
   def create_attributes(klass, members); end
 
   # Creates and registers a class object with the given name and superclass name.
@@ -6918,7 +7114,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @return [ClassObject] the class object for further processing/method attaching
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#92
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#112
   def create_class(classname, superclass); end
 
   # Determines whether to create an attribute method based on the class's
@@ -6930,7 +7126,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @return [Boolean] should the attribute be created?
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#38
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#58
   def create_member_method?(klass, member, type = T.unsafe(nil)); end
 
   # Creates the getter (reader) method and attaches it to the class as an attribute.
@@ -6940,8 +7136,18 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @param member [String] the name of the member we're generating a method for
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#121
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#141
   def create_reader(klass, member); end
+
+  # Creates reader-only member methods and attaches them to the given
+  # ClassObject. Used for Data classes, whose members are immutable.
+  #
+  # @param klass [ClassObject] the class to generate readers for
+  # @param members [Array<String>] a list of member names
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#169
+  def create_readers(klass, members); end
 
   # Creates the setter (writer) method and attaches it to the class as an attribute.
   # Also sets up the docstring to prettify the documentation output.
@@ -6950,7 +7156,7 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @param member [String] the name of the member we're generating a method for
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#104
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#124
   def create_writer(klass, member); end
 
   # Extracts the user's defined @member tag for a given class and its member. Returns
@@ -6971,8 +7177,32 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   # @return [Array<String>] the list of members defined as attributes on the class
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#26
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#46
   def members_from_tags(klass); end
+
+  # Extracts the user's defined @param tag for a given generated member.
+  #
+  # @param klass [ClassObject] the class whose tags we're searching
+  # @param member [String] the name of the struct or data member we need
+  # @return [Tags::Tag, nil] the matching tag, or nil if not found
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#27
+  def parameter_tag_for_member(klass, member); end
+
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#188
+  def register_docstring(object, docstring = T.unsafe(nil), stmt = T.unsafe(nil)); end
+
+  # Registers an auto-generated member method without reapplying the class's
+  # docstring to it. The generated reader or writer receives its own docstring
+  # and tags immediately after registration.
+  #
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#180
+  def register_struct_member_method(method, &block); end
 
   # Gets the return type for the member in a nicely formatted string. Used
   # to be injected into auto-generated docstrings.
@@ -6982,8 +7212,20 @@ module YARD::Handlers::Ruby::StructHandlerMethods
   #   the user did not define a type for this member.
   # @since 0.5.6
   #
-  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#51
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#71
   def return_type_from_tag(member_tag); end
+
+  # Returns the tag that supplies a generated member's type. Existing @attr*
+  # tags take precedence over the more concise @param form.
+  #
+  # @param klass [ClassObject] the class whose tags we're searching
+  # @param member [String] the name of the struct or data member we need
+  # @param type [Symbol] reader method, or writer method?
+  # @return [Tags::Tag, nil] the tag supplying the type, or nil if not found
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/handlers/ruby/struct_handler_methods.rb#38
+  def type_tag_for_member(klass, member, type = T.unsafe(nil)); end
 end
 
 # source://yard//lib/yard/handlers/ruby/base.rb#53
@@ -7002,7 +7244,7 @@ class YARD::Handlers::Ruby::VisibilityHandler < ::YARD::Handlers::Ruby::Base
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/handlers/ruby/visibility_handler.rb#31
+  # source://yard//lib/yard/handlers/ruby/visibility_handler.rb#32
   def is_attribute_method?(node); end
 end
 
@@ -7015,7 +7257,7 @@ class YARD::Handlers::Ruby::YieldHandler < ::YARD::Handlers::Ruby::Base; end
 #
 # @since 0.8.0
 #
-# source://yard//lib/yard/autoload.rb#151
+# source://yard//lib/yard/autoload.rb#164
 module YARD::I18n; end
 
 # +Locale+ is a unit of translation. It has {#name} and a set of
@@ -7046,7 +7288,7 @@ class YARD::I18n::Locale
 
   # @return [String] the name of the locale. It used IETF language
   #   tag format +[language[_territory][.codeset][@modifier]]+.
-  # @see http://tools.ietf.org/rfc/bcp/bcp47.txt BCP 47 - Tags for Identifying Languages
+  # @see https://tools.ietf.org/rfc/bcp/bcp47.txt BCP 47 - Tags for Identifying Languages
   # @since 0.8.2
   #
   # source://yard//lib/yard/i18n/locale.rb#29
@@ -7064,13 +7306,13 @@ class YARD::I18n::Locale
     # @return [String, nil] the default locale name.
     # @since 0.8.4
     #
-    # source://yard//lib/yard/i18n/locale.rb#15
+    # source://yard//lib/yard/i18n/locale.rb#12
     def default; end
 
     # @return [String, nil] the default locale name.
     # @since 0.8.4
     #
-    # source://yard//lib/yard/i18n/locale.rb#20
+    # source://yard//lib/yard/i18n/locale.rb#12
     def default=(locale); end
   end
 end
@@ -7109,8 +7351,8 @@ class YARD::I18n::Message
 
   # Adds location information for the message.
   #
-  # @param path [String] the path where the message appears.
   # @param line [Integer] the line number where the message appears.
+  # @param path [String] the path where the message appears.
   # @return [void]
   # @since 0.8.1
   #
@@ -7258,7 +7500,7 @@ end
 #   File.open(po_file_path, "w") do |pot_file|
 #   pot_file.print(pot)
 #   end
-# @see http://www.gnu.org/software/gettext/manual/html_node/PO-Files.html GNU gettext manual about details of PO file
+# @see https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html GNU gettext manual about details of PO file
 # @since 0.8.0
 #
 # source://yard//lib/yard/i18n/pot_generator.rb#65
@@ -7412,13 +7654,13 @@ class YARD::I18n::Text
   #   block separated by one or more empty lines. Empty line is a
   #   line that contains only zero or more whitespaces. It may
   #   called many times.
-  # @yieldparam text [String] the text of extracted paragraph.
-  # @yieldparam start_line_no [Integer] the start line number of
-  #   extracted paragraph.
-  # @yieldparam name [String] the name of extracted attribute.
-  # @yieldparam value [String] the value of extracted attribute.
   # @yieldparam line_no [Integer] the defined line number of extracted
   #   attribute.
+  # @yieldparam name [String] the name of extracted attribute.
+  # @yieldparam start_line_no [Integer] the start line number of
+  #   extracted paragraph.
+  # @yieldparam text [String] the text of extracted paragraph.
+  # @yieldparam value [String] the value of extracted attribute.
   #
   # source://yard//lib/yard/i18n/text.rb#35
   def extract_messages; end
@@ -7484,7 +7726,7 @@ class YARD::Logger
   # @return [void]
   # @since 0.8.2
   #
-  # source://yard//lib/yard/logging.rb#205
+  # source://yard//lib/yard/logging.rb#209
   def <<(msg = T.unsafe(nil)); end
 
   # Prints the backtrace +exc+ to the logger as error data.
@@ -7591,8 +7833,8 @@ class YARD::Logger
 
   # Logs a message with a given severity
   #
-  # @param severity [DEBUG, INFO, WARN, ERROR, FATAL, UNKNOWN] the severity level
   # @param message [String] the message to log
+  # @param severity [DEBUG, INFO, WARN, ERROR, FATAL, UNKNOWN] the severity level
   #
   # source://yard//lib/yard/logging.rb#122
   def log(severity, message); end
@@ -7773,42 +8015,45 @@ class YARD::OpenStruct
   # source://yard//lib/yard/open_struct.rb#5
   def initialize(hash = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/open_struct.rb#25
+  # source://yard//lib/yard/open_struct.rb#30
   def ==(other); end
 
-  # source://yard//lib/yard/open_struct.rb#41
+  # source://yard//lib/yard/open_struct.rb#46
   def [](key); end
 
-  # source://yard//lib/yard/open_struct.rb#37
+  # source://yard//lib/yard/open_struct.rb#42
   def []=(key, value); end
 
-  # source://yard//lib/yard/open_struct.rb#33
+  # source://yard//lib/yard/open_struct.rb#38
   def dig(*keys); end
 
-  # source://yard//lib/yard/open_struct.rb#45
+  # source://yard//lib/yard/open_struct.rb#50
   def each_pair(&block); end
 
-  # source://yard//lib/yard/open_struct.rb#29
+  # source://yard//lib/yard/open_struct.rb#34
   def hash; end
 
-  # source://yard//lib/yard/open_struct.rb#49
+  # source://yard//lib/yard/open_struct.rb#54
   def marshal_dump; end
 
-  # source://yard//lib/yard/open_struct.rb#53
+  # source://yard//lib/yard/open_struct.rb#58
   def marshal_load(data); end
 
   # @private
   #
-  # source://yard//lib/yard/open_struct.rb#10
+  # source://yard//lib/yard/open_struct.rb#15
   def method_missing(name, *args); end
 
-  # source://yard//lib/yard/open_struct.rb#21
+  # source://yard//lib/yard/open_struct.rb#26
   def to_h; end
 
   private
 
-  # source://yard//lib/yard/open_struct.rb#59
+  # source://yard//lib/yard/open_struct.rb#64
   def __cache_lookup__(name); end
+
+  # source://yard//lib/yard/open_struct.rb#9
+  def initialize_copy(other); end
 end
 
 # Generalized options class for passing around large amounts of options between objects.
@@ -7848,6 +8093,19 @@ end
 #   # @return [Symbol] the template to use when generating output
 #   attr_accessor :template
 #   end
+# @example Deprecating an option while still supporting it
+#   class TemplateOptions < YARD::Options
+#   # @return [Boolean] if syntax highlighting should be performed on code blocks.
+#   #   Defaults to true.
+#   attr_accessor :highlight
+#
+#   # @deprecated Use {#highlight} instead.
+#   # @return [Boolean] if no syntax highlighting should be performs on code blocks.
+#   #   Defaults to false.
+#   attr_accessor :no_highlight
+#   def no_highlight=(value) @highlight = !value end
+#   def no_highlight; !highlight end
+#   end
 # @example Initializing default option values
 #   class TemplateOptions < YARD::Options
 #   def reset_defaults
@@ -7863,19 +8121,6 @@ end
 #   default_attr :format, :html
 #   default_attr :template, :default
 #   default_attr :highlight, true
-#   end
-# @example Deprecating an option while still supporting it
-#   class TemplateOptions < YARD::Options
-#   # @return [Boolean] if syntax highlighting should be performed on code blocks.
-#   #   Defaults to true.
-#   attr_accessor :highlight
-#
-#   # @deprecated Use {#highlight} instead.
-#   # @return [Boolean] if no syntax highlighting should be performs on code blocks.
-#   #   Defaults to false.
-#   attr_accessor :no_highlight
-#   def no_highlight=(value) @highlight = !value end
-#   def no_highlight; !highlight end
 #   end
 #
 # source://yard//lib/yard/options.rb#69
@@ -7982,9 +8227,9 @@ class YARD::Options
     # @example Defining a default option key
     #   default_attr :name, 'Default Name'
     #   default_attr :time, lambda { Time.now }
-    # @param key [Symbol] the option key name
     # @param default [Object, Proc] the default object value. If the default
     #   value is a proc, it is executed upon initialization.
+    # @param key [Symbol] the option key name
     #
     # source://yard//lib/yard/options.rb#80
     def default_attr(key, default); end
@@ -7994,7 +8239,7 @@ end
 # The parser namespace holds all parsing engines used by YARD.
 # Currently only Ruby and C (Ruby) parsers are implemented.
 #
-# source://yard//lib/yard/autoload.rb#161
+# source://yard//lib/yard/autoload.rb#174
 module YARD::Parser; end
 
 # Represents the abstract base parser class that parses source code in
@@ -8005,9 +8250,9 @@ module YARD::Parser; end
 # To register a parser, see {SourceParser.register_parser_type}
 #
 # @abstract
+# @see #enumerator
 # @see #parse
 # @see #tokenize
-# @see #enumerator
 # @since 0.5.6
 #
 # source://yard//lib/yard/parser/base.rb#16
@@ -8015,8 +8260,8 @@ class YARD::Parser::Base
   # This default constructor does nothing. The subclass is responsible for
   # storing the source contents and filename if they are required.
   #
-  # @param source [String] the source contents
   # @param filename [String] the name of the file if from disk
+  # @param source [String] the source contents
   # @raise [NotImplementedError]
   # @return [Base] a new instance of Base
   # @since 0.5.6
@@ -8069,7 +8314,7 @@ end
 
 # CRuby Parsing components
 #
-# source://yard//lib/yard/autoload.rb#162
+# source://yard//lib/yard/autoload.rb#175
 module YARD::Parser::C; end
 
 # source://yard//lib/yard/parser/c/statement.rb#41
@@ -8300,7 +8545,7 @@ class YARD::Parser::C::Statement
   # source://yard//lib/yard/parser/c/statement.rb#36
   def show; end
 
-  # source://yard//lib/yard/parser/c/statement.rb#30
+  # source://yard//lib/yard/parser/c/statement.rb#34
   def signature; end
 
   # Returns the value of attribute source.
@@ -8360,38 +8605,58 @@ end
 # {SourceParser#globals} globals state list to re-enter
 # parsing for the remainder of files in the list recursively.
 #
-# @see Processor#parse_remaining_files
+# Handlers that need an object from a file later in the list can be
+# deferred (see {Handlers::Base#ensure_loaded!}). Deferred handlers are
+# processed again once all files have been parsed.
 #
-# source://yard//lib/yard/parser/source_parser.rb#20
+# @see Handlers::Processor#parse_remaining_files
+#
+# source://yard//lib/yard/parser/source_parser.rb#24
 class YARD::Parser::OrderedParser
   # Creates a new OrderedParser with the global state and a list
   # of files to parse.
   #
   # @note OrderedParser sets itself as the +ordered_parser+ key on
   #   global_state for later use in {Handlers::Processor}.
+  # @param files [Array<String>] the list of files to parse
   # @param global_state [OpenStruct] a structure containing all global
   #   state during parsing
-  # @param files [Array<String>] the list of files to parse
   # @return [OrderedParser] a new instance of OrderedParser
   #
-  # source://yard//lib/yard/parser/source_parser.rb#32
+  # source://yard//lib/yard/parser/source_parser.rb#42
   def initialize(global_state, files); end
+
+  # @return [Array<Array(Handlers::Processor, Object)>] the statements
+  #   whose handlers were deferred until all files are parsed, each with
+  #   the processor state to process it with
+  # @see Handlers::Base#ensure_loaded!
+  #
+  # source://yard//lib/yard/parser/source_parser.rb#32
+  def deferred_statements; end
+
+  # @return [Boolean] whether handlers can currently be deferred. Handlers
+  #   can no longer be deferred once all files have been parsed and no
+  #   deferred handler could be resolved.
+  #
+  # source://yard//lib/yard/parser/source_parser.rb#81
+  def deferring?; end
 
   # @return [Array<String>] the list of remaining files to parse
   #
-  # source://yard//lib/yard/parser/source_parser.rb#22
+  # source://yard//lib/yard/parser/source_parser.rb#26
   def files; end
 
   # @return [Array<String>] the list of remaining files to parse
   #
-  # source://yard//lib/yard/parser/source_parser.rb#22
+  # source://yard//lib/yard/parser/source_parser.rb#26
   def files=(_arg0); end
 
-  # Parses the remainder of the {#files} list.
+  # Parses the remainder of the {#files} list, then processes any
+  # handlers that were deferred while parsing.
   #
-  # @see Processor#parse_remaining_files
+  # @see Handlers::Processor#parse_remaining_files
   #
-  # source://yard//lib/yard/parser/source_parser.rb#41
+  # source://yard//lib/yard/parser/source_parser.rb#54
   def parse; end
 end
 
@@ -8400,18 +8665,214 @@ end
 # source://yard//lib/yard/parser/source_parser.rb#12
 class YARD::Parser::ParserSyntaxError < ::YARD::Parser::UndocumentableError; end
 
+# RBS type signature parser
+#
+# source://yard//lib/yard/autoload.rb#200
+module YARD::Parser::RBS; end
+
+# Parses RBS (Ruby type signature) files and produces a list of
+# {Statement} objects for post-processing by handlers.
+#
+# RBS is Ruby's official type signature format (introduced in Ruby 3.0).
+# This parser handles: class/module/interface declarations, method
+# signatures, attribute accessors, mixins, and constants.
+#
+# No external gem dependencies are used; the parser is hand-written.
+#
+# source://yard//lib/yard/parser/rbs/rbs_parser.rb#13
+class YARD::Parser::RBS::RbsParser < ::YARD::Parser::Base
+  # @param filename [String] path to the source file
+  # @param source [String] source code to parse
+  # @return [RbsParser] a new instance of RbsParser
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#19
+  def initialize(source, filename); end
+
+  # @return [Array<Statement>] top-level statements for the post-processor
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#39
+  def enumerator; end
+
+  # Parses the source and returns self.
+  #
+  # @return [RbsParser] self
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#27
+  def parse; end
+
+  # Tokenization is not implemented for RBS.
+  #
+  # @raise [NotImplementedError]
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#34
+  def tokenize; end
+
+  private
+
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#346
+  def parse_attr(type, lines, i, docs, crange); end
+
+  # Parse a sequence of lines, returning statements and the index after the last consumed line.
+  #
+  # @param lines [Array<String>] source lines
+  # @param start [Integer] index to start from (0-based)
+  # @param stop_at_end [Boolean] when true, stop parsing when we see a bare `end`
+  # @return [Array(Array<Statement>, Integer)] [statements, new_index]
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#51
+  def parse_body(lines, start, stop_at_end); end
+
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#274
+  def parse_method_def(sanitized, lines, i, docs, crange); end
+
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#220
+  def parse_namespace(type, lines, i, docs, crange); end
+
+  # Dispatch a single declaration line.
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#128
+  def parse_statement(lines, i, comments, comment_start_1); end
+
+  # Append the lines of a method type that spans several lines to +sig+.
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#321
+  def read_signature(sig, lines, j); end
+
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#115
+  def sanitized_statement_lines(lines, start_index); end
+
+  # True while +sig+ has an unclosed bracket, or no top-level `->` yet and +next_line+ carries it on.
+  #
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#332
+  def signature_continues?(sig, next_line); end
+
+  # source://yard//lib/yard/parser/rbs/rbs_parser.rb#89
+  def strip_inline_comment(line); end
+end
+
+# Optional visibility modifier before a member, e.g. `private def`.
+#
+# source://yard//lib/yard/parser/rbs/rbs_parser.rb#15
+YARD::Parser::RBS::RbsParser::MODIFIER = T.let(T.unsafe(nil), Regexp)
+
+# Represents a single parsed declaration from an RBS file.
+# Each Statement may have a block of child statements for
+# namespace declarations (class, module, interface).
+#
+# source://yard//lib/yard/parser/rbs/statement.rb#8
+class YARD::Parser::RBS::Statement
+  # @return [Statement] a new instance of Statement
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#64
+  def initialize(attrs = T.unsafe(nil)); end
+
+  # @return [String, nil] RBS type annotation for attrs and constants
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#50
+  def attr_rbs_type; end
+
+  # @return [Array<Statement>] child statements for namespace blocks
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#37
+  def block; end
+
+  # @return [String, nil] adjacent comment text (the docstring)
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#28
+  def comments; end
+
+  # @return [false] RBS files don't use ## hash-flag comments
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#34
+  def comments_hash_flag; end
+
+  # @return [Range, nil] line range of the preceding comments
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#31
+  def comments_range; end
+
+  # @return [Integer] 1-indexed line number of this statement
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#22
+  def line; end
+
+  # @return [String, nil] mixin name for :include/:extend/:prepend
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#44
+  def mixin_name; end
+
+  # @return [String] the declaration name
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#16
+  def name; end
+
+  # @return [String, nil] aliased method name for :alias
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#47
+  def old_name; end
+
+  # @return [Symbol, nil] :class, :instance or :module (`self?.`) scope
+  #   hint from parser
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#58
+  def scope; end
+
+  # @return [String] a textual snippet used in error messages
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#84
+  def show; end
+
+  # @return [Array<String>] RBS type signature strings for :method_def
+  #   Each element is one overload (e.g. "(String name) -> Integer")
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#41
+  def signatures; end
+
+  # @return [String] raw source text of the statement
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#25
+  def source; end
+
+  # @return [String, nil] the superclass name (for :class)
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#19
+  def superclass; end
+
+  # @return [Symbol] declaration type:
+  #   :class, :module, :interface, :method_def,
+  #   :attr_reader, :attr_writer, :attr_accessor,
+  #   :include, :extend, :prepend, :constant, :alias, :visibility
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#13
+  def type; end
+
+  # @return [String, nil] aliased class or module name for constants
+  #   declared as `class Foo = Bar` or `module Foo = Bar`
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#54
+  def value; end
+
+  # @return [Symbol, nil] :public, :private or :protected, from a
+  #   visibility modifier on a method or attribute
+  #
+  # source://yard//lib/yard/parser/rbs/statement.rb#62
+  def visibility; end
+end
+
 # Ruby parsing components.
 #
-# source://yard//lib/yard/autoload.rb#171
+# source://yard//lib/yard/autoload.rb#184
 module YARD::Parser::Ruby
   # Builds and s-expression by creating {AstNode} objects with
   # the type provided by the first argument.
   #
+  # @example A method call
+  #   s(:command, s(:var_ref, "mymethod"))
   # @example An implicit list of keywords
   #   ast = s(s(:kw, "if"), s(:kw, "else"))
   #   ast.type # => :list
-  # @example A method call
-  #   s(:command, s(:var_ref, "mymethod"))
   # @overload s
   # @overload s
   # @see AstNode#initialize
@@ -8440,9 +8901,9 @@ class YARD::Parser::Ruby::AstNode < ::Array
   # @option opts
   # @option opts
   # @option opts
-  # @param type [Symbol] the type of node being created
   # @param arr [Array<AstNode>] the child nodes
   # @param opts [Hash] any extra line options
+  # @param type [Symbol] the type of node being created
   # @return [AstNode] a new instance of AstNode
   #
   # source://yard//lib/yard/parser/ruby/ast_node.rb#153
@@ -8457,12 +8918,12 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [Boolean] whether the node has a block
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#261
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#262
   def block?; end
 
   # @return [Boolean] whether the node is a method call
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#241
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#242
   def call?; end
 
   # @return [Array<AstNode>] the {AstNode} children inside the node
@@ -8472,27 +8933,27 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # Returns the value of attribute docstring.
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#43
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#50
   def comments; end
 
   # Returns the value of attribute docstring_hash_flag.
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#42
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#52
   def comments_hash_flag; end
 
   # Returns the value of attribute docstring_range.
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#43
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#51
   def comments_range; end
 
   # @return [Boolean] whether the node is a if/elsif/else condition
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#251
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#252
   def condition?; end
 
   # @return [Boolean] whether the node is a method definition
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#246
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#247
   def def?; end
 
   # Returns the value of attribute docstring.
@@ -8545,7 +9006,7 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [String] the first line of source represented by the node.
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#278
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#279
   def first_line; end
 
   # @return [String] the full source that the node was parsed from
@@ -8574,30 +9035,30 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [Boolean] whether the node has a {#line_range} set
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#268
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#269
   def has_line?; end
 
   # @return [String] inspects the object
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#323
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#324
   def inspect; end
 
   # Searches through the node and all descendants and returns the
   # first node with a type matching any of +node_types+, otherwise
   # returns the original node (self).
   #
+  # @example If the node types are not present in the AST
+  #   ast = YARD.parse("def x; end")
+  #   ast.jump(:def)
+  # @example Returns first 'def' or 'class' statement
+  #   ast = YARD.parse_string("class X; def y; end end")
+  #   ast.jump(:def, :class).first
+  #   # =>
   # @example Returns the first method definition in a block of code
   #   ast = YARD.parse_string("if true; def x; end end").ast
   #   ast.jump(:def)
   #   # => s(:def, s(:ident, "x"), s(:params, nil, nil, nil, nil,
   #   #      nil), s(s(:void_stmt, )))
-  # @example Returns first 'def' or 'class' statement
-  #   ast = YARD.parse_string("class X; def y; end end")
-  #   ast.jump(:def, :class).first
-  #   # =>
-  # @example If the node types are not present in the AST
-  #   ast = YARD.parse("def x; end")
-  #   ast.jump(:def)
   # @param node_types [Array<Symbol>] a set of node types to match
   # @return [AstNode] the matching node, if one was found
   # @return [self] if no node was found
@@ -8607,12 +9068,12 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [Boolean] whether the node is a keyword
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#236
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#237
   def kw?; end
 
   # @return [Fixnum] the starting line number of the node
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#273
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#274
   def line; end
 
   # @return [Range] the line range in {#full_source} represented
@@ -8630,12 +9091,12 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [Boolean] whether the node is a literal value
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#231
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#232
   def literal?; end
 
   # @return [Boolean] whether the node is a loop
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#256
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#257
   def loop?; end
 
   # @return [AstNode, nil] the node's parent or nil if it is a root node.
@@ -8650,23 +9111,23 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # @return [nil] pretty prints the node
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#290
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#291
   def pretty_print(q); end
 
   # @return [Boolean] whether the node is a reference (variable,
   #   constant name)
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#226
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#227
   def ref?; end
 
   # @return [String] the first line of source the node represents
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#285
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#286
   def show; end
 
   # @return [String] the parse of {#full_source} that the node represents
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#89
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#43
   def source; end
 
   # Sets the attribute source
@@ -8691,12 +9152,12 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # Returns the value of attribute source.
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#43
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#53
   def to_s; end
 
   # @return [Boolean] whether the node is a token
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#220
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#221
   def token?; end
 
   # Traverses the object and yields each node (including descendants) in order.
@@ -8720,7 +9181,7 @@ class YARD::Parser::Ruby::AstNode < ::Array
 
   # Resets node state in tree
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#331
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#332
   def unfreeze; end
 
   private
@@ -8729,7 +9190,7 @@ class YARD::Parser::Ruby::AstNode < ::Array
   #
   # @return [void]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#341
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#342
   def reset_line_info; end
 
   class << self
@@ -8751,73 +9212,73 @@ end
 # source://yard//lib/yard/parser/ruby/ast_node.rb#96
 YARD::Parser::Ruby::AstNode::KEYWORDS = T.let(T.unsafe(nil), Hash)
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#530
+# source://yard//lib/yard/parser/ruby/ast_node.rb#532
 class YARD::Parser::Ruby::ClassNode < ::YARD::Parser::Ruby::KeywordNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#533
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#535
   def block; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#531
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#533
   def class_name; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#532
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#534
   def superclass; end
 end
 
 # Represents a lone comment block in source
 #
-# source://yard//lib/yard/parser/ruby/ast_node.rb#548
+# source://yard//lib/yard/parser/ruby/ast_node.rb#550
 class YARD::Parser::Ruby::CommentNode < ::YARD::Parser::Ruby::AstNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#549
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#553
   def comments; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#549
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#551
   def docstring; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#550
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#552
   def docstring=(value); end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#554
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#556
   def first_line; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#553
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#555
   def source; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#515
+# source://yard//lib/yard/parser/ruby/ast_node.rb#517
 class YARD::Parser::Ruby::ConditionalNode < ::YARD::Parser::Ruby::KeywordNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#517
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#519
   def condition; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#516
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#518
   def condition?; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#520
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#522
   def else_block; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#518
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#520
   def then_block; end
 
   private
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#527
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#529
   def cmod?; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#376
+# source://yard//lib/yard/parser/ruby/ast_node.rb#377
 class YARD::Parser::Ruby::KeywordNode < ::YARD::Parser::Ruby::AstNode
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#377
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#378
   def kw?; end
 end
 
 # Handles Ruby parsing in Ruby 1.8.
 #
-# source://yard//lib/yard/autoload.rb#172
+# source://yard//lib/yard/autoload.rb#185
 module YARD::Parser::Ruby::Legacy; end
 
 # Lexical analyzer for Ruby source
@@ -9144,6 +9605,7 @@ YARD::Parser::Ruby::Legacy::RubyToken::NEWLINE_TOKEN = T.let(T.unsafe(nil), YARD
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::OPASGN < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9160,6 +9622,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkAND < ::YARD::Parser::Ruby::Legac
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkANDOP < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9167,6 +9630,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkAREF < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9174,6 +9638,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkASET < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9184,6 +9649,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkASSIGN < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkASSOC < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9194,6 +9660,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkAT < ::YARD::Parser::Ruby::Legacy
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkBACKQUOTE < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9210,6 +9677,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkBEGIN < ::YARD::Parser::Ruby::Leg
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkBITAND < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9217,6 +9685,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkBITNOT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9224,6 +9693,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkBITOR < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9231,6 +9701,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkBITXOR < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9255,6 +9726,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkCLASS < ::YARD::Parser::Ruby::Leg
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkCMP < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9262,6 +9734,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkCOLON < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9269,6 +9742,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkCOLON2 < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9276,6 +9750,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkCOLON3 < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9298,6 +9773,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkDEFINED < ::YARD::Parser::Ruby::L
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkDIV < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9314,6 +9790,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkDOT < ::YARD::Parser::Ruby::Legac
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkDOT2 < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9321,6 +9798,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkDOT3 < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9352,6 +9830,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkENSURE < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkEQ < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9359,6 +9838,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkEQQ < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9381,6 +9861,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkFOR < ::YARD::Parser::Ruby::Legac
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkGEQ < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9388,6 +9869,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkGT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9445,6 +9927,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkLBRACK < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkLEQ < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9455,6 +9938,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkLPAREN < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkLSHFT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9462,6 +9946,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkLT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9469,6 +9954,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkMATCH < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9476,6 +9962,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkMINUS < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9483,6 +9970,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkMOD < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9493,6 +9981,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkMODULE < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkMULT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9500,6 +9989,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkNEQ < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9516,6 +10006,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkNL < ::YARD::Parser::Ruby::Legacy
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkNMATCH < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9526,6 +10017,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkNOT < ::YARD::Parser::Ruby::Legac
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkNOTOP < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9560,6 +10052,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkOR < ::YARD::Parser::Ruby::Legacy
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkOROP < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9573,6 +10066,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkPLUS < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9580,6 +10074,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkPOW < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9587,6 +10082,7 @@ end
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkQUESTION < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9618,6 +10114,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkRPAREN < ::YARD::Parser::Ruby::Le
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkRSHFT < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9672,6 +10169,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkTRUE < ::YARD::Parser::Ruby::Lega
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkUMINUS < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9694,6 +10192,7 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TkUNTIL_MOD < ::YARD::Parser::Ruby:
 # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#281
 class YARD::Parser::Ruby::Legacy::RubyToken::TkUPLUS < ::YARD::Parser::Ruby::Legacy::RubyToken::TkOp
   class << self
+    # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#298
     def op_name; end
   end
 end
@@ -9759,8 +10258,8 @@ class YARD::Parser::Ruby::Legacy::RubyToken::TklEND < ::YARD::Parser::Ruby::Lega
 class YARD::Parser::Ruby::Legacy::RubyToken::Token
   # Creates a new Token object
   #
-  # @param line_no [Integer] the line number to initialize the token to
   # @param char_no [Integer] the char number to initialize the token to
+  # @param line_no [Integer] the line number to initialize the token to
   # @return [Token] a new instance of Token
   #
   # source://yard//lib/yard/parser/ruby/legacy/ruby_lex.rb#37
@@ -9885,10 +10384,10 @@ class YARD::Parser::Ruby::Legacy::Statement
   # source://yard//lib/yard/parser/ruby/legacy/statement.rb#41
   def show; end
 
-  # source://yard//lib/yard/parser/ruby/legacy/statement.rb#21
+  # source://yard//lib/yard/parser/ruby/legacy/statement.rb#25
   def signature; end
 
-  # source://yard//lib/yard/parser/ruby/legacy/statement.rb#27
+  # source://yard//lib/yard/parser/ruby/legacy/statement.rb#32
   def source(include_block = T.unsafe(nil)); end
 
   # source://yard//lib/yard/parser/ruby/legacy/statement.rb#27
@@ -10049,7 +10548,7 @@ class YARD::Parser::Ruby::Legacy::TokenList < ::Array
   # @param tokens [TokenList, Token, String] A list of tokens. If the token is a string, it
   #   is parsed with {RubyLex}.
   #
-  # source://yard//lib/yard/parser/ruby/legacy/token_list.rb#21
+  # source://yard//lib/yard/parser/ruby/legacy/token_list.rb#35
   def <<(*tokens); end
 
   # @param tokens [TokenList, Token, String] A list of tokens. If the token is a string, it
@@ -10073,140 +10572,141 @@ class YARD::Parser::Ruby::Legacy::TokenList < ::Array
   def parse_content(content); end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#372
+# source://yard//lib/yard/parser/ruby/ast_node.rb#373
 class YARD::Parser::Ruby::LiteralNode < ::YARD::Parser::Ruby::AstNode
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#373
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#374
   def literal?; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#541
+# source://yard//lib/yard/parser/ruby/ast_node.rb#543
 class YARD::Parser::Ruby::LoopNode < ::YARD::Parser::Ruby::KeywordNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#544
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#546
   def block; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#543
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#545
   def condition; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#542
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#544
   def loop?; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#438
+# source://yard//lib/yard/parser/ruby/ast_node.rb#440
 class YARD::Parser::Ruby::MethodCallNode < ::YARD::Parser::Ruby::AstNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#464
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#466
   def block; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#462
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#464
   def block_param; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#439
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#441
   def call?; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#442
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#444
   def method_name(name_only = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#440
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#442
   def namespace; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#453
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#455
   def parameters(include_block_param = T.unsafe(nil)); end
 
   private
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#474
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#476
   def call_has_paren?; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#470
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#472
   def index_adjust; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#479
+# source://yard//lib/yard/parser/ruby/ast_node.rb#481
 class YARD::Parser::Ruby::MethodDefinitionNode < ::YARD::Parser::Ruby::AstNode
-  def block(n = T.unsafe(nil)); end
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#508
+  def block(*_arg0); end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#481
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#483
   def def?; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#480
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#482
   def kw?; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#484
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#486
   def method_name(name_only = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#482
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#484
   def namespace; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#489
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#491
   def parameters(include_block_param = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#495
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#497
   def signature; end
 
   private
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#510
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#512
   def index_adjust; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#536
+# source://yard//lib/yard/parser/ruby/ast_node.rb#538
 class YARD::Parser::Ruby::ModuleNode < ::YARD::Parser::Ruby::KeywordNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#538
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#540
   def block; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#537
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#539
   def module_name; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#380
+# source://yard//lib/yard/parser/ruby/ast_node.rb#381
 class YARD::Parser::Ruby::ParameterNode < ::YARD::Parser::Ruby::AstNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#430
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#431
   def args_forward; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#426
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#427
   def block_param; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#414
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#415
   def double_splat_param; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#396
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#397
   def named_params; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#406
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#407
   def splat_param; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#410
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#411
   def unnamed_end_params; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#385
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#386
   def unnamed_optional_params; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#381
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#382
   def unnamed_required_params; end
 end
 
-# source://yard//lib/yard/parser/ruby/ast_node.rb#360
+# source://yard//lib/yard/parser/ruby/ast_node.rb#361
 class YARD::Parser::Ruby::ReferenceNode < ::YARD::Parser::Ruby::AstNode
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#367
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#368
   def namespace; end
 
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#363
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#364
   def path; end
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/parser/ruby/ast_node.rb#361
+  # source://yard//lib/yard/parser/ruby/ast_node.rb#362
   def ref?; end
 end
 
@@ -10262,490 +10762,478 @@ class YARD::Parser::Ruby::RipperParser < ::Ripper
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#29
   def frozen_string_line; end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_BEGIN(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_CHAR(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_END(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on___end__(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_alias(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_alias_error(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_arg_ambiguous(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_arg_paren(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_args_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_args_add_block(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_args_add_star(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_args_forward(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_args_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
-  def on_aryptn(*args); end
-
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_assign(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_assign_error(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_assoc_splat(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_backref(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_backtick(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_begin(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_binary(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_block_var(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_blockarg(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_brace_block(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_break(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_call(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_case(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_class(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_class_name_error(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_comma(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_command(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_command_call(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_const(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_const_path_field(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_const_ref(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_cvar(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_def(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_defined(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_defs(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_do_block(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_dot2(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_dot3(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_else(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_elsif(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embexpr_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embexpr_end(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embvar(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_ensure(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_excessed_comma(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_fcall(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_field(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_float(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
-  def on_fndptn(*args); end
-
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_for(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_gvar(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_heredoc_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_heredoc_dedent(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_heredoc_end(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
-  def on_hshptn(*args); end
-
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_ident(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_if(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#449
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_if_mod(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_ifop(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#222
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_ignored_nl(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_ignored_sp(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_imaginary(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_in(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_int(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_ivar(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#209
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_kw(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_kwrest_param(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_label_end(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_lbrace(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_lparen(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_magic_comment(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_massign(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_method_add_arg(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_method_add_block(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_mlhs_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_mlhs_add_post(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_mlhs_add_star(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_mlhs_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_mlhs_paren(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_module(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_mrhs_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_mrhs_add_star(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_mrhs_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_mrhs_new_from_args(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_next(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#222
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_nl(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_nokw_param(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#209
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_op(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_opassign(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_operator_ambiguous(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_param_error(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_paren(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_period(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#474
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_qsymbols_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_qsymbols_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#462
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_qsymbols_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#474
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_qwords_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_qwords_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#462
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_qwords_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_rational(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
-  def on_rbrace(tok); end
-
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_redo(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_regexp_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_regexp_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_regexp_end(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_regexp_literal(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_regexp_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_rescue_mod(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_rest_param(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_retry(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_return(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_return0(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_rparen(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_sclass(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_semicolon(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_stmts_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_stmts_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_string_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_string_concat(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_string_dvar(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_string_embexpr(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_super(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_symbeg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_symbol(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_symbol_literal(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#474
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_symbols_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_symbols_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#462
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_symbols_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_tlambda(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_tlambeg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_top_const_field(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_tstring_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_tstring_content(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_tstring_end(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_undef(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_unless(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#449
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_unless_mod(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_until(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#449
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_until_mod(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_var_alias(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_var_field(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_var_ref(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#177
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_vcall(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_when(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_while(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#449
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_while_mod(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_word_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_word_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#474
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_words_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#199
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_words_beg(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#462
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_words_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#188
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_words_sep(tok); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#162
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#160
   def on_xstring_add(list, item); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_xstring_literal(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#155
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#154
   def on_xstring_new(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_yield(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_yield0(*args); end
 
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#170
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_zsuper(*args); end
 
   # @since 0.5.6
@@ -10755,7 +11243,7 @@ class YARD::Parser::Ruby::RipperParser < ::Ripper
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#28
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#30
   def root; end
 
   # @since 0.5.6
@@ -10772,180 +11260,203 @@ class YARD::Parser::Ruby::RipperParser < ::Ripper
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#667
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#759
   def add_comment(line, node = T.unsafe(nil), before_node = T.unsafe(nil), into = T.unsafe(nil)); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#271
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#286
   def add_token(token, data); end
 
   # @return [Boolean]
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#611
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#678
   def comment_starts_line?(charno); end
 
   # @raise [ParserSyntaxError]
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#606
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#676
   def compile_error(msg); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#693
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#790
   def freeze_tree(node = T.unsafe(nil)); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#620
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#688
   def insert_comments; end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#377
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_aref(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#385
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_aref_field(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#391
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_array(other); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#352
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
+  def on_aryptn(*args); end
+
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_assoc_new(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#364
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_assoclist_from_args(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#360
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_bare_assoc_hash(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#347
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#363
   def on_body_stmt(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#347
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_bodystmt(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#542
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_comment(comment); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#441
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_const_path_ref(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#419
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_dyna_symbol(sym); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#592
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embdoc(text); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#586
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embdoc_beg(text); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#597
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_embdoc_end(text); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#356
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
+  def on_fndptn(*args); end
+
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_hash(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#534
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
+  def on_hshptn(*args); end
+
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_label(data); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#497
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_lambda(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#409
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_lbracket(tok); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#515
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_params(*args); end
 
   # @raise [ParserSyntaxError]
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#606
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_parse_error(msg); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#343
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_program(*args); end
+
+  # Maintained explicitly (unlike on_lbracket/on_rbracket) so on_hshptn can
+  # distinguish braced from bare hash patterns in Ruby 3.0+ pattern matching.
+  #
+  # @since 0.5.6
+  #
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
+  def on_rbrace(tok); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#414
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_rbracket(tok); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#506
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_rescue(exc, *args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#232
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#186
   def on_sp(tok); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#501
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_string_content(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#484
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_string_literal(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#429
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#168
   def on_top_const_ref(*args); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#368
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_unary(op, val); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#511
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#175
   def on_void_stmt; end
 
   # @since 0.5.6
@@ -10955,12 +11466,12 @@ class YARD::Parser::Ruby::RipperParser < ::Ripper
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#251
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#263
   def visit_event_arr(node); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#259
+  # source://yard//lib/yard/parser/ruby/ruby_parser.rb#271
   def visit_ns_token(token, data, ast_token = T.unsafe(nil)); end
 end
 
@@ -10993,26 +11504,18 @@ class YARD::Parser::Ruby::RubyParser < ::YARD::Parser::Base
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#13
   def initialize(source, filename); end
 
-  # Ruby 1.9 parser
-  #
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#21
   def encoding_line; end
 
-  # Ruby 1.9 parser
-  #
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#19
   def enumerator; end
 
-  # Ruby 1.9 parser
-  #
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#22
   def frozen_string_line; end
 
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#17
   def parse; end
 
-  # Ruby 1.9 parser
-  #
   # source://yard//lib/yard/parser/ruby/ruby_parser.rb#20
   def shebang_line; end
 
@@ -11031,8 +11534,8 @@ class YARD::Parser::Ruby::TokenResolver
 
   # Creates a token resolver for given source.
   #
-  # @param source [String] the source code to tokenize
   # @param namespace [CodeObjects::Base] the object/namespace to resolve from
+  # @param source [String] the source code to tokenize
   # @raise [ParserSyntaxError]
   # @return [TokenResolver] a new instance of TokenResolver
   #
@@ -11058,11 +11561,11 @@ class YARD::Parser::Ruby::TokenResolver
   #   # :const -> "A::B"
   #   # No object: [:op, "::"]
   #   # :const -> "A::B::C"
-  # @yieldparam token [Array(Symbol,String,Array(Integer,Integer))] the
-  #   current token object being iterated
   # @yieldparam object [CodeObjects::Base, nil] the fully qualified code
   #   object associated with the current token, or nil if there is no object
   #   for the yielded token.
+  # @yieldparam token [Array(Symbol,String,Array(Integer,Integer))] the
+  #   current token object being iterated
   #
   # source://yard//lib/yard/parser/ruby/token_resolver.rb#46
   def each; end
@@ -11122,39 +11625,39 @@ end
 # a certain filetype is recognized. To register a parser and hook it
 # up to a set of file extensions, call {register_parser_type}
 #
-# @see register_parser_type
-# @see Handlers::Base
 # @see CodeObjects::Base
+# @see Handlers::Base
+# @see register_parser_type
 #
-# source://yard//lib/yard/parser/source_parser.rb#63
+# source://yard//lib/yard/parser/source_parser.rb#98
 class YARD::Parser::SourceParser
   # @overload initialize
   # @return [SourceParser] a new instance of SourceParser
   #
-  # source://yard//lib/yard/parser/source_parser.rb#406
+  # source://yard//lib/yard/parser/source_parser.rb#442
   def initialize(parser_type = T.unsafe(nil), globals1 = T.unsafe(nil), globals2 = T.unsafe(nil)); end
 
   # @return [String] the contents of the file to be parsed
   # @since 0.7.0
   #
-  # source://yard//lib/yard/parser/source_parser.rb#399
+  # source://yard//lib/yard/parser/source_parser.rb#435
   def contents; end
 
   # @return [String] the filename being parsed by the parser.
   #
-  # source://yard//lib/yard/parser/source_parser.rb#386
+  # source://yard//lib/yard/parser/source_parser.rb#422
   def file; end
 
   # @return [String] the filename being parsed by the parser.
   #
-  # source://yard//lib/yard/parser/source_parser.rb#386
+  # source://yard//lib/yard/parser/source_parser.rb#422
   def file=(_arg0); end
 
   # @return [OpenStruct] an open struct containing arbitrary global state
   #   shared between files and handlers.
   # @since 0.7.0
   #
-  # source://yard//lib/yard/parser/source_parser.rb#395
+  # source://yard//lib/yard/parser/source_parser.rb#431
   def globals; end
 
   # The main parser method. This should not be called directly. Instead,
@@ -11163,13 +11666,13 @@ class YARD::Parser::SourceParser
   # @param content [String, #read, Object] the source file to parse
   # @return [Object, nil] the parser object used to parse the source
   #
-  # source://yard//lib/yard/parser/source_parser.rb#418
+  # source://yard//lib/yard/parser/source_parser.rb#454
   def parse(content = T.unsafe(nil)); end
 
   # @return [Symbol] the parser type associated with the parser instance.
   #   This should be set by the {#initialize constructor}.
   #
-  # source://yard//lib/yard/parser/source_parser.rb#390
+  # source://yard//lib/yard/parser/source_parser.rb#426
   def parser_type; end
 
   # Tokenizes but does not parse the block of code using the current {#parser_type}
@@ -11177,7 +11680,7 @@ class YARD::Parser::SourceParser
   # @param content [String] the block of code to tokenize
   # @return [Array] a list of tokens
   #
-  # source://yard//lib/yard/parser/source_parser.rb#462
+  # source://yard//lib/yard/parser/source_parser.rb#498
   def tokenize(content); end
 
   private
@@ -11186,15 +11689,15 @@ class YARD::Parser::SourceParser
   #
   # @since 0.5.3
   #
-  # source://yard//lib/yard/parser/source_parser.rb#471
+  # source://yard//lib/yard/parser/source_parser.rb#507
   def convert_encoding(content); end
 
   # @since 0.5.6
   #
-  # source://yard//lib/yard/parser/source_parser.rb#515
+  # source://yard//lib/yard/parser/source_parser.rb#551
   def parser_class; end
 
-  # source://yard//lib/yard/parser/source_parser.rb#500
+  # source://yard//lib/yard/parser/source_parser.rb#536
   def parser_type=(value); end
 
   # Guesses the parser type to use depending on the file extension.
@@ -11202,14 +11705,14 @@ class YARD::Parser::SourceParser
   # @param filename [String] the filename to use to guess the parser type
   # @return [Symbol] a parser type that matches the filename
   #
-  # source://yard//lib/yard/parser/source_parser.rb#508
+  # source://yard//lib/yard/parser/source_parser.rb#544
   def parser_type_for_filename(filename); end
 
   # Runs a {Handlers::Processor} object to post process the parsed statements.
   #
   # @return [void]
   #
-  # source://yard//lib/yard/parser/source_parser.rb#490
+  # source://yard//lib/yard/parser/source_parser.rb#526
   def post_process; end
 
   class << self
@@ -11229,8 +11732,8 @@ class YARD::Parser::SourceParser
     #   "lib/foo.rb is 1240 characters"
     #   "lib/foo_bar.rb is 248 characters"
     # @return [Proc] the yielded block
-    # @see before_parse_file
     # @see after_parse_list
+    # @see before_parse_file
     # @since 0.7.0
     # @yield [parser] the yielded block is called once after each file
     #   that is parsed. This might happen many times for a single codebase.
@@ -11238,14 +11741,14 @@ class YARD::Parser::SourceParser
     #   the file.
     # @yieldreturn [void] the return value for the block is ignored.
     #
-    # source://yard//lib/yard/parser/source_parser.rb#324
+    # source://yard//lib/yard/parser/source_parser.rb#359
     def after_parse_file(&block); end
 
     # @return [Array<Proc>] the list of callbacks to be called after
     #   parsing a file. Should only be used for testing.
     # @since 0.7.0
     #
-    # source://yard//lib/yard/parser/source_parser.rb#352
+    # source://yard//lib/yard/parser/source_parser.rb#387
     def after_parse_file_callbacks; end
 
     # Registers a callback to be called after a list of files is parsed
@@ -11259,8 +11762,8 @@ class YARD::Parser::SourceParser
     #   YARD.parse
     #   # Prints "Finished parsing!" after parsing files
     # @return [Proc] the yielded block
-    # @see before_parse_list
     # @see before_parse_file
+    # @see before_parse_list
     # @since 0.7.0
     # @yield [files, globals] the yielded block is called once before
     #   parsing all files
@@ -11269,14 +11772,14 @@ class YARD::Parser::SourceParser
     #   state for post processing (see {Handlers::Processor#globals})
     # @yieldreturn [void] the return value for the block is ignored.
     #
-    # source://yard//lib/yard/parser/source_parser.rb#258
+    # source://yard//lib/yard/parser/source_parser.rb#293
     def after_parse_list(&block); end
 
     # @return [Array<Proc>] the list of callbacks to be called after
     #   parsing a list of files. Should only be used for testing.
     # @since 0.7.0
     #
-    # source://yard//lib/yard/parser/source_parser.rb#338
+    # source://yard//lib/yard/parser/source_parser.rb#373
     def after_parse_list_callbacks; end
 
     # Registers a callback to be called before an individual file is parsed.
@@ -11300,8 +11803,8 @@ class YARD::Parser::SourceParser
     #   "I'm parsing lib/foo_bar.rb"
     #   "I'm parsing lib/last_file.rb"
     # @return [Proc] the yielded block
-    # @see before_parse_list
     # @see after_parse_file
+    # @see before_parse_list
     # @since 0.7.0
     # @yield [parser] the yielded block is called once before each
     #   file that is parsed. This might happen many times for a single
@@ -11311,20 +11814,26 @@ class YARD::Parser::SourceParser
     # @yieldreturn [Boolean] if the block returns +false+, parsing for
     #   the file is cancelled.
     #
-    # source://yard//lib/yard/parser/source_parser.rb#295
+    # source://yard//lib/yard/parser/source_parser.rb#330
     def before_parse_file(&block); end
 
     # @return [Array<Proc>] the list of callbacks to be called before
     #   parsing a file. Should only be used for testing.
     # @since 0.7.0
     #
-    # source://yard//lib/yard/parser/source_parser.rb#345
+    # source://yard//lib/yard/parser/source_parser.rb#380
     def before_parse_file_callbacks; end
 
     # Registers a callback to be called before a list of files is parsed
     # via {parse}. The block passed to this method will be called on
     # subsequent parse calls.
     #
+    # @example Installing a simple callback
+    #   SourceParser.before_parse_list do |files, globals|
+    #   puts "Starting to parse..."
+    #   end
+    #   YARD.parse('lib/**/*.rb')
+    #   # prints "Starting to parse..."
     # @example Setting global state
     #   SourceParser.before_parse_list do |files, globals|
     #   globals.method_count = 0
@@ -11338,12 +11847,6 @@ class YARD::Parser::SourceParser
     #   end
     #   YARD.parse
     #   # Prints: "Found 37 methods"
-    # @example Installing a simple callback
-    #   SourceParser.before_parse_list do |files, globals|
-    #   puts "Starting to parse..."
-    #   end
-    #   YARD.parse('lib/**/*.rb')
-    #   # prints "Starting to parse..."
     # @example Using a global callback to cancel parsing
     #   SourceParser.before_parse_list do |files, globals|
     #   return false if files.include?('foo.rb')
@@ -11352,8 +11855,8 @@ class YARD::Parser::SourceParser
     #   YARD.parse(['foo.rb', 'bar.rb']) # callback cancels this method
     #   YARD.parse('bar.rb') # parses normally
     # @return [Proc] the yielded block
-    # @see before_parse_file
     # @see after_parse_list
+    # @see before_parse_file
     # @since 0.7.0
     # @yield [files, globals] the yielded block is called once before
     #   parsing all files
@@ -11363,26 +11866,26 @@ class YARD::Parser::SourceParser
     # @yieldreturn [Boolean] if the block returns +false+, parsing is
     #   cancelled.
     #
-    # source://yard//lib/yard/parser/source_parser.rb#234
+    # source://yard//lib/yard/parser/source_parser.rb#269
     def before_parse_list(&block); end
 
     # @return [Array<Proc>] the list of callbacks to be called before
     #   parsing a list of files. Should only be used for testing.
     # @since 0.7.0
     #
-    # source://yard//lib/yard/parser/source_parser.rb#331
+    # source://yard//lib/yard/parser/source_parser.rb#366
     def before_parse_list_callbacks; end
 
     # Parses a path or set of paths
     #
-    # @param paths [String, Array<String>] a path, glob, or list of paths to
-    #   parse
     # @param excluded [Array<String, Regexp>] a list of excluded path matchers
     # @param level [Fixnum] the logger level to use during parsing. See
     #   {YARD::Logger}
+    # @param paths [String, Array<String>] a path, glob, or list of paths to
+    #   parse
     # @return [void]
     #
-    # source://yard//lib/yard/parser/source_parser.rb#99
+    # source://yard//lib/yard/parser/source_parser.rb#134
     def parse(paths = T.unsafe(nil), excluded = T.unsafe(nil), level = T.unsafe(nil)); end
 
     # Parses a string +content+
@@ -11391,25 +11894,25 @@ class YARD::Parser::SourceParser
     # @param ptype [Symbol] the parser type to use. See {parser_type}.
     # @return the parser object that was used to parse +content+
     #
-    # source://yard//lib/yard/parser/source_parser.rb#123
+    # source://yard//lib/yard/parser/source_parser.rb#158
     def parse_string(content, ptype = T.unsafe(nil)); end
 
     # @return [Symbol] the default parser type (defaults to :ruby)
     #
-    # source://yard//lib/yard/parser/source_parser.rb#85
+    # source://yard//lib/yard/parser/source_parser.rb#120
     def parser_type; end
 
-    # source://yard//lib/yard/parser/source_parser.rb#87
+    # source://yard//lib/yard/parser/source_parser.rb#122
     def parser_type=(value); end
 
     # @private
     # @return [Hash] a list of registered parser type extensions
     # @since 0.5.6
     #
-    # source://yard//lib/yard/parser/source_parser.rb#163
+    # source://yard//lib/yard/parser/source_parser.rb#198
     def parser_type_extensions; end
 
-    # source://yard//lib/yard/parser/source_parser.rb#164
+    # source://yard//lib/yard/parser/source_parser.rb#199
     def parser_type_extensions=(value); end
 
     # Finds a parser type that is registered for the extension. If no
@@ -11418,31 +11921,31 @@ class YARD::Parser::SourceParser
     # @return [Symbol] the parser type to be used for the extension
     # @since 0.5.6
     #
-    # source://yard//lib/yard/parser/source_parser.rb#171
+    # source://yard//lib/yard/parser/source_parser.rb#206
     def parser_type_for_extension(extension); end
 
     # @private
     # @return [Hash{Symbol=>Object}] a list of registered parser types
     # @since 0.5.6
     #
-    # source://yard//lib/yard/parser/source_parser.rb#157
+    # source://yard//lib/yard/parser/source_parser.rb#192
     def parser_types; end
 
-    # source://yard//lib/yard/parser/source_parser.rb#158
+    # source://yard//lib/yard/parser/source_parser.rb#193
     def parser_types=(value); end
 
     # Registers a new parser type.
     #
     # @example Registering a parser for "java" files
     #   SourceParser.register_parser_type :java, JavaParser, 'java'
-    # @param type [Symbol] a symbolic name for the parser type
-    # @param parser_klass [Base] a class that implements parsing and tokenization
     # @param extensions [Array<String>, String, Regexp] a list of extensions or a
     #   regex to match against the file extension
+    # @param parser_klass [Base] a class that implements parsing and tokenization
+    # @param type [Symbol] a symbolic name for the parser type
     # @return [void]
     # @see Parser::Base
     #
-    # source://yard//lib/yard/parser/source_parser.rb#146
+    # source://yard//lib/yard/parser/source_parser.rb#181
     def register_parser_type(type, parser_klass, extensions = T.unsafe(nil)); end
 
     # Tokenizes but does not parse the block of code
@@ -11451,7 +11954,7 @@ class YARD::Parser::SourceParser
     # @param ptype [Symbol] the parser type to use. See {parser_type}.
     # @return [Array] a list of tokens
     #
-    # source://yard//lib/yard/parser/source_parser.rb#132
+    # source://yard//lib/yard/parser/source_parser.rb#167
     def tokenize(content, ptype = T.unsafe(nil)); end
 
     # Returns the validated parser type. Basically, enforces that :ruby
@@ -11461,7 +11964,7 @@ class YARD::Parser::SourceParser
     # @private
     # @return [Symbol] the validated parser type
     #
-    # source://yard//lib/yard/parser/source_parser.rb#184
+    # source://yard//lib/yard/parser/source_parser.rb#219
     def validated_parser_type(type); end
 
     private
@@ -11471,7 +11974,7 @@ class YARD::Parser::SourceParser
     # @param files [Array<String>] a list of files to queue for parsing
     # @return [void]
     #
-    # source://yard//lib/yard/parser/source_parser.rb#364
+    # source://yard//lib/yard/parser/source_parser.rb#399
     def parse_in_order(*files); end
   end
 end
@@ -11480,23 +11983,23 @@ end
 #
 # @since 0.9.0
 #
-# source://yard//lib/yard/parser/source_parser.rb#70
+# source://yard//lib/yard/parser/source_parser.rb#105
 YARD::Parser::SourceParser::DEFAULT_PATH_GLOB = T.let(T.unsafe(nil), Array)
 
 # Byte order marks for various encodings
 #
 # @since 0.7.0
 #
-# source://yard//lib/yard/parser/source_parser.rb#74
+# source://yard//lib/yard/parser/source_parser.rb#109
 YARD::Parser::SourceParser::ENCODING_BYTE_ORDER_MARKS = T.let(T.unsafe(nil), Hash)
 
-# source://yard//lib/yard/parser/source_parser.rb#65
+# source://yard//lib/yard/parser/source_parser.rb#100
 YARD::Parser::SourceParser::ENCODING_LINE = T.let(T.unsafe(nil), Regexp)
 
-# source://yard//lib/yard/parser/source_parser.rb#66
+# source://yard//lib/yard/parser/source_parser.rb#101
 YARD::Parser::SourceParser::FROZEN_STRING_LINE = T.let(T.unsafe(nil), Regexp)
 
-# source://yard//lib/yard/parser/source_parser.rb#64
+# source://yard//lib/yard/parser/source_parser.rb#99
 YARD::Parser::SourceParser::SHEBANG_LINE = T.let(T.unsafe(nil), Regexp)
 
 # Raised when an object is recognized but cannot be documented. This
@@ -11513,7 +12016,7 @@ YARD::ROOT = T.let(T.unsafe(nil), String)
 
 # Holds Rake tasks used by YARD
 #
-# source://yard//lib/yard/autoload.rb#192
+# source://yard//lib/yard/autoload.rb#212
 module YARD::Rake; end
 
 # The rake task to run {CLI::Yardoc} and generate documentation.
@@ -11669,12 +12172,12 @@ end
 # the Registry thread local. This means all access to a registry for a specific
 # object set must occur in the originating thread.
 #
+# @example Getting an object by a specific path
+#   Registry.at('YARD::CodeObjects::Base#docstring')
 # @example Loading the Registry
 #   Registry.load!('/path/to/yardocfile') # loads all objects into memory
 #   Registry.at('YARD::CodeObjects::Base').docstring
 #   # => "+Base+ is the superclass of all code objects ..."
-# @example Getting an object by a specific path
-#   Registry.at('YARD::CodeObjects::Base#docstring')
 # @example Performing a lookup on a method anywhere in the inheritance tree
 #   Registry.resolve(P('YARD::CodeObjects::Base'), '#docstring', true)
 #
@@ -11690,16 +12193,16 @@ module YARD::Registry
     # @return [CodeObjects::Base] the object at path
     # @return [nil] if no object is found
     #
-    # source://yard//lib/yard/registry.rb#261
+    # source://yard//lib/yard/registry.rb#262
     def [](path); end
 
     # Returns all objects in the registry that match one of the types provided
     # in the +types+ list (if +types+ is provided).
     #
-    # @example Returns all objects
-    #   Registry.all
     # @example Returns all classes and modules
     #   Registry.all(:class, :module)
+    # @example Returns all objects
+    #   Registry.all
     # @param types [Array<Symbol>] an optional list of types to narrow the
     #   objects down by. Equivalent to performing a select:
     #   +Registry.all.select {|o| types.include(o.type) }+
@@ -11789,8 +12292,8 @@ module YARD::Registry
     #
     # @param file [String] the yardoc file to load
     # @return [Registry] the registry object (for chaining)
-    # @see #load_yardoc
     # @see #load_all
+    # @see #load_yardoc
     # @since 0.5.1
     #
     # source://yard//lib/yard/registry.rb#144
@@ -11850,14 +12353,14 @@ module YARD::Registry
     #
     # @return [String] the directory that has .po files
     #
-    # source://yard//lib/yard/registry.rb#353
+    # source://yard//lib/yard/registry.rb#349
     def po_dir; end
 
     # Gets/sets the directory that has LANG.po files
     #
     # @return [String] the directory that has .po files
     #
-    # source://yard//lib/yard/registry.rb#351
+    # source://yard//lib/yard/registry.rb#349
     def po_dir=(dir); end
 
     # The assumed types of a list of paths. This method is used by CodeObjects::Base
@@ -11880,22 +12383,22 @@ module YARD::Registry
     # Attempts to find an object by name starting at +namespace+, performing
     # a lookup similar to Ruby's method of resolving a constant in a namespace.
     #
-    # @example Looks for a constant in the root namespace
-    #   Registry.resolve(nil, 'CONSTANT')
     # @example Looks for a class method respecting the inheritance tree
     #   Registry.resolve(myclass, 'mymethod', true)
-    # @example Looks for instance method #reverse starting from A::B::C
-    #   Registry.resolve(P("A::B::C"), "#reverse")
-    # @example Looks for a constant but returns a proxy if not found
-    #   Registry.resolve(P('A::B::C'), 'D', false, true) # => #<yardoc proxy A::B::C::D>
     # @example Looks for a complex path from a namespace
     #   Registry.resolve(P('A::B'), 'B::D') # => #<yardoc class A::B::D>
+    # @example Looks for a constant but returns a proxy if not found
+    #   Registry.resolve(P('A::B::C'), 'D', false, true) # => #<yardoc proxy A::B::C::D>
+    # @example Looks for a constant in the root namespace
+    #   Registry.resolve(nil, 'CONSTANT')
+    # @example Looks for instance method #reverse starting from A::B::C
+    #   Registry.resolve(P("A::B::C"), "#reverse")
     # @param inheritance [Boolean] Follows inheritance chain (mixins, superclass)
     #   when performing name resolution if set to +true+.
-    # @param namespace [CodeObjects::NamespaceObject, nil] the starting namespace
-    #   (module or class). If +nil+ or +:root+, starts from the {root} object.
     # @param name [String, Symbol] the name (or complex path) to look for from
     #   +namespace+.
+    # @param namespace [CodeObjects::NamespaceObject, nil] the starting namespace
+    #   (module or class). If +nil+ or +:root+, starts from the {root} object.
     # @param proxy_fallback [Boolean] If +true+, returns a proxy representing
     #   the unresolved path (namespace + name) if no object is found.
     # @param type [Symbol, nil] the {CodeObjects::Base#type} that the resolved
@@ -11933,7 +12436,7 @@ module YARD::Registry
     # @return [Boolean, nil] if this value is set to nil, the storage
     #   adapter will decide how to store the data.
     #
-    # source://yard//lib/yard/registry.rb#335
+    # source://yard//lib/yard/registry.rb#332
     def single_object_db; end
 
     # Whether or not the Registry storage should load everything into a
@@ -11945,7 +12448,7 @@ module YARD::Registry
     # @return [Boolean, nil] if this value is set to nil, the storage
     #   adapter will decide how to store the data.
     #
-    # source://yard//lib/yard/registry.rb#334
+    # source://yard//lib/yard/registry.rb#332
     def single_object_db=(v); end
 
     # Gets/sets the yardoc filename
@@ -11953,7 +12456,7 @@ module YARD::Registry
     # @return [String] the yardoc filename
     # @see DEFAULT_YARDOC_FILE
     #
-    # source://yard//lib/yard/registry.rb#88
+    # source://yard//lib/yard/registry.rb#84
     def yardoc_file; end
 
     # Gets/sets the yardoc filename
@@ -11961,15 +12464,15 @@ module YARD::Registry
     # @return [String] the yardoc filename
     # @see DEFAULT_YARDOC_FILE
     #
-    # source://yard//lib/yard/registry.rb#86
+    # source://yard//lib/yard/registry.rb#84
     def yardoc_file=(v); end
 
     # Returns the .yardoc file associated with a gem.
     #
-    # @param gem [String] the name of the gem to search for
-    # @param ver_require [String] an optional Gem version requirement
     # @param for_writing [Boolean] whether or not the method should search
     #   for writable locations
+    # @param gem [String] the name of the gem to search for
+    # @param ver_require [String] an optional Gem version requirement
     # @return [String] if +for_writing+ is set to +true+, returns the best
     #   location suitable to write the .yardoc file. Otherwise, the first
     #   existing location associated with the gem's .yardoc file.
@@ -11992,8 +12495,8 @@ module YARD::Registry
 
     # Attempts to resolve a name in a namespace
     #
-    # @param namespace [CodeObjects::NamespaceObject] the starting namespace
     # @param name [String] the name to look for
+    # @param namespace [CodeObjects::NamespaceObject] the starting namespace
     # @param type [Symbol, nil] the {CodeObjects::Base#type} that the resolved
     #   object must be equal to
     #
@@ -12053,12 +12556,12 @@ class YARD::RegistryResolver
   # object can be returned if the lookup fails for future resolution. The
   # proxy will be type hinted with the +type+ used in the original lookup.
   #
-  # @example A lookup on a method through the inheritance tree
-  #   resolver.lookup_by_math("A::B#foo", inheritance: true)
   # @example A lookup from root
   #   resolver.lookup_by_path("A::B::C")
   # @example A lookup from the A::B namespace
   #   resolver.lookup_by_path("C", namespace: P("A::B"))
+  # @example A lookup on a method through the inheritance tree
+  #   resolver.lookup_by_math("A::B#foo", inheritance: true)
   # @option opts
   # @option opts
   # @option opts
@@ -12079,48 +12582,48 @@ class YARD::RegistryResolver
   #
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#181
+  # source://yard//lib/yard/registry_resolver.rb#188
   def collect_namespaces(object); end
 
   # Performs a lexical lookup from a namespace for a path and a type hint.
   #
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#104
+  # source://yard//lib/yard/registry_resolver.rb#111
   def lookup_path_direct(namespace, path, type); end
 
   # Performs a lookup through the inheritance chain on a path with a type hint.
   #
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#121
+  # source://yard//lib/yard/registry_resolver.rb#128
   def lookup_path_inherited(namespace, path, type); end
 
   # @return [Regexp] the regexp that can be used to split a string on all
   #   occurrences of separator tokens
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#206
+  # source://yard//lib/yard/registry_resolver.rb#217
   def split_on_separators_match; end
 
   # @return [Regexp] the regexp match of the default separator
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#194
+  # source://yard//lib/yard/registry_resolver.rb#205
   def starts_with_default_separator_match; end
 
   # @return [Regexp] the regexp that matches strings starting with
   #   a separator
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#200
+  # source://yard//lib/yard/registry_resolver.rb#211
   def starts_with_separator_match; end
 
   # return [Boolean] if the obj's type matches the provided type.
   #
   # @since 0.9.1
   #
-  # source://yard//lib/yard/registry_resolver.rb#99
+  # source://yard//lib/yard/registry_resolver.rb#106
   def validate(obj, type); end
 end
 
@@ -12142,7 +12645,7 @@ class YARD::RegistryStore
   #   If it is empty or :root, returns the {#root} object.
   # @return [CodeObjects::Base, nil] a code object or nil if none is found
   #
-  # source://yard//lib/yard/registry_store.rb#33
+  # source://yard//lib/yard/registry_store.rb#69
   def [](key); end
 
   # Associates an object with a path
@@ -12151,7 +12654,7 @@ class YARD::RegistryStore
   # @param value [CodeObjects::Base] the object to store
   # @return [CodeObjects::Base] returns +value+
   #
-  # source://yard//lib/yard/registry_store.rb#55
+  # source://yard//lib/yard/registry_store.rb#70
   def []=(key, value); end
 
   # Returns the value of attribute checksums.
@@ -12278,9 +12781,9 @@ class YARD::RegistryStore
 
   # Saves the database to disk
   #
+  # @param file [String, nil] if supplied, the name of the file to save to
   # @param merge [Boolean] if true, merges the data in memory with the
   #   data on disk, otherwise the data on disk is deleted.
-  # @param file [String, nil] if supplied, the name of the file to save to
   # @return [Boolean] whether the database was saved
   #
   # source://yard//lib/yard/registry_store.rb#177
@@ -12365,7 +12868,7 @@ end
 
 # Namespace for components that serialize to various endpoints
 #
-# source://yard//lib/yard/autoload.rb#196
+# source://yard//lib/yard/autoload.rb#216
 module YARD::Serializers; end
 
 # The abstract base serializer. Serializers allow templates to be
@@ -12435,9 +12938,9 @@ class YARD::Serializers::Base
   # @abstract This method should implement the logic that serializes
   #   +data+ to the respective endpoint. This method should also call
   #   the before and after callbacks {#before_serialize} and {#after_serialize}
+  # @param data [String] the contents that should be serialized
   # @param object [CodeObjects::Base, String] the object to serialize the
   #   data for. The object can also be a string (for non-object serialization)
-  # @param data [String] the contents that should be serialized
   #
   # source://yard//lib/yard/serializers/base.rb#42
   def serialize(object, data); end
@@ -12583,8 +13086,8 @@ class YARD::Serializers::StdoutSerializer < ::YARD::Serializers::Base
 
   # Wraps text to a specific column length
   #
-  # @param text [String] the text to wrap
   # @param _length [Fixnum] the column length to wrap to
+  # @param text [String] the text to wrap
   # @return [String] the wrapped text
   #
   # source://yard//lib/yard/serializers/stdout_serializer.rb#26
@@ -12666,16 +13169,26 @@ end
 #
 # @since 0.6.0
 #
-# source://yard//lib/yard/autoload.rb#214
+# source://yard//lib/yard/autoload.rb#234
 module YARD::Server
   class << self
+    # Normalizes an HTTP request path into a relative command path.
+    #
+    # @api private
+    # @param path [String] the request path to normalize
+    # @return [String] a relative path using forward slashes
+    # @since 0.6.0
+    #
+    # source://yard//lib/yard/server.rb#8
+    def clean_path(path); end
+
     # Registers a static path to be used in static asset lookup.
     #
     # @param path [String] the pathname to register
     # @return [void]
     # @since 0.6.2
     #
-    # source://yard//lib/yard/server.rb#8
+    # source://yard//lib/yard/server.rb#17
     def register_static_path(path); end
   end
 end
@@ -12735,16 +13248,16 @@ class YARD::Server::Adapter
   def document_root=(_arg0); end
 
   # @return [Hash{String=>Array<LibraryVersion>}] a map of libraries.
-  # @see LibraryVersion LibraryVersion for information on building a list of libraries
   # @see #add_library
+  # @see LibraryVersion LibraryVersion for information on building a list of libraries
   # @since 0.6.0
   #
   # source://yard//lib/yard/server/adapter.rb#32
   def libraries; end
 
   # @return [Hash{String=>Array<LibraryVersion>}] a map of libraries.
-  # @see LibraryVersion LibraryVersion for information on building a list of libraries
   # @see #add_library
+  # @see LibraryVersion LibraryVersion for information on building a list of libraries
   # @since 0.6.0
   #
   # source://yard//lib/yard/server/adapter.rb#32
@@ -12835,7 +13348,7 @@ YARD::Server::CRLF = T.let(T.unsafe(nil), String)
 #
 # @since 0.6.0
 #
-# source://yard//lib/yard/autoload.rb#219
+# source://yard//lib/yard/autoload.rb#239
 module YARD::Server::Commands; end
 
 # This is the base command class used to implement custom commands for
@@ -12867,8 +13380,10 @@ module YARD::Server::Commands; end
 # @see #run
 # @since 0.6.0
 #
-# source://yard//lib/yard/server/commands/base.rb#34
+# source://yard//lib/yard/server/commands/base.rb#32
 class YARD::Server::Commands::Base
+  include ::YARD::Server::StaticCaching
+
   # Creates a new command object, setting attributes named by keys
   # in the options hash. After initialization, the options hash
   # is saved in {#command_options} for further inspection.
@@ -13036,7 +13551,7 @@ class YARD::Server::Commands::Base
   # @return [void]
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/commands/base.rb#180
+  # source://yard//lib/yard/server/commands/base.rb#174
   def not_found; end
 
   # Sets the headers and status code for a redirection to a given URL
@@ -13045,7 +13560,7 @@ class YARD::Server::Commands::Base
   # @raise [FinishRequest] causes the request to terminate.
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/commands/base.rb#192
+  # source://yard//lib/yard/server/commands/base.rb#186
   def redirect(url); end
 
   # Renders a specific object if provided, or a regular template rendering
@@ -13068,7 +13583,7 @@ class YARD::Server::Commands::Base
   #
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/commands/base.rb#202
+  # source://yard//lib/yard/server/commands/base.rb#196
   def add_cache_control; end
 end
 
@@ -13342,22 +13857,22 @@ class YARD::Server::Commands::LibraryIndexOptions < ::YARD::CLI::YardocOptions
   # source://yard//lib/yard/server/commands/library_index_command.rb#6
   def libraries=(_arg0); end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#9
   def serialize; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#9
   def serialize=(_arg0); end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#7
   def template; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#7
   def template=(_arg0); end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#8
   def type; end
 
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/server/commands/library_index_command.rb#8
   def type=(_arg0); end
 end
 
@@ -13622,8 +14137,8 @@ module YARD::Server::DocServerHelper
   # Modifies {Templates::Helpers::HtmlHelper#url_for} to return a URL instead
   # of a disk location.
   #
-  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param anchor [String] the anchor to link to
+  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param relative [Boolean] use a relative or absolute link
   # @return [String] the URL location of the object
   # @since 0.6.0
@@ -13634,8 +14149,8 @@ module YARD::Server::DocServerHelper
   # Modifies {Templates::Helpers::HtmlHelper#url_for_file} to return a URL instead
   # of a disk location.
   #
-  # @param filename [String, CodeObjects::ExtraFileObject] the filename to link to
   # @param anchor [String] optional anchor
+  # @param filename [String, CodeObjects::ExtraFileObject] the filename to link to
   # @return [String] the URL pointing to the file
   # @since 0.6.0
   #
@@ -13894,7 +14409,7 @@ module YARD::Server::HTTPUtils
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#223
+    # source://yard//lib/yard/server/http_utils.rb#228
     def dequote(str); end
 
     # Escapes HTTP reserved and unwise characters in +str+
@@ -13929,7 +14444,7 @@ module YARD::Server::HTTPUtils
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#112
+    # source://yard//lib/yard/server/http_utils.rb#128
     def load_mime_types(file); end
 
     # Returns the mime type of +filename+ from the list in +mime_tab+.  If no
@@ -13937,7 +14452,7 @@ module YARD::Server::HTTPUtils
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#134
+    # source://yard//lib/yard/server/http_utils.rb#139
     def mime_type(filename, mime_tab); end
 
     # Normalizes a request path.  Raises an exception if the path cannot be
@@ -13945,14 +14460,14 @@ module YARD::Server::HTTPUtils
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#31
+    # source://yard//lib/yard/server/http_utils.rb#42
     def normalize_path(path); end
 
     # Parses form data in +io+ with the given +boundary+
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#395
+    # source://yard//lib/yard/server/http_utils.rb#421
     def parse_form_data(io, boundary); end
 
     # Parses an HTTP header +raw+ into a hash of header fields with an Array
@@ -13960,42 +14475,42 @@ module YARD::Server::HTTPUtils
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#145
+    # source://yard//lib/yard/server/http_utils.rb#170
     def parse_header(raw); end
 
     # Parses the query component of a URI in +str+
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#371
+    # source://yard//lib/yard/server/http_utils.rb#390
     def parse_query(str); end
 
     # Parses q values in +value+ as used in Accept headers.
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#202
+    # source://yard//lib/yard/server/http_utils.rb#218
     def parse_qvalues(value); end
 
     # Parses a Range header value +ranges_specifier+
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#184
+    # source://yard//lib/yard/server/http_utils.rb#197
     def parse_range_header(ranges_specifier); end
 
     # Quotes and escapes quotes in +str+
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#233
+    # source://yard//lib/yard/server/http_utils.rb#236
     def quote(str); end
 
     # Splits a header value +str+ according to HTTP specification.
     #
     # @since 0.6.0
     #
-    # source://yard//lib/yard/server/http_utils.rb#175
+    # source://yard//lib/yard/server/http_utils.rb#179
     def split_header_value(str); end
 
     # Unescapes HTTP reserved and unwise characters in +str+
@@ -14124,7 +14639,7 @@ class YARD::Server::HTTPUtils::FormData < ::String
   #
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/http_utils.rb#347
+  # source://yard//lib/yard/server/http_utils.rb#358
   def to_ary; end
 
   # This FormData's body
@@ -14248,7 +14763,7 @@ class YARD::Server::LibraryNotPreparedError < ::RuntimeError; end
 #   def load_yardoc_from_http
 #   Thread.new do
 #   # zip/unzip method implementations are not shown
-#   download_zip_file("http://mysite.com/yardocs/#{self}.zip")
+#   download_zip_file("https://mysite.com/yardocs/#{self}.zip")
 #   unzip_file_to("/path/to/yardocs/#{self}")
 #   end
 #
@@ -14272,12 +14787,12 @@ class YARD::Server::LibraryNotPreparedError < ::RuntimeError; end
 # source://yard//lib/yard/server/library_version.rb#94
 class YARD::Server::LibraryVersion
   # @param name [String] the name of the library
+  # @param source [Symbol] the location of the files used to build the yardoc.
+  #   Builtin source types are +:disk+ or +:gem+.
   # @param version [String] the specific (usually, but not always, numeric) library
   #   version
   # @param yardoc [String] the location of the yardoc file, or nil if it is
   #   generated later
-  # @param source [Symbol] the location of the files used to build the yardoc.
-  #   Builtin source types are +:disk+ or +:gem+.
   # @return [LibraryVersion] a new instance of LibraryVersion
   # @since 0.6.0
   #
@@ -14287,7 +14802,7 @@ class YARD::Server::LibraryVersion
   # @return [Boolean] whether another LibraryVersion is equal to this one
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/library_version.rb#153
+  # source://yard//lib/yard/server/library_version.rb#157
   def ==(other); end
 
   # @return [Boolean] whether another LibraryVersion is equal to this one
@@ -14299,7 +14814,7 @@ class YARD::Server::LibraryVersion
   # @return [Boolean] whether another LibraryVersion is equal to this one
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/library_version.rb#153
+  # source://yard//lib/yard/server/library_version.rb#158
   def equal?(other); end
 
   # @return [Gem::Specification] a gemspec object for a given library. Used
@@ -14679,16 +15194,24 @@ end
 # @see Router Router documentation for "Caching"
 # @since 0.6.0
 #
-# source://yard//lib/yard/server/static_caching.rb#7
+# source://yard//lib/yard/server/static_caching.rb#9
 module YARD::Server::StaticCaching
+  # Caches rendered HTML response data to disk.
+  #
+  # @param data [String] the data to cache
+  # @return [void]
+  # @since 0.9.44
+  #
+  # source://yard//lib/yard/server/static_caching.rb#52
+  def cache(data); end
+
   # Called by a router to return the cached object. By default, this
   # method performs disk-based caching. To perform other forms of caching,
   # implement your own +#check_static_cache+ method and mix the module into
   # the Router class.
   #
-  # Note that caching does not occur here. This method simply checks for
-  # the existence of cached data. To actually cache a response, see
-  # {Commands::Base#cache}.
+  # This method checks for the existence of cached data. To actually cache
+  # a response, see {#cache}.
   #
   # @example Implementing In-Memory Cache Checking
   #   module MemoryCaching
@@ -14709,8 +15232,15 @@ module YARD::Server::StaticCaching
   # @see Commands::Base#cache
   # @since 0.6.0
   #
-  # source://yard//lib/yard/server/static_caching.rb#34
+  # source://yard//lib/yard/server/static_caching.rb#35
   def check_static_cache; end
+
+  private
+
+  # @since 0.6.0
+  #
+  # source://yard//lib/yard/server/static_caching.rb#65
+  def cache_path(request_path); end
 end
 
 # Stubs marshal dumps and acts a delegate class for an object by path
@@ -14749,7 +15279,7 @@ YARD::TEMPLATE_ROOT = T.let(T.unsafe(nil), String)
 
 # Namespace for Tag components
 #
-# source://yard//lib/yard/autoload.rb#248
+# source://yard//lib/yard/autoload.rb#268
 module YARD::Tags; end
 
 # Defines an attribute with a given name, using indented block data as the
@@ -14949,8 +15479,8 @@ end
 #
 # source://yard//lib/yard/tags/directives.rb#22
 class YARD::Tags::Directive
-  # @param tag [Tag] the meta-data tag containing all input to the docstring
   # @param parser [DocstringParser] the docstring parser object
+  # @param tag [Tag] the meta-data tag containing all input to the docstring
   # @return [Directive] a new instance of Directive
   # @since 0.8.0
   #
@@ -15151,15 +15681,15 @@ end
 # to a new class with its own parsing methods before running YARD. This is useful
 # if you want to change the syntax of existing tags (@see, @since, etc.)
 #
+# @example Defining a custom directive
+#   define_directive :method, :with_title_and_text, MethodDirective
 # @example Defining a custom tag
 #   define_tag "Parameter", :param, :with_types_and_name
 #   define_tag "Author", :author
-# @example Defining a custom directive
-#   define_directive :method, :with_title_and_text, MethodDirective
 # @see DefaultFactory
-# @see define_tag
-# @see define_directive
 # @see Directive
+# @see define_directive
+# @see define_tag
 #
 # source://yard//lib/yard/tags/library.rb#59
 class YARD::Tags::Library
@@ -15178,7 +15708,7 @@ class YARD::Tags::Library
   #   def run; raise NotImplementedError end
   #   end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def abstract_tag(text); end
 
   # Declares the API that the object belongs to. Does not display in
@@ -15198,7 +15728,7 @@ class YARD::Tags::Library
   #   documentation if it is listed, letting users know that the
   #   method is not to be used by external components.
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def api_tag(text); end
 
   # Declares a readonly attribute on a Struct or class.
@@ -15210,7 +15740,7 @@ class YARD::Tags::Library
   #   class MyStruct < Struct; end
   # @note This attribute is only applicable on class docstrings
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def attr_reader_tag(text); end
 
   # Declares a readwrite attribute on a Struct or class.
@@ -15222,7 +15752,7 @@ class YARD::Tags::Library
   #   class MyStruct < Struct; end
   # @note This attribute is only applicable on class docstrings
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def attr_tag(text); end
 
   # Declares a writeonly attribute on a Struct or class.
@@ -15234,7 +15764,7 @@ class YARD::Tags::Library
   #   class MyStruct < Struct; end
   # @note This attribute is only applicable on class docstrings
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def attr_writer_tag(text); end
 
   # source://yard//lib/yard/tags/library.rb#202
@@ -15246,7 +15776,7 @@ class YARD::Tags::Library
   #   # @author Foo Bar <foo@bar.com>
   #   class MyClass; end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def author_tag(text); end
 
   # Marks a method/class as deprecated with an optional description.
@@ -15264,15 +15794,15 @@ class YARD::Tags::Library
   #   def kill; end
   #   end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def deprecated_tag(text); end
 
   # Creates a new directive with tag information and a docstring parser
   # object.
   #
-  # @param tag_name [String] the name of the tag
-  # @param tag_buf [String] the tag data
   # @param parser [DocstringParser] the parser object parsing the docstring
+  # @param tag_buf [String] the tag data
+  # @param tag_name [String] the name of the tag
   # @return [Directive] the newly created directive
   #
   # source://yard//lib/yard/tags/library.rb#290
@@ -15289,7 +15819,7 @@ class YARD::Tags::Library
   #   #   "mystring".reverse #=> "gnirtsym"
   #   def reverse; end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def example_tag(text); end
 
   # A factory class to handle parsing of tags, defaults to {default_factory}
@@ -15332,7 +15862,7 @@ class YARD::Tags::Library
   #   def eject; end
   # @see tag:todo
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def note_tag(text); end
 
   # Describe an options hash in a method. The tag takes the
@@ -15353,7 +15883,7 @@ class YARD::Tags::Library
   #   def send_email(opts = {}) end
   # @note For keyword parameters, use +@param+, not +@option+.
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def option_tag(text); end
 
   # Describe that your method can be used in various
@@ -15372,7 +15902,7 @@ class YARD::Tags::Library
   #   #   @param value [Object] describe value param
   #   def set(*args) end
   #
-  # source://yard//lib/yard/tags/library.rb#161
+  # source://yard//lib/yard/tags/library.rb#160
   def overload_tag(text); end
 
   # Documents a single method parameter (either regular or keyword) with a given name, type
@@ -15383,7 +15913,7 @@ class YARD::Tags::Library
   #   # @param directory [String] the name of the directory to save to
   #   def load_page(url, directory: 'pages') end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def param_tag(text); end
 
   # source://yard//lib/yard/tags/library.rb#202
@@ -15418,7 +15948,7 @@ class YARD::Tags::Library
   #   it is redefined on the child object.
   # @see tag:api
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def private_tag(text); end
 
   # Describes that a method may raise a given exception, with
@@ -15429,7 +15959,7 @@ class YARD::Tags::Library
   #   #   sufficient funds to perform the transaction
   #   def withdraw(amount) end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def raise_tag(text); end
 
   # Describes the return value (and type or types) of a method.
@@ -15437,17 +15967,17 @@ class YARD::Tags::Library
   # where a method has distinct return cases. In this case, each
   # case should begin with "if ...".
   #
-  # @example A regular return value
-  #   # @return [Fixnum] the size of the file
-  #   def size; @file.size end
   # @example A method returns an Array or a single object
   #   # @return [String] if a single object was returned
   #   #   from the database.
   #   # @return [Array<String>] if multiple objects were
   #   #   returned.
   #   def find(query) end
+  # @example A regular return value
+  #   # @return [Fixnum] the size of the file
+  #   def size; @file.size end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def return_tag(text); end
 
   # Sets the scope of a DSL method. Only applicable to DSL method
@@ -15463,11 +15993,11 @@ class YARD::Tags::Library
   #
   # @example
   #   # Synchronizes system time using NTP.
-  #   # @see http://ntp.org/documentation.html NTP Documentation
+  #   # @see https://ntp.org/documentation.html NTP Documentation
   #   # @see NTPHelperMethods
   #   class NTPUpdater; end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def see_tag(text); end
 
   # Lists the version that the object was first added.
@@ -15480,7 +16010,7 @@ class YARD::Tags::Library
   #   applied to all children objects of that namespace unless
   #   it is redefined on the child object.
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def since_tag(text); end
 
   # Creates a new {Tag} object with a given tag name and data
@@ -15511,11 +16041,11 @@ class YARD::Tags::Library
   # @example
   #   # @todo Add support for Jabberwocky service.
   #   #   There is an open source Jabberwocky library available
-  #   #   at http://jbrwcky.org that can be easily integrated.
+  #   #   at https://jbrwcky.org that can be easily integrated.
   #   class Wonderlander; end
   # @see tag:note
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def todo_tag(text); end
 
   # Lists the version of a class, module or method. This is
@@ -15526,11 +16056,11 @@ class YARD::Tags::Library
   # of a specific object.
   #
   # @example
-  #   # The public REST API for http://jbrwcky.org
+  #   # The public REST API for https://jbrwcky.org
   #   # @version 2.0
   #   class JabberwockyAPI; end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def version_tag(text); end
 
   # Sets the visibility of a DSL method. Only applicable to
@@ -15553,7 +16083,7 @@ class YARD::Tags::Library
   # @see tag:yieldparam
   # @see tag:yieldreturn
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def yield_tag(text); end
 
   # Defines a parameter yielded by a block. If you define the
@@ -15564,7 +16094,7 @@ class YARD::Tags::Library
   #   # @yieldparam [String] name the name that is yielded
   #   def with_name(name) yield(name) end
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def yieldparam_tag(text); end
 
   # Documents the value and type that the block is expected
@@ -15575,7 +16105,7 @@ class YARD::Tags::Library
   #   def add5_block(&block) 5 + yield end
   # @see tag:return
   #
-  # source://yard//lib/yard/tags/library.rb#168
+  # source://yard//lib/yard/tags/library.rb#166
   def yieldreturn_tag(text); end
 
   private
@@ -15603,17 +16133,6 @@ class YARD::Tags::Library
     # source://yard//lib/yard/tags/library.rb#83
     def default_factory; end
 
-    # Replace the factory object responsible for parsing tags by setting
-    # this to an object (or class) that responds to +parse_TAGNAME+ methods
-    # where +TAGNAME+ is the name of the tag.
-    #
-    # You should set this value before performing any source parsing with
-    # YARD, otherwise your factory class will not be used.
-    #
-    # @example
-    #   YARD::Tags::Library.default_factory = MyFactory
-    # @see DefaultFactory
-    #
     # source://yard//lib/yard/tags/library.rb#87
     def default_factory=(factory); end
 
@@ -15626,9 +16145,9 @@ class YARD::Tags::Library
     # regular {DefaultFactory#parse_tag} factory method if none is supplied.
     #
     # @param label [#to_s] the label used when displaying the tag in templates
-    # @param tag [#to_s] the tag name to create
     # @param meth [#to_s, Class<Tag>] the {Tag} factory method to call when
     #   creating the tag or the name of the class to directly create a tag for
+    # @param tag [#to_s] the tag name to create
     #
     # source://yard//lib/yard/tags/library.rb#157
     def define_tag(label, tag, meth = T.unsafe(nil)); end
@@ -15828,19 +16347,15 @@ end
 #     # @!macro foo
 #     #   I have \$2.00 USD.
 #
-# @example Defining a simple macro
-#   # @!macro [new] returnself
-#   #   @return [self] returns itself
-# @example Using a simple macro in multiple docstrings
-#   # Documentation for map
-#   # ...
-#   # @macro returnself
-#   def map; end
+# @example Attaching a macro directly to a DSL method
+#   class Post < Resource
+#   # @!macro [attach] property
+#   #   @return [$2] the $1 property
+#   property :title, String
 #
-#   # Documentation for filter
-#   # ...
-#   # @macro returnself
-#   def filter; end
+#   # Macro will expand on this definition too
+#   property :view_count, Integer
+#   end
 # @example Attaching a macro to a class method (for DSL usage)
 #   class Resource
 #   # Defines a new property
@@ -15855,15 +16370,19 @@ end
 #   property :title, String
 #   property :view_count, Integer
 #   end
-# @example Attaching a macro directly to a DSL method
-#   class Post < Resource
-#   # @!macro [attach] property
-#   #   @return [$2] the $1 property
-#   property :title, String
+# @example Defining a simple macro
+#   # @!macro [new] returnself
+#   #   @return [self] returns itself
+# @example Using a simple macro in multiple docstrings
+#   # Documentation for map
+#   # ...
+#   # @macro returnself
+#   def map; end
 #
-#   # Macro will expand on this definition too
-#   property :view_count, Integer
-#   end
+#   # Documentation for filter
+#   # ...
+#   # @macro returnself
+#   def filter; end
 # @since 0.7.0
 #
 # source://yard//lib/yard/tags/directives.rb#257
@@ -15924,16 +16443,16 @@ end
 #
 # To define an attribute method, see {tag:!attribute}
 #
+# @example Attaching multiple methods to the same source
+#   # @!method method1
+#   # @!method method2
+#   create_methods :method1, :method2
 # @example Defining a simple method
 #   # @!method quit(username, message = "Quit")
 #   #   Sends a quit message to the server for a +username+.
 #   #   @param [String] username the username to quit
 #   #   @param [String] message the quit message
 #   quit_message_method
-# @example Attaching multiple methods to the same source
-#   # @!method method1
-#   # @!method method2
-#   create_methods :method1, :method2
 # @note This directive should only be used if there is no explicit
 #   declaration for the method in any source files (i.e., the method
 #   is declared dynamically via meta-programming). In all other cases, add
@@ -16034,7 +16553,7 @@ class YARD::Tags::OverloadTag < ::YARD::Tags::Tag
 
   # @return [Boolean]
   #
-  # source://yard//lib/yard/tags/overload_tag.rb#36
+  # source://yard//lib/yard/tags/overload_tag.rb#39
   def kind_of?(other); end
 
   # source://yard//lib/yard/tags/overload_tag.rb#28
@@ -16081,6 +16600,10 @@ end
 # You can specify the language of the code block using the types
 # specification list. By default, the code language is "ruby".
 #
+# @example Declaring a method as an attribute
+#   # This should really be an attribute
+#   # @!parse attr_reader :foo
+#   def object; @parent.object end
 # @example Documenting dynamic module inclusion
 #   class User
 #   # includes "UserMixin" and extends "UserMixin::ClassMethods"
@@ -16088,10 +16611,6 @@ end
 #   # @!parse include UserMixin
 #   # @!parse extend UserMixin::ClassMethods
 #   end
-# @example Declaring a method as an attribute
-#   # This should really be an attribute
-#   # @!parse attr_reader :foo
-#   def object; @parent.object end
 # @example Parsing C code
 #   # @!parse [c]
 #   #   void Init_Foo() {
@@ -16187,11 +16706,11 @@ end
 #   def method2; end
 # @since 0.7.0
 #
-# source://yard//lib/yard/tags/directives.rb#578
+# source://yard//lib/yard/tags/directives.rb#585
 class YARD::Tags::ScopeDirective < ::YARD::Tags::Directive
   # @since 0.7.0
   #
-  # source://yard//lib/yard/tags/directives.rb#579
+  # source://yard//lib/yard/tags/directives.rb#586
   def call; end
 end
 
@@ -16215,11 +16734,11 @@ class YARD::Tags::Tag
   # Key names are for tags that declare meta data for a specific key or name, such as +param+,
   # +raise+, etc.
   #
+  # @param name [String] optional key name which the tag refers to
   # @param tag_name [#to_s] the tag name to create the tag for
-  # @param text [String] the descriptive text for this tag
+  # @param text [String, nil] the descriptive text for this tag, or nil if none provided
   # @param types [Array<String>] optional type list of formally declared types
   #   for the tag
-  # @param name [String] optional key name which the tag refers to
   # @return [Tag] a new instance of Tag
   #
   # source://yard//lib/yard/tags/tag.rb#45
@@ -16313,7 +16832,7 @@ class YARD::Tags::TypesExplainer
     # @return [String] a plain English description of the associated types
     # @return [nil] if no types are provided or not parsable
     #
-    # source://yard//lib/yard/tags/types_explainer.rb#9
+    # source://yard//lib/yard/tags/types_explainer.rb#12
     def explain(*types); end
 
     # Provides a plain English summary of the type specification, or nil
@@ -16324,136 +16843,357 @@ class YARD::Tags::TypesExplainer
     # @return [String] a plain English description of the associated types
     # @return [nil] if no types are provided or not parsable
     #
-    # source://yard//lib/yard/tags/types_explainer.rb#17
+    # source://yard//lib/yard/tags/types_explainer.rb#20
     def explain!(*types); end
 
     private
 
+    # source://yard//lib/yard/tags/types_explainer.rb#25
     def new(*_arg0); end
   end
 end
 
+# `<...>`'s type parameters are conventionally used two ways - as a
+# homogeneous collection's implicit union of element type(s), or as
+# a class's distinct, positional type parameters, e.g.
+# `Result<Success, Failure>` - and this class renders either way,
+# chosen per instance by {#union?}. This keeps that choice entirely
+# out of the parser: every `<...>` becomes one of these, regardless
+# of name.
+#
 # @private
 #
-# source://yard//lib/yard/tags/types_explainer.rb#58
+# source://yard//lib/yard/tags/types_explainer.rb#134
 class YARD::Tags::TypesExplainer::CollectionType < ::YARD::Tags::TypesExplainer::Type
   # @return [CollectionType] a new instance of CollectionType
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#61
+  # source://yard//lib/yard/tags/types_explainer.rb#144
   def initialize(name, types); end
 
-  # source://yard//lib/yard/tags/types_explainer.rb#66
+  # source://yard//lib/yard/tags/types_explainer.rb#149
   def to_s(_singular = T.unsafe(nil)); end
 
   # Returns the value of attribute types.
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#59
+  # source://yard//lib/yard/tags/types_explainer.rb#135
   def types; end
 
   # Sets the attribute types
   #
   # @param value the value to set the attribute types to.
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#59
+  # source://yard//lib/yard/tags/types_explainer.rb#135
   def types=(_arg0); end
+
+  private
+
+  # A parsed type parameter that's itself a union (from `Foo | Bar`
+  # in e.g. `Array<Foo | Bar, Baz>`) is a {GroupType}. Since this
+  # whole parameter list is already read as one flat union, absorb
+  # such a parameter's own members into that same list instead of
+  # rendering it as a nested, parenthesized sub-union - the two mean
+  # the same thing here.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#174
+  def flattened_types; end
+
+  # A single type parameter is never ambiguous (there's nothing to
+  # distinguish a union from a positional type parameter when
+  # there's only one), so it's read as a union regardless of name;
+  # otherwise, only the known homogeneous-collection names are.
+  #
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#164
+  def union?; end
+end
+
+# Type names known in advance to be genuinely homogeneous
+# collections, where `<...>`'s type parameters really do mean
+# "any one of these". Fixed and not user-configurable - YARD has
+# no syntax for a class to declare its own `<...>` convention, so
+# this can only ever be a hardcoded, conservative list.
+#
+# source://yard//lib/yard/tags/types_explainer.rb#142
+YARD::Tags::TypesExplainer::CollectionType::UNION_COLLECTION_NAMES = T.let(T.unsafe(nil), Array)
+
+# @private
+#
+# source://yard//lib/yard/tags/types_explainer.rb#71
+class YARD::Tags::TypesExplainer::DuckType < ::YARD::Tags::TypesExplainer::Type
+  # source://yard//lib/yard/tags/types_explainer.rb#72
+  def to_s(singular = T.unsafe(nil)); end
 end
 
 # @private
 #
-# source://yard//lib/yard/tags/types_explainer.rb#72
+# source://yard//lib/yard/tags/types_explainer.rb#180
 class YARD::Tags::TypesExplainer::FixedCollectionType < ::YARD::Tags::TypesExplainer::CollectionType
-  # source://yard//lib/yard/tags/types_explainer.rb#73
+  # source://yard//lib/yard/tags/types_explainer.rb#181
   def to_s(_singular = T.unsafe(nil)); end
 end
 
 # @private
 #
-# source://yard//lib/yard/tags/types_explainer.rb#79
+# source://yard//lib/yard/tags/types_explainer.rb#95
+class YARD::Tags::TypesExplainer::GroupType < ::YARD::Tags::TypesExplainer::Type
+  # @return [GroupType] a new instance of GroupType
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#98
+  def initialize(types); end
+
+  # source://yard//lib/yard/tags/types_explainer.rb#102
+  def to_s(singular = T.unsafe(nil)); end
+
+  # Returns the value of attribute types.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#96
+  def types; end
+
+  # Sets the attribute types
+  #
+  # @param value the value to set the attribute types to.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#96
+  def types=(_arg0); end
+
+  private
+
+  # {IntersectionType} and a multi-method {DuckType} (`#foo & #bar`)
+  # both render as a bare "X and Y", with no punctuation of their own
+  # to mark where they end. Sitting next to a sibling in this group's
+  # own "or"-joined list, that reads ambiguously (e.g. "a Foo and a
+  # Bar or a Baz" doesn't show whether the "and" or the "or" binds
+  # tighter) even though the parse itself is unambiguous. Wrap those
+  # two cases in their own parens so the group's members are visually
+  # self-delimiting; every other {Type} already is (a bare name, or
+  # something with its own bracketing like {GroupType} itself).
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#117
+  def disambiguate(type, singular); end
+end
+
+# @private
+#
+# source://yard//lib/yard/tags/types_explainer.rb#187
 class YARD::Tags::TypesExplainer::HashCollectionType < ::YARD::Tags::TypesExplainer::Type
   # @return [HashCollectionType] a new instance of HashCollectionType
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#82
-  def initialize(name, key_types, value_types); end
+  # source://yard//lib/yard/tags/types_explainer.rb#190
+  def initialize(name, key_types_or_pairs, value_types = T.unsafe(nil)); end
 
-  # Returns the value of attribute key_types.
+  # Backward compatibility accessors
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#80
+  # source://yard//lib/yard/tags/types_explainer.rb#203
   def key_types; end
 
-  # Sets the attribute key_types
-  #
-  # @param value the value to set the attribute key_types to.
-  #
-  # source://yard//lib/yard/tags/types_explainer.rb#80
-  def key_types=(_arg0); end
+  # source://yard//lib/yard/tags/types_explainer.rb#208
+  def key_types=(types); end
 
-  # source://yard//lib/yard/tags/types_explainer.rb#88
+  # Returns the value of attribute key_value_pairs.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#188
+  def key_value_pairs; end
+
+  # Sets the attribute key_value_pairs
+  #
+  # @param value the value to set the attribute key_value_pairs to.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#188
+  def key_value_pairs=(_arg0); end
+
+  # source://yard//lib/yard/tags/types_explainer.rb#229
   def to_s(_singular = T.unsafe(nil)); end
 
-  # Returns the value of attribute value_types.
-  #
-  # source://yard//lib/yard/tags/types_explainer.rb#80
+  # source://yard//lib/yard/tags/types_explainer.rb#216
   def value_types; end
 
-  # Sets the attribute value_types
-  #
-  # @param value the value to set the attribute value_types to.
-  #
-  # source://yard//lib/yard/tags/types_explainer.rb#80
-  def value_types=(_arg0); end
+  # source://yard//lib/yard/tags/types_explainer.rb#221
+  def value_types=(types); end
 end
 
 # @private
 #
-# source://yard//lib/yard/tags/types_explainer.rb#96
+# source://yard//lib/yard/tags/types_explainer.rb#78
+class YARD::Tags::TypesExplainer::IntersectionType < ::YARD::Tags::TypesExplainer::Type
+  # @return [IntersectionType] a new instance of IntersectionType
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#81
+  def initialize(types); end
+
+  # source://yard//lib/yard/tags/types_explainer.rb#85
+  def to_s(singular = T.unsafe(nil)); end
+
+  # Returns the value of attribute types.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#79
+  def types; end
+
+  # Sets the attribute types
+  #
+  # @param value the value to set the attribute types to.
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#79
+  def types=(_arg0); end
+end
+
+# Regular expression to match symbol and string literals
+#
+# source://yard//lib/yard/tags/types_explainer.rb#8
+YARD::Tags::TypesExplainer::LITERALMATCH = T.let(T.unsafe(nil), Regexp)
+
+# @private
+#
+# source://yard//lib/yard/tags/types_explainer.rb#64
+class YARD::Tags::TypesExplainer::LiteralType < ::YARD::Tags::TypesExplainer::Type
+  # source://yard//lib/yard/tags/types_explainer.rb#65
+  def to_s(_singular = T.unsafe(nil)); end
+end
+
+# @private
+#
+# source://yard//lib/yard/tags/types_explainer.rb#242
 class YARD::Tags::TypesExplainer::Parser
   include ::YARD::CodeObjects
 
   # @return [Parser] a new instance of Parser
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#117
+  # source://yard//lib/yard/tags/types_explainer.rb#270
   def initialize(string); end
 
-  # source://yard//lib/yard/tags/types_explainer.rb#121
-  def parse; end
+  # @return [Array(Boolean, Array<Type>)] - finished, types
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#275
+  def parse(until_tokens: T.unsafe(nil)); end
+
+  private
+
+  # source://yard//lib/yard/tags/types_explainer.rb#524
+  def create_type(name); end
+
+  # Combines the `|`-separated conjuncts of one order-dependent-list
+  # slot (`A | B` in `Array(A | B, C)`) with the slot's final type
+  # into a single {GroupType}, the same representation `[...]`
+  # produces - so `Array(A | B, C)` and `Array([A | B], C)` describe
+  # the same type.
+  #
+  # @param conjuncts [Array<Type>] the conjuncts seen so far (may be empty)
+  # @param last_type [Type] the final conjunct in the slot
+  # @return [Type] the combined type for this slot
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#519
+  def finish_group(conjuncts, last_type); end
+
+  # Combines the conjuncts of an `A & B & ...` intersection with the
+  # final type in the chain. Consecutive duck-types (`#foo & #bar`)
+  # collapse into a single {DuckType} listing all of the methods, to
+  # match the pre-existing duck-type convention; any other mix of
+  # types becomes an {IntersectionType}.
+  #
+  # @param conjuncts [Array<Type>] the conjuncts seen so far (may be empty)
+  # @param last_type [Type] the final conjunct in the chain
+  # @return [Type] the combined type for this union slot
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#500
+  def finish_intersection(conjuncts, last_type); end
+
+  # Parses the type parameters of a `name<...>` or `name(...)` that
+  # has just been opened, in either a type list or a hash's keys.
+  #
+  # Both a fixed tuple's `(...)` and a parameterized type's `<...>`
+  # treat `,` as separating positional type parameters, and a bare
+  # `|` as grouping alternatives within just one of them
+  # (`finish_group`) - parsing doesn't need to know whether `name`
+  # means an implicit union. Whether a name's type parameters get
+  # described as a union (Array, Set) or neutrally (everything
+  # else) is purely a rendering choice, made below.
+  #
+  # @param fixed [Boolean] whether it was opened with `(` rather than `<`
+  # @param name [String] the collection's name
+  # @return [Type] the parsed collection type
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#471
+  def parse_collection(name, fixed:); end
+
+  # source://yard//lib/yard/tags/types_explainer.rb#394
+  def parse_hash_collection(name); end
+
+  # `&` (intersection) is legal anywhere a type is expected (it never
+  #   needs this distinction), accumulated via
+  #   `intersection_conjuncts`/{#finish_intersection}, and always
+  #   binds tighter than whichever separator is active: `A & B, C` is
+  #   `(A & B), C` everywhere, and `Array(A & B | C, D)` is
+  #   `Array((A & B) | C, D)` - a 2-slot tuple whose first slot is
+  #   `(A & B) or C`.
+  #
+  # `[...]` groups a union (spelled with either `,` or `|`) into a
+  #   single type usable as one conjunct of an intersection at the
+  #   top level, where a bare union would otherwise just add another
+  #   independent top-level item instead: `[A | B] & C` groups `A`
+  #   and `B` before intersecting with `C`, where `A | B & C` would
+  #   parse as the two top-level items `A` and `B & C`.
+  #
+  # @param slot_pipe [Boolean] whether `,` separates positional type
+  #   parameters/slots (a fixed tuple's `(...)`, or a parameterized
+  #   type's `<...>`), in which case a bare `|` groups alternatives
+  #   within a single one of them instead of adding another
+  #   top-level item. False for containers whose whole
+  #   comma-separated list already means "any of these" (the top
+  #   level, `{...}`, and `[...]`) - there, `,` and `|` both just add
+  #   another alternative to that same list.
+  # @return [Array(Array<Type>, Symbol)] the parsed types and the
+  #   token that ended the list
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#306
+  def parse_until(until_tokens, slot_pipe: T.unsafe(nil)); end
+
+  # @return [Array<Type>]
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#376
+  def parse_with_handlers; end
 
   class << self
-    # source://yard//lib/yard/tags/types_explainer.rb#113
+    # source://yard//lib/yard/tags/types_explainer.rb#266
     def parse(string); end
   end
 end
 
-# source://yard//lib/yard/tags/types_explainer.rb#99
+# source://yard//lib/yard/tags/types_explainer.rb#245
 YARD::Tags::TypesExplainer::Parser::TOKENS = T.let(T.unsafe(nil), Hash)
 
 # @private
 #
-# source://yard//lib/yard/tags/types_explainer.rb#26
+# source://yard//lib/yard/tags/types_explainer.rb#29
 class YARD::Tags::TypesExplainer::Type
   # @return [Type] a new instance of Type
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#29
+  # source://yard//lib/yard/tags/types_explainer.rb#32
   def initialize(name); end
 
   # Returns the value of attribute name.
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#27
+  # source://yard//lib/yard/tags/types_explainer.rb#30
   def name; end
 
   # Sets the attribute name
   #
   # @param value the value to set the attribute name to.
   #
-  # source://yard//lib/yard/tags/types_explainer.rb#27
+  # source://yard//lib/yard/tags/types_explainer.rb#30
   def name=(_arg0); end
 
-  # source://yard//lib/yard/tags/types_explainer.rb#33
+  # source://yard//lib/yard/tags/types_explainer.rb#36
   def to_s(singular = T.unsafe(nil)); end
 
-  private
+  protected
 
-  # source://yard//lib/yard/tags/types_explainer.rb#45
-  def list_join(list); end
+  # @return ["a", "an"] whichever indefinite article precedes `word`
+  #
+  # source://yard//lib/yard/tags/types_explainer.rb#58
+  def indefinite_article(word); end
+
+  # source://yard//lib/yard/tags/types_explainer.rb#46
+  def list_join(list, with: T.unsafe(nil)); end
 end
 
 # Modifies the current parsing visibility (public, protected, or private).
@@ -16475,17 +17215,17 @@ end
 #   def method2; end
 # @since 0.7.0
 #
-# source://yard//lib/yard/tags/directives.rb#610
+# source://yard//lib/yard/tags/directives.rb#617
 class YARD::Tags::VisibilityDirective < ::YARD::Tags::Directive
   # @since 0.7.0
   #
-  # source://yard//lib/yard/tags/directives.rb#611
+  # source://yard//lib/yard/tags/directives.rb#618
   def call; end
 end
 
 # Namespace for templating system
 #
-# source://yard//lib/yard/autoload.rb#271
+# source://yard//lib/yard/autoload.rb#291
 module YARD::Templates; end
 
 # This module manages all creation, handling and rendering of {Template}
@@ -16555,8 +17295,8 @@ module YARD::Templates::Engine
 
     # Forces creation of a template at +path+ within a +full_path+.
     #
-    # @param path [String] the path name of the template
     # @param full_paths [Array<String>] the full path on disk of the template
+    # @param path [String] the path name of the template
     # @return [Template] the template module representing the +path+
     #
     # source://yard//lib/yard/templates/engine.rb#52
@@ -16638,7 +17378,7 @@ end
 
 # Namespace for template helpers
 #
-# source://yard//lib/yard/autoload.rb#272
+# source://yard//lib/yard/autoload.rb#292
 module YARD::Templates::Helpers; end
 
 # The base helper module included in all templates.
@@ -16654,13 +17394,13 @@ module YARD::Templates::Helpers::BaseHelper
   # source://yard//lib/yard/templates/helpers/base_helper.rb#196
   def format_object_title(object); end
 
+  # @example Formatted type of a method
+  #   o = MethodObject.new(:root, :to_s)
+  #   format_object_type(o) # => "Method"
   # @example Formatted type of an exception class
   #   o = ClassObject.new(:root, :MyError)
   #   o.superclass = P('RuntimeError')
   #   format_object_type(o) # => "Exception"
-  # @example Formatted type of a method
-  #   o = MethodObject.new(:root, :to_s)
-  #   format_object_type(o) # => "Method"
   # @param object [CodeObjects::Base] the object to retrieve the type for
   # @return [String] the human-readable formatted {CodeObjects::Base#type #type}
   #   for the object
@@ -16682,8 +17422,8 @@ module YARD::Templates::Helpers::BaseHelper
   #   format_types(['String', 'Array']) #=> "(String, Array)"
   # @example Formatting types without surrounding brackets
   #   format_types(['String', 'Array'], false) #=> "String, Array"
-  # @param list [Array<String>] a list of types
   # @param brackets [Boolean] whether to surround the types in brackets
+  # @param list [Array<String>] a list of types
   # @return [String] the formatted list of Ruby types
   #
   # source://yard//lib/yard/templates/helpers/base_helper.rb#168
@@ -16706,9 +17446,9 @@ module YARD::Templates::Helpers::BaseHelper
 
   # Links to an extra file
   #
+  # @param anchor [String] optional anchor
   # @param filename [String] the filename to link to
   # @param title [String] the title of the link
-  # @param anchor [String] optional anchor
   # @return [String] the link to the file
   # @since 0.5.5
   #
@@ -16744,9 +17484,9 @@ module YARD::Templates::Helpers::BaseHelper
 
   # Links to a URL
   #
-  # @param url [String] the URL to link to
-  # @param title [String] the optional title to display the link as
   # @param params [Hash] optional parameters for the link
+  # @param title [String] the optional title to display the link as
+  # @param url [String] the URL to link to
   # @return [String] the linked URL
   #
   # source://yard//lib/yard/templates/helpers/base_helper.rb#141
@@ -16755,14 +17495,14 @@ module YARD::Templates::Helpers::BaseHelper
   # Links objects or URLs. This method will delegate to the correct +link_+
   # method depending on the arguments passed in.
   #
-  # @example Linking a URL
-  #   linkify('http://example.com')
   # @example Including docstring contents of an object
   #   linkify('include:YARD::Docstring')
-  # @example Linking to an extra file
-  #   linkify('file:README')
+  # @example Linking a URL
+  #   linkify('https://example.com')
   # @example Linking an object by path
   #   linkify('YARD::Docstring')
+  # @example Linking to an extra file
+  #   linkify('file:README')
   #
   # source://yard//lib/yard/templates/helpers/base_helper.rb#55
   def linkify(*args); end
@@ -16782,7 +17522,7 @@ module YARD::Templates::Helpers::BaseHelper
   # @return [CodeObjects::Base] the object representing the current generated
   #   page. Might not be the current {#object} when inside sub-templates.
   #
-  # source://yard//lib/yard/templates/helpers/base_helper.rb#11
+  # source://yard//lib/yard/templates/helpers/base_helper.rb#9
   def owner; end
 
   # Runs a list of objects against the {Verifier} object passed into the
@@ -16835,7 +17575,7 @@ end
 
 # The helper module for HTML templates.
 #
-# source://yard//lib/yard/templates/helpers/html_helper.rb#7
+# source://yard//lib/yard/templates/helpers/html_helper.rb#11
 module YARD::Templates::Helpers::HtmlHelper
   include ::YARD::Templates::Helpers::MarkupHelper
   include ::YARD::Templates::Helpers::ModuleHelper
@@ -16844,7 +17584,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param object [CodeObjects::Base] the object to get an anchor for
   # @return [String] the anchor for a specific object
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#347
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#342
   def anchor_for(object); end
 
   # Returns the current character set. The default value can be overridden
@@ -16855,26 +17595,26 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the current character set
   # @since 0.5.4
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#574
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#569
   def charset; end
 
   # Formats a list of objects and links them
   #
   # @return [String] a formatted list of objects
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#458
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#453
   def format_object_name_list(objects); end
 
   # Formats a list of types from a tag.
   #
-  # @param typelist [Array<String>, FalseClass] the list of types to be formatted.
   # @param brackets [Boolean] omits the surrounding
   #   brackets if +brackets+ is set to +false+.
+  # @param typelist [Array<String>, FalseClass] the list of types to be formatted.
   # @return [String] the list of types formatted
   #   as [Type1, Type2, ...] with the types linked
   #   to their respective descriptions.
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#476
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#471
   def format_types(typelist, brackets = T.unsafe(nil)); end
 
   # Escapes HTML entities
@@ -16882,7 +17622,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param text [String] the text to escape
   # @return [String] the HTML with escaped entities
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#23
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#46
   def h(text); end
 
   # Converts Asciidoc to HTML
@@ -16890,7 +17630,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param text [String] input Asciidoc text
   # @return [String] output HTML
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#109
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#138
   def html_markup_asciidoc(text); end
 
   # Converts HTML to HTML
@@ -16899,7 +17639,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#168
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#197
   def html_markup_html(text); end
 
   # Converts Markdown to HTML
@@ -16908,13 +17648,13 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#78
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#101
   def html_markup_markdown(text); end
 
   # @return [String] the same text with no markup
   # @since 0.6.6
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#160
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#189
   def html_markup_none(text); end
 
   # Converts org-mode to HTML
@@ -16922,7 +17662,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param text [String] input org-mode text
   # @return [String] output HTML
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#102
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#131
   def html_markup_org(text); end
 
   # Converts plaintext to pre-formatted HTML
@@ -16931,7 +17671,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#146
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#175
   def html_markup_pre(text); end
 
   # Converts RDoc formatting (SimpleMarkup) to HTML
@@ -16940,7 +17680,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#136
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#165
   def html_markup_rdoc(text); end
 
   # Highlights Ruby source. Similar to {#html_syntax_highlight}, but
@@ -16951,7 +17691,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the highlighted HTML
   # @since 0.7.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#179
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#208
   def html_markup_ruby(source); end
 
   # Converts plaintext to regular HTML
@@ -16960,7 +17700,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#154
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#183
   def html_markup_text(text); end
 
   # Converts Textile to HTML
@@ -16969,7 +17709,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#118
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#147
   def html_markup_textile(text); end
 
   # Converts plaintext to strict Textile (hard breaks)
@@ -16978,7 +17718,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the output HTML
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#128
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#157
   def html_markup_textile_strict(text); end
 
   # Syntax highlights +source+ in language +type+.
@@ -16990,43 +17730,43 @@ module YARD::Templates::Helpers::HtmlHelper
   #   :plain for no syntax highlighting.
   # @return [String] the highlighted source
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#199
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#228
   def html_syntax_highlight(source, type = T.unsafe(nil)); end
 
   # @return [String] unhighlighted source
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#210
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#239
   def html_syntax_highlight_plain(source); end
 
   # Turns text into HTML using +markup+ style formatting.
   #
-  # @param text [String] the text to format
   # @param markup [Symbol] examples are +:markdown+, +:textile+, +:rdoc+.
   #   To add a custom markup type, see {MarkupHelper}
+  # @param text [String] the text to format
   # @return [String] the HTML
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#57
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#80
   def htmlify(text, markup = T.unsafe(nil)); end
 
   # @return [String] HTMLified text as a single line (paragraphs removed)
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#184
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#213
   def htmlify_line(*args); end
 
   # Inserts an include link while respecting inlining
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#296
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#291
   def insert_include(text, markup = T.unsafe(nil)); end
 
   # Links to an extra file
   #
+  # @param anchor [String] optional anchor
   # @param filename [String] the filename to link to
   # @param title [String] the title of the link
-  # @param anchor [String] optional anchor
   # @return [String] the link to the file
   # @since 0.5.5
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#270
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#265
   def link_file(filename, title = T.unsafe(nil), anchor = T.unsafe(nil)); end
 
   # Include a file as a docstring in output
@@ -17035,7 +17775,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the file's contents
   # @since 0.7.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#282
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#277
   def link_include_file(file); end
 
   # Includes an object's docstring into output.
@@ -17044,7 +17784,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the object's docstring (no tags)
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#291
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#286
   def link_include_object(obj); end
 
   # Links to an object with an optional title
@@ -17053,85 +17793,85 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param title [String] the title to use for the link
   # @return [String] the linked object
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#301
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#296
   def link_object(obj, title = T.unsafe(nil), anchor = T.unsafe(nil), relative = T.unsafe(nil)); end
 
   # Links to a URL
   #
-  # @param url [String] the URL to link to
-  # @param title [String] the optional title to display the link as
   # @param params [Hash] optional parameters for the link
+  # @param title [String] the optional title to display the link as
+  # @param url [String] the URL to link to
   # @return [String] the linked URL
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#332
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#327
   def link_url(url, title = T.unsafe(nil), params = T.unsafe(nil)); end
 
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#400
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#395
   def mtime(_file); end
 
   # Returns the URL for an object.
   #
-  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param anchor [String] the anchor to link to
+  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param relative [Boolean] use a relative or absolute link
   # @return [String] the URL location of the object
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#368
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#394
   def mtime_url(obj, anchor = T.unsafe(nil), relative = T.unsafe(nil)); end
 
   # Resolves any text in the form of +{Name}+ to the object specified by
   # Name. Also supports link titles in the form +{Name title}+.
   #
-  # @example Linking to an instance method
-  #   resolve_links("{MyClass#method}") # => "<a href='...'>MyClass#method</a>"
   # @example Linking to a class with a title
   #   resolve_links("{A::B::C the C class}") # => "<a href='...'>the c class</a>"
+  # @example Linking to an instance method
+  #   resolve_links("{MyClass#method}") # => "<a href='...'>MyClass#method</a>"
   # @param text [String] the text to resolve links in
   # @return [String] HTML with linkified references
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#225
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#254
   def resolve_links(text); end
 
   # Formats the signature of method +meth+.
   #
-  # @param meth [CodeObjects::MethodObject] the method object to list
-  #   the signature of
-  # @param link [Boolean] whether to link the method signature to the details view
-  # @param show_extras [Boolean] whether to show extra meta-data (visibility, attribute info)
   # @param full_attr_name [Boolean] whether to show the full attribute name
   #   ("name=" instead of "name")
+  # @param link [Boolean] whether to link the method signature to the details view
+  # @param meth [CodeObjects::MethodObject] the method object to list
+  #   the signature of
+  # @param show_extras [Boolean] whether to show extra meta-data (visibility, attribute info)
   # @return [String] the formatted method signature
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#529
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#524
   def signature(meth, link = T.unsafe(nil), show_extras = T.unsafe(nil), full_attr_name = T.unsafe(nil)); end
 
   # Get the return types for a method signature.
   #
-  # @param meth [CodeObjects::MethodObject] the method object
   # @param link [Boolean] whether to link the types
+  # @param meth [CodeObjects::MethodObject] the method object
   # @return [String] the signature types
   # @since 0.5.3
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#492
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#487
   def signature_types(meth, link = T.unsafe(nil)); end
 
   # Returns the URL for an object.
   #
-  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param anchor [String] the anchor to link to
+  # @param obj [String, CodeObjects::Base] the object (or object path) to link to
   # @param relative [Boolean] use a relative or absolute link
   # @return [String] the URL location of the object
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#368
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#363
   def url_for(obj, anchor = T.unsafe(nil), relative = T.unsafe(nil)); end
 
   # Returns the URL for a specific file
   #
-  # @param filename [String, CodeObjects::ExtraFileObject] the filename to link to
   # @param anchor [String] optional anchor
+  # @param filename [String, CodeObjects::ExtraFileObject] the filename to link to
   # @return [String] the URL pointing to the file
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#407
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#402
   def url_for_file(filename, anchor = T.unsafe(nil)); end
 
   # Returns the URL for the frameset page
@@ -17139,7 +17879,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the URL pointing to the frames page
   # @since 0.8.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#434
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#429
   def url_for_frameset; end
 
   # Returns the URL for the alphabetic index page
@@ -17147,7 +17887,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the URL pointing to the first main page the
   #   user should see.
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#450
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#445
   def url_for_index; end
 
   # Returns the URL for a list type
@@ -17156,7 +17896,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the URL pointing to the list
   # @since 0.8.0
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#426
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#421
   def url_for_list(type); end
 
   # Returns the URL for the main page (README or alphabetic index)
@@ -17164,7 +17904,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] the URL pointing to the first main page the
   #   user should see.
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#442
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#437
   def url_for_main; end
 
   private
@@ -17173,18 +17913,18 @@ module YARD::Templates::Helpers::HtmlHelper
   #
   # @since 0.5.3
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#609
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#648
   def convert_method_to_overload(meth); end
 
   # Parses code block's HTML attributes in order to detect the programming
   # language of what's enclosed in that code block.
   #
-  # @param pre_html_attrs [String, nil] HTML attribute list of +pre+ element
   # @param code_html_attrs [String, nil] HTML attribute list of +code+
   #   element
+  # @param pre_html_attrs [String, nil] HTML attribute list of +pre+ element
   # @return [String, nil] detected programming language
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#664
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#708
   def detect_lang_in_codeblock_attributes(pre_html_attrs, code_html_attrs); end
 
   # Parses code blocks out of html and performs syntax highlighting
@@ -17194,7 +17934,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @return [String] highlighted html
   # @see #html_syntax_highlight
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#640
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#679
   def parse_codeblocks(html); end
 
   # Parses !!!lang out of codeblock, returning the codeblock language
@@ -17205,15 +17945,18 @@ module YARD::Templates::Helpers::HtmlHelper
   #   remaining source
   # @since 0.7.5
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#624
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#663
   def parse_lang_for_codeblock(source); end
+
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#594
+  def resolve_links_in_text(text); end
 
   # Converts a set of hash options into HTML attributes for a tag
   #
   # @param opts [Hash{String => String}] the tag options
   # @return [String] the tag attributes of an HTML tag
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#603
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#642
   def tag_attrs(opts = T.unsafe(nil)); end
 
   # Escapes a URL
@@ -17221,7 +17964,7 @@ module YARD::Templates::Helpers::HtmlHelper
   # @param text [String] the URL
   # @return [String] the escaped URL
   #
-  # source://yard//lib/yard/templates/helpers/html_helper.rb#31
+  # source://yard//lib/yard/templates/helpers/html_helper.rb#54
   def urlencode(text); end
 
   class << self
@@ -17230,19 +17973,27 @@ module YARD::Templates::Helpers::HtmlHelper
     # @param text [String] the URL
     # @return [String] the escaped URL
     #
-    # source://yard//lib/yard/templates/helpers/html_helper.rb#31
+    # source://yard//lib/yard/templates/helpers/html_helper.rb#70
     def urlencode(text); end
   end
 end
 
 # @private
 #
-# source://yard//lib/yard/templates/helpers/html_helper.rb#15
+# source://yard//lib/yard/templates/helpers/html_helper.rb#19
 YARD::Templates::Helpers::HtmlHelper::ASCIIDOC_ATTRIBUTES = T.let(T.unsafe(nil), Hash)
+
+# The Commonmarker 1.x and 2.x defaults. Commonmarker 3.0 defaults to
+# plain CommonMark, so these are passed explicitly to keep the same output.
+#
+# @private
+#
+# source://yard//lib/yard/templates/helpers/html_helper.rb#24
+YARD::Templates::Helpers::HtmlHelper::COMMONMARKER_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # @private
 #
-# source://yard//lib/yard/templates/helpers/html_helper.rb#12
+# source://yard//lib/yard/templates/helpers/html_helper.rb#16
 YARD::Templates::Helpers::HtmlHelper::URLMATCH = T.let(T.unsafe(nil), Regexp)
 
 # Helper methods for syntax highlighting.
@@ -17256,25 +18007,599 @@ module YARD::Templates::Helpers::HtmlSyntaxHighlightHelper
   # @param source [String] the Ruby source code
   # @return [String] the highlighted Ruby source
   #
-  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#12
+  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#17
   def html_syntax_highlight_ruby(source); end
 
   private
 
-  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#63
+  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#68
   def clean_token_object(token_obj); end
 
-  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#45
+  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#50
   def html_syntax_highlight_ruby_legacy(source); end
 
-  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#22
+  # source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#27
   def html_syntax_highlight_ruby_ripper(source); end
 end
 
+# Matches source that has already been highlighted (i.e. contains a span tag).
+# Used to avoid double-processing pre-highlighted HTML in the rescue clause of
+# {#html_syntax_highlight_ruby_ripper} and in the {HtmlHelper#parse_codeblocks} guard.
+#
+# source://yard//lib/yard/templates/helpers/html_syntax_highlight_helper.rb#12
+YARD::Templates::Helpers::HtmlSyntaxHighlightHelper::ALREADY_HIGHLIGHTED_RE = T.let(T.unsafe(nil), Regexp)
+
 # Namespace for markup providers
 #
-# source://yard//lib/yard/autoload.rb#273
+# source://yard//lib/yard/autoload.rb#293
 module YARD::Templates::Helpers::Markup; end
+
+# source://yard//lib/yard/templates/helpers/markup/html_entities.rb#7
+module YARD::Templates::Helpers::Markup::HtmlEntities; end
+
+# HTML named character references from WHATWG entities.json.
+#
+# source://yard//lib/yard/templates/helpers/markup/html_entities.rb#9
+YARD::Templates::Helpers::Markup::HtmlEntities::ENTITIES = T.let(T.unsafe(nil), Hash)
+
+# A built-in formatter that implements a practical subset of GitHub
+# flavored Markdown plus common RDoc markup forms.
+#
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#14
+class YARD::Templates::Helpers::Markup::HybridMarkdown
+  # @option options
+  # @param options [Hash] options for the formatter.
+  # @param text [String] the Markdown text to format.
+  # @return [HybridMarkdown] a new instance of HybridMarkdown
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#74
+  def initialize(text, options = T.unsafe(nil)); end
+
+  # Returns the value of attribute from_path.
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#15
+  def from_path; end
+
+  # Sets the attribute from_path
+  #
+  # @param value the value to set the attribute from_path to.
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#15
+  def from_path=(_arg0); end
+
+  # @return [String] the formatted HTML.
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#81
+  def to_html; end
+
+  private
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2118
+  def append_folded_codepoint(buffer, codepoint); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2091
+  def ascii_only_compat?(text); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1602
+  def ascii_punctuation_char?(char); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#799
+  def autolink_urls(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1544
+  def available_delimiter_length(token); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#893
+  def blank_line?(line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1136
+  def block_boundary?(line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2003
+  def blockquote_open_fence?(quoted_lines); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2019
+  def blockquote_paragraph_context?(quoted_lines); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#958
+  def blockquote_start?(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1001
+  def code_block(text, lang = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#924
+  def colon_indented_code_block_start?(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1939
+  def consume_columns(text, columns, start_column = T.unsafe(nil), normalize_remaining = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1774
+  def contains_nested_link?(label, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1521
+  def decode_entities(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1866
+  def decode_entity(entity); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1557
+  def delimiter_flags(text, run_start, run_end, char); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2083
+  def each_char_compat(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1645
+  def escape_autolink_url(url); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1626
+  def escape_list_marker_text(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1641
+  def escape_url(url); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1007
+  def extract_codeblock_language(text, lang = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#828
+  def extract_reference_definitions(text); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1056
+  def fence_closer?(line, char, min_length); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#905
+  def fenced_code_start?(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1487
+  def find_braced_text_link_label_end(text, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1321
+  def find_closing_bracket(text, open_index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1339
+  def find_matching_backtick_run(text, index, length); end
+
+  # Scans +text+ from +index+ for the "]:" that closes a reference
+  # label. Returns the position of the "]" and nil when it is found;
+  # nil and nil when the label can never close; or nil and the index
+  # to resume from when +text+ runs out first, so that a caller adding
+  # more lines need not rescan what it has already seen.
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1752
+  def find_reference_label_end(text, index = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#728
+  def format_emphasis(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#510
+  def format_inline(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#795
+  def format_strikethrough(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1884
+  def h(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1023
+  def heading_id(text); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1847
+  def html_block_end?(type, line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#962
+  def html_block_start?(line, interrupt_paragraph = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1830
+  def html_block_type(line, interrupt_paragraph = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1513
+  def image_html(label, dest, title = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#913
+  def indented_code_block_start?(lines, index, previous_block_type = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#909
+  def indented_code_start?(line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1618
+  def indented_to?(line, indent); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#564
+  def inside_angle_autolink_candidate?(text, index); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#952
+  def labeled_list_start?(lines, index); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1992
+  def lazy_blockquote_continuation?(quoted_lines, line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1614
+  def leading_columns(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1505
+  def link_html(label, dest, title = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1125
+  def list_item_padding(marker); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#943
+  def list_start?(line, interrupt_paragraph = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2058
+  def loose_list_item_continuation?(item_lines); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1535
+  def normalize_code_span(code); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2033
+  def normalize_heading_line(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2029
+  def normalize_paragraph_line(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#870
+  def normalize_reference_label(label); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1548
+  def odd_match_disallowed?(opener, closer); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2067
+  def open_fence_in_lines?(lines); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1029
+  def parse_atx_heading(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#428
+  def parse_blockquote(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#87
+  def parse_blocks(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1043
+  def parse_fence_opener(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#201
+  def parse_fenced_code(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#150
+  def parse_heading(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#464
+  def parse_html_block(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#221
+  def parse_indented_code(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1355
+  def parse_inline_destination(text, index, placeholders = T.unsafe(nil)); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#393
+  def parse_labeled_list(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#822
+  def parse_labeled_list_line(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#281
+  def parse_list(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1070
+  def parse_list_marker(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#485
+  def parse_paragraph(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1142
+  def parse_reference_definition(label, definition); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1649
+  def parse_reference_definition_block(lines, index, previous_line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#166
+  def parse_setext_heading(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#252
+  def parse_table(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1458
+  def parse_text_link_destination(text, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#238
+  def parse_yard_indented_code(lines, index); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1814
+  def percent_encode_url(text, allowed_re); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1451
+  def plain_text(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#588
+  def protect_autolinks(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#696
+  def protect_braced_text_links(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#533
+  def protect_code_spans(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#616
+  def protect_entities(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#608
+  def protect_escaped_characters(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#620
+  def protect_hard_breaks(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#632
+  def protect_inline_images(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#642
+  def protect_inline_links(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#596
+  def protect_raw_html(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#624
+  def protect_rdoc_images(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#652
+  def protect_reference_images(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#656
+  def protect_reference_links(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#660
+  def protect_single_word_text_links(text, placeholders); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#577
+  def protect_yard_links(text, placeholders); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1582
+  def punctuation_char?(char); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1721
+  def reference_definition_context?(previous_line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1527
+  def reference_definition_continuation?(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1741
+  def reference_definition_replacement_line(line, prefix); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#884
+  def reference_image_html(alt, ref); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#875
+  def reference_link_html(label, ref); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1204
+  def replace_inline_constructs(text, placeholders, prefix); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#813
+  def restore_placeholders(text, placeholders); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1129
+  def same_list_type?(base, other); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1896
+  def scan_leading_columns(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1916
+  def scan_padding_columns(text, index, start_column); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1252
+  def scan_reference_constructs(text, placeholders, kind); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#901
+  def setext_underline_line?(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2037
+  def split_blockquote_prefix(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1892
+  def split_lines(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1729
+  def split_reference_container_prefix(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#976
+  def split_table_row(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#817
+  def store_placeholder(placeholders, html); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2053
+  def strip_blockquote_marker(line); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1064
+  def strip_fenced_indent(line, indent); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1622
+  def strip_list_item_indent(line, content_indent); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1014
+  def strip_trailing_punctuation(url); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#980
+  def table_alignment(cell); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#971
+  def table_row?(line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#966
+  def table_start?(lines, index); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#897
+  def thematic_break?(line); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1802
+  def unclosed_reference_title?(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1888
+  def unescape_markdown_punctuation(text); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2107
+  def unicode_casefold_compat(text); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1588
+  def unicode_symbol_char?(char); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#989
+  def unindent(lines); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#997
+  def unindent_indented_code(lines); end
+
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#2099
+  def utf8_bytes(char); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#1578
+  def whitespace_char?(char); end
+
+  # @return [Boolean]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#935
+  def yard_indented_code_start?(lines, index); end
+end
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#17
+YARD::Templates::Helpers::Markup::HybridMarkdown::ATX_HEADING_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#68
+YARD::Templates::Helpers::Markup::HybridMarkdown::AUTOLINK_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#28
+YARD::Templates::Helpers::Markup::HybridMarkdown::BLOCKQUOTE_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#63
+YARD::Templates::Helpers::Markup::HybridMarkdown::CODE_LANG_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#61
+YARD::Templates::Helpers::Markup::HybridMarkdown::ENTITY_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#66
+YARD::Templates::Helpers::Markup::HybridMarkdown::ESCAPABLE_CHARS_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#20
+YARD::Templates::Helpers::Markup::HybridMarkdown::FENCE_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#29
+YARD::Templates::Helpers::Markup::HybridMarkdown::HTML_BLOCK_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#41
+YARD::Templates::Helpers::Markup::HybridMarkdown::HTML_BLOCK_TAGS = T.let(T.unsafe(nil), Array)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#48
+YARD::Templates::Helpers::Markup::HybridMarkdown::HTML_TAG_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#26
+YARD::Templates::Helpers::Markup::HybridMarkdown::LABEL_LIST_BRACKET_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#27
+YARD::Templates::Helpers::Markup::HybridMarkdown::LABEL_LIST_COLON_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#24
+YARD::Templates::Helpers::Markup::HybridMarkdown::ORDERED_LIST_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#65
+YARD::Templates::Helpers::Markup::HybridMarkdown::PLACEHOLDER_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#67
+YARD::Templates::Helpers::Markup::HybridMarkdown::RDOC_ESCAPED_CAPITALIZED_CROSSREF_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#18
+YARD::Templates::Helpers::Markup::HybridMarkdown::RDOC_HEADING_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#25
+YARD::Templates::Helpers::Markup::HybridMarkdown::RDOC_ORDERED_LIST_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#64
+YARD::Templates::Helpers::Markup::HybridMarkdown::REFERENCE_DEF_START_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#19
+YARD::Templates::Helpers::Markup::HybridMarkdown::SETEXT_HEADING_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#22
+YARD::Templates::Helpers::Markup::HybridMarkdown::TABLE_SEPARATOR_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#69
+YARD::Templates::Helpers::Markup::HybridMarkdown::TAB_WIDTH = T.let(T.unsafe(nil), Integer)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#21
+YARD::Templates::Helpers::Markup::HybridMarkdown::THEMATIC_BREAK_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#23
+YARD::Templates::Helpers::Markup::HybridMarkdown::UNORDERED_LIST_RE = T.let(T.unsafe(nil), Regexp)
+
+# source://yard//lib/yard/templates/helpers/markup/hybrid_markdown.rb#62
+YARD::Templates::Helpers::Markup::HybridMarkdown::YARD_LINK_RE = T.let(T.unsafe(nil), Regexp)
 
 # source://yard//lib/yard/templates/helpers/markup/rdoc_markdown.rb#13
 class YARD::Templates::Helpers::Markup::RDocMarkdown < ::YARD::Templates::Helpers::Markup::RDocMarkup
@@ -17289,24 +18614,27 @@ end
 
 # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#12
 class YARD::Templates::Helpers::Markup::RDocMarkup
+  # @param text [String]
   # @return [RDocMarkup] a new instance of RDocMarkup
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#41
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#46
   def initialize(text); end
 
   # Returns the value of attribute from_path.
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#35
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#39
   def from_path; end
 
   # Sets the attribute from_path
   #
   # @param value the value to set the attribute from_path to.
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#35
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#39
   def from_path=(_arg0); end
 
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#50
+  # @return [String]
+  #
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#56
   def to_html; end
 
   private
@@ -17316,14 +18644,14 @@ class YARD::Templates::Helpers::Markup::RDocMarkup
   #
   # @todo Refactor into own SimpleMarkup subclass
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#87
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#93
   def fix_dash_dash(text); end
 
   # Fixes RDoc behaviour with ++ only supporting alphanumeric text.
   #
   # @todo Refactor into own SimpleMarkup subclass
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#66
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#72
   def fix_typewriter(text); end
 end
 
@@ -17332,27 +18660,27 @@ YARD::Templates::Helpers::Markup::RDocMarkup::MARKUP = RDoc::Markup
 
 # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#13
 class YARD::Templates::Helpers::Markup::RDocMarkupToHtml < ::RDoc::Markup::ToHtml
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#16
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#15
   def initialize; end
 
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#100
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#106
   def accept_paragraph(*args); end
 
   # Returns the value of attribute from_path.
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#93
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#99
   def from_path; end
 
   # Sets the attribute from_path
   #
   # @param value the value to set the attribute from_path to.
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#93
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#99
   def from_path=(_arg0); end
 
   # Disable auto-link of URLs
   #
-  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#96
+  # source://yard//lib/yard/templates/helpers/markup/rdoc_markup.rb#102
   def handle_special_HYPERLINK(special); end
 end
 
@@ -17372,7 +18700,7 @@ module YARD::Templates::Helpers::MarkupHelper
   #
   # @return [Boolean] whether the markup provider was successfully loaded.
   #
-  # source://yard//lib/yard/templates/helpers/markup_helper.rb#87
+  # source://yard//lib/yard/templates/helpers/markup_helper.rb#89
   def load_markup_provider(type = T.unsafe(nil)); end
 
   # Gets the markup provider class/module constant for a markup type
@@ -17381,7 +18709,7 @@ module YARD::Templates::Helpers::MarkupHelper
   # @param type [Symbol] the markup type (:rdoc, :markdown, etc.)
   # @return [Class] the markup class
   #
-  # source://yard//lib/yard/templates/helpers/markup_helper.rb#158
+  # source://yard//lib/yard/templates/helpers/markup_helper.rb#160
   def markup_class(type = T.unsafe(nil)); end
 
   # Strips any shebang lines on the file contents that pertain to
@@ -17391,7 +18719,7 @@ module YARD::Templates::Helpers::MarkupHelper
   # @return [String] the file contents minus any preprocessing tags
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/markup_helper.rb#149
+  # source://yard//lib/yard/templates/helpers/markup_helper.rb#151
   def markup_file_contents(contents); end
 
   # Checks for a shebang or looks at the file extension to determine
@@ -17410,7 +18738,7 @@ module YARD::Templates::Helpers::MarkupHelper
   # @see MARKUP_EXTENSIONS
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/helpers/markup_helper.rb#133
+  # source://yard//lib/yard/templates/helpers/markup_helper.rb#135
   def markup_for_file(contents, filename); end
 
   # Gets the markup provider name for a markup type
@@ -17419,7 +18747,7 @@ module YARD::Templates::Helpers::MarkupHelper
   # @param type [Symbol] the markup type (:rdoc, :markdown, etc.)
   # @return [Symbol] the markup provider name (usually the gem name of the library)
   #
-  # source://yard//lib/yard/templates/helpers/markup_helper.rb#168
+  # source://yard//lib/yard/templates/helpers/markup_helper.rb#170
   def markup_provider(type = T.unsafe(nil)); end
 
   class << self
@@ -17452,13 +18780,13 @@ end
 #
 # @since 0.6.0
 #
-# source://yard//lib/yard/templates/helpers/markup_helper.rb#61
+# source://yard//lib/yard/templates/helpers/markup_helper.rb#63
 YARD::Templates::Helpers::MarkupHelper::MARKUP_EXTENSIONS = T.let(T.unsafe(nil), Hash)
 
 # Contains the Regexp object that matches the shebang line of extra
 # files to detect the markup type.
 #
-# source://yard//lib/yard/templates/helpers/markup_helper.rb#74
+# source://yard//lib/yard/templates/helpers/markup_helper.rb#76
 YARD::Templates::Helpers::MarkupHelper::MARKUP_FILE_SHEBANG = T.let(T.unsafe(nil), Regexp)
 
 # The default list of markup providers for each markup type
@@ -17507,8 +18835,8 @@ end
 module YARD::Templates::Helpers::ModuleHelper
   # Prunes the method listing by running the verifier and removing attributes/aliases
   #
-  # @param list [Array<CodeObjects::Base>] a list of methods
   # @param hide_attributes [Boolean] whether to prune attribute methods from the list
+  # @param list [Array<CodeObjects::Base>] a list of methods
   # @return [Array<CodeObjects::Base>] a pruned list of methods
   #
   # source://yard//lib/yard/templates/helpers/module_helper.rb#11
@@ -17612,7 +18940,7 @@ class YARD::Templates::Section < ::Array
 
   # @since 0.6.0
   #
-  # source://yard//lib/yard/templates/section.rb#45
+  # source://yard//lib/yard/templates/section.rb#48
   def <<(*args); end
 
   # @since 0.6.0
@@ -17736,9 +19064,9 @@ module YARD::Templates::Template
   #   body { css styles here }
   #   p.class { other styles }
   #
-  # @param basename [String] the name of the file
   # @param allow_inherited [Boolean] whether inherited templates can
   #   be inserted with +{{{__super__}}}+
+  # @param basename [String] the name of the file
   # @raise [ArgumentError]
   # @return [String] the contents of a file identified by +basename+. All
   #   template paths (including any mixed in templates) are searched for
@@ -17775,10 +19103,10 @@ module YARD::Templates::Template
   # Runs a template on +sects+ using extra options. This method should
   # not be called directly. Instead, call the class method {ClassMethods#run}
   #
+  # @param break_first [Boolean] if true, renders only the first section
   # @param opts [Hash, nil] any extra options to apply to sections
   # @param sects [Section, Array] a section list of sections to render
   # @param start_at [Fixnum] the index in the section list to start from
-  # @param break_first [Boolean] if true, renders only the first section
   # @return [String] the rendered sections joined together
   # @yield [opts] calls for the subsections to be rendered
   # @yieldparam opts [Hash] any extra options to yield
@@ -17800,14 +19128,14 @@ module YARD::Templates::Template
 
   # Sets the sections (and subsections) to be rendered for the template
   #
-  # @example Sets a set of erb sections
-  #   sections :a, :b, :c # searches for a.erb, b.erb, c.erb
-  # @example Sets a set of method and erb sections
-  #   sections :a, :b, :c # a is a method, the rest are erb files
   # @example Sections with subsections
   #   sections :header, [:name, :children]
   #   # the above will call header.erb and only renders the subsections
   #   # if they are yielded by the template (see #yieldall)
+  # @example Sets a set of erb sections
+  #   sections :a, :b, :c # searches for a.erb, b.erb, c.erb
+  # @example Sets a set of method and erb sections
+  #   sections :a, :b, :c # a is a method, the rest are erb files
   # @param args [Array<Symbol, String, Template, Array>] the sections
   #   to use to render the template. For symbols and strings, the
   #   section will be executed as a method (if one exists), or rendered
@@ -17903,8 +19231,8 @@ module YARD::Templates::Template
 
     # Includes the {extra_includes} modules into the template object.
     #
-    # @param template [Template] the template object to mixin the extra includes.
     # @param options [SymbolHash] the options hash containing all template information
+    # @param template [Template] the template object to mixin the extra includes.
     # @return [void]
     #
     # source://yard//lib/yard/templates/template.rb#38
@@ -18030,17 +19358,17 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
   # @return [OpenStruct] an open struct containing any global state across all
   #   generated objects in a template.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#34
   def __globals; end
 
   # @return [String] the default return type for a method with no return tags
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#20
   def default_return; end
 
   # @return [String] the default return type for a method with no return tags
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#20
   def default_return=(_arg0); end
 
   # @example A list of mixin path names (including wildcards)
@@ -18050,7 +19378,7 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
   #   Useful for modules like ClassMethods. If the name contains '::', the module
   #   is matched against the full mixin path, otherwise only the module name is used.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#71
   def embed_mixins; end
 
   # @example A list of mixin path names (including wildcards)
@@ -18060,7 +19388,7 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
   #   Useful for modules like ClassMethods. If the name contains '::', the module
   #   is matched against the full mixin path, otherwise only the module name is used.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#71
   def embed_mixins=(_arg0); end
 
   # @param mixin [CodeObjects::Base] accepts any code object, but returns
@@ -18073,44 +19401,44 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
 
   # @return [Symbol] the template output format
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#11
   def format; end
 
   # @return [Symbol] the template output format
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#11
   def format=(_arg0); end
 
   # @return [OpenStruct] an open struct containing any global state across all
   #   generated objects in a template.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#33
   def globals; end
 
   # @return [OpenStruct] an open struct containing any global state across all
   #   generated objects in a template.
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#33
   def globals=(_arg0); end
 
   # @return [Boolean] whether void methods should show "void" in their signature
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#23
   def hide_void_return; end
 
   # @return [Boolean] whether void methods should show "void" in their signature
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#23
   def hide_void_return=(_arg0); end
 
   # @return [Boolean] whether code blocks should be syntax highlighted
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#26
   def highlight; end
 
   # @return [Boolean] whether code blocks should be syntax highlighted
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#26
   def highlight=(_arg0); end
 
   # @return [Boolean] whether the page is the "index"
@@ -18125,12 +19453,12 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
 
   # @return [Symbol] the markup format to use when parsing docstrings
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#17
   def markup; end
 
   # @return [Symbol] the markup format to use when parsing docstrings
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#17
   def markup=(_arg0); end
 
   # @return [Class] the markup provider class for the markup format
@@ -18146,7 +19474,7 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
   # @deprecated use {#highlight} instead.
   # @return [Boolean] whether highlighting should be ignored
   #
-  # source://yard//lib/yard/templates/template_options.rb#56
+  # source://yard//lib/yard/templates/template_options.rb#54
   def no_highlight; end
 
   # source://yard//lib/yard/templates/template_options.rb#57
@@ -18184,12 +19512,12 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
 
   # @return [Boolean] whether serialization should be performed
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#46
   def serialize; end
 
   # @return [Boolean] whether serialization should be performed
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#46
   def serialize=(_arg0); end
 
   # @return [Serializers::Base] the serializer used to generate links and serialize
@@ -18206,12 +19534,12 @@ class YARD::Templates::TemplateOptions < ::YARD::Options
 
   # @return [Symbol] the template name used to render output
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#14
   def template; end
 
   # @return [Symbol] the template name used to render output
   #
-  # source://yard//lib/yard/options.rb#82
+  # source://yard//lib/yard/templates/template_options.rb#14
   def template=(_arg0); end
 
   # @return [Symbol] the template type used to generate output
@@ -18248,6 +19576,10 @@ YARD::VERSION = T.let(T.unsafe(nil), String)
 # * +@@TAGNAME+ is translated into +object.tags('TAGNAME')+
 # * +object+ can be omitted as target for method calls (it is implied)
 #
+# @example Check if there are any @param tags
+#   Verifier.new('@@param.empty?')
+#   # Equivalent to:
+#   Verifier.new('object.tags(:param).empty?')
 # @example Create a verifier to check for objects that don't have @private tags
 #   verifier = Verifier.new('!@private')
 #   verifier.call(object) # => true (no @private tag)
@@ -18255,20 +19587,16 @@ YARD::VERSION = T.let(T.unsafe(nil), String)
 #   Verifier.new('@return.text.empty?')
 #   # Equivalent to:
 #   Verifier.new('object.tag(:return).text.empty?')
-# @example Check if there are any @param tags
-#   Verifier.new('@@param.empty?')
+# @example Specifying multiple expressions
+#   Verifier.new('@return', '@param', '@yield')
 #   # Equivalent to:
-#   Verifier.new('object.tags(:param).empty?')
+#   Verifier.new('@return && @param && @yield')
 # @example Using +object+ or +o+ to look up object attributes directly
 #   Verifier.new('object.docstring == "hello world"')
 #   # Equivalent to:
 #   Verifier.new('o.docstring == "hello world"')
 # @example Without using +object+ or +o+
 #   Verifier.new('tag(:return).size == 1 || has_tag?(:author)')
-# @example Specifying multiple expressions
-#   Verifier.new('@return', '@param', '@yield')
-#   # Equivalent to:
-#   Verifier.new('@return && @param && @yield')
 #
 # source://yard//lib/yard/verifier.rb#34
 class YARD::Verifier
@@ -18320,19 +19648,19 @@ class YARD::Verifier
   # @return [Array<CodeObjects::Base>] a list of code objects that match
   #   the verifier.
   #
-  # source://yard//lib/yard/verifier.rb#91
+  # source://yard//lib/yard/verifier.rb#93
   def run(list); end
 
   protected
 
   # @return [CodeObjects::Base] the current object being tested
   #
-  # source://yard//lib/yard/verifier.rb#98
+  # source://yard//lib/yard/verifier.rb#107
   def o; end
 
   # @return [CodeObjects::Base] the current object being tested
   #
-  # source://yard//lib/yard/verifier.rb#98
+  # source://yard//lib/yard/verifier.rb#106
   def object; end
 
   private
@@ -18342,7 +19670,7 @@ class YARD::Verifier
   #
   # @return [void]
   #
-  # source://yard//lib/yard/verifier.rb#130
+  # source://yard//lib/yard/verifier.rb#145
   def create_method_from_expressions; end
 
   # Modifies nil to not throw NoMethodErrors. This allows
@@ -18352,7 +19680,7 @@ class YARD::Verifier
   #
   # @return [void]
   #
-  # source://yard//lib/yard/verifier.rb#112
+  # source://yard//lib/yard/verifier.rb#120
   def modify_nilclass; end
 
   # Parses a single expression, handling some of the DSL syntax.
@@ -18362,18 +19690,19 @@ class YARD::Verifier
   #
   # @return [String] the parsed expression
   #
-  # source://yard//lib/yard/verifier.rb#145
+  # source://yard//lib/yard/verifier.rb#160
   def parse_expression(expr); end
 
-  # Returns the state of NilClass back to normal
+  # Returns the state of NilClass back to normal, once every
+  # {#modify_nilclass} has been matched by a call to this.
   #
   # @return [void]
   #
-  # source://yard//lib/yard/verifier.rb#120
+  # source://yard//lib/yard/verifier.rb#132
   def unmodify_nilclass; end
 end
 
 # @private
 #
-# source://yard//lib/yard/verifier.rb#104
+# source://yard//lib/yard/verifier.rb#112
 YARD::Verifier::NILCLASS_METHODS = T.let(T.unsafe(nil), Array)

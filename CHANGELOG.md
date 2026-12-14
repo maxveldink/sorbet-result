@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-14
+
+### Changed
+
+- Constrain `sorbet-runtime` dependency to `~> 0.5.0` to stay on Sorbet 0.5.x for Ruby 3.2.
+- Update Ruby version to 3.2.11, add `mise.toml` tooling configuration, update development dependencies (including `sorbet` 0.5.12443, `rexml` 3.4.7, `standard` 1.57.0, `minitest` 6.1.0, and `tapioca` `< 0.17.10`), and regenerate gem RBIs.
+
 ## [1.4.0] - 2025-06-29
 
 ### Removed

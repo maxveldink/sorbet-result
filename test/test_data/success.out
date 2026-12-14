@@ -38,6 +38,6 @@ test/test_data/success.rb:33: Method `upcase` does not exist on `Integer` compon
     test/test_data/success.rb:33: Replace with `phase`
     33 |    success.payload_or(1).upcase
                                   ^^^^^^
-    https://github.com/sorbet/sorbet/tree/662a1a4e956ac74a1b2c22f33f590f38b92ecb74/rbi/core/integer.rbi#L957: Defined here
+    https://github.com/sorbet/sorbet/tree/158cf5f0c07f368b7f2495fb6f6f8b9502560e7a/rbi/core/integer.rbi#L957: Defined here
      957 |  def phase(); end
             ^^^^^^^^^^^
