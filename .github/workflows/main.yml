@@ -10,7 +10,6 @@ jobs:
       contents: read
     runs-on: ubuntu-latest
     env:
-      BUNDLE_PATH: ${{ runner.temp }}/bundle
       BUNDLE_DEPLOYMENT: 'true'
     steps:
     - uses: actions/checkout@v4
@@ -26,6 +25,8 @@ jobs:
         bundler-cache: false
     - name: Install and verify fresh frozen bundle
       run: |
+        export BUNDLE_PATH="$RUNNER_TEMP/bundle"
+        printf 'BUNDLE_PATH=%s\n' "$BUNDLE_PATH" >> "$GITHUB_ENV"
         rm -rf "$BUNDLE_PATH"
         ruby -v
         bundle -v
