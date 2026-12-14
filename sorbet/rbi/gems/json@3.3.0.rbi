@@ -1596,8 +1596,44 @@ class JSON::Ext::Generator::State
   #
   # @return [State] a new instance of State
   #
-  # source://json//lib/json/ext/generator/state.rb#13
+  # source://json//lib/json/ext.rb#103
   def initialize(opts = T.unsafe(nil)); end
+
+  # source://json//lib/json/ext.rb#103
+  def _generate_no_fallback(*_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def allow_nan=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def allow_nan?; end
+
+  # source://json//lib/json/ext.rb#103
+  def array_nl; end
+
+  # source://json//lib/json/ext.rb#103
+  def array_nl=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def as_json; end
+
+  # source://json//lib/json/ext.rb#103
+  def as_json=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def ascii_only=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def ascii_only?; end
+
+  # source://json//lib/json/ext.rb#103
+  def buffer_initial_length; end
+
+  # source://json//lib/json/ext.rb#103
+  def buffer_initial_length=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def check_circular?; end
 
   # call-seq: configure(opts)
   #
@@ -1607,6 +1643,27 @@ class JSON::Ext::Generator::State
   # source://json//lib/json/ext/generator/state.rb#23
   def configure(opts); end
 
+  # source://json//lib/json/ext.rb#103
+  def depth; end
+
+  # source://json//lib/json/ext.rb#103
+  def depth=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def generate(*_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def indent; end
+
+  # source://json//lib/json/ext.rb#103
+  def indent=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def max_nesting; end
+
+  # source://json//lib/json/ext.rb#103
+  def max_nesting=(_arg0); end
+
   # call-seq: configure(opts)
   #
   # Configure this State instance with the Hash _opts_, and return
@@ -1614,6 +1671,54 @@ class JSON::Ext::Generator::State
   #
   # source://json//lib/json/ext/generator/state.rb#36
   def merge(opts); end
+
+  # source://json//lib/json/ext.rb#103
+  def object_nl; end
+
+  # source://json//lib/json/ext.rb#103
+  def object_nl=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def rfc8785=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def rfc8785?; end
+
+  # source://json//lib/json/ext.rb#103
+  def script_safe; end
+
+  # source://json//lib/json/ext.rb#103
+  def script_safe=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def script_safe?; end
+
+  # source://json//lib/json/ext.rb#103
+  def sort_keys; end
+
+  # source://json//lib/json/ext.rb#103
+  def sort_keys=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def space; end
+
+  # source://json//lib/json/ext.rb#103
+  def space=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def space_before; end
+
+  # source://json//lib/json/ext.rb#103
+  def space_before=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def strict; end
+
+  # source://json//lib/json/ext.rb#103
+  def strict=(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def strict?; end
 
   # call-seq: to_h
   #
@@ -1630,6 +1735,37 @@ class JSON::Ext::Generator::State
   #
   # source://json//lib/json/ext/generator/state.rb#69
   def to_hash; end
+
+  private
+
+  # source://json//lib/json/ext.rb#103
+  def _configure(_arg0); end
+
+  # source://json//lib/json/ext.rb#103
+  def allow_duplicate_key?; end
+
+  # source://json//lib/json/ext.rb#103
+  def initialize_copy(_arg0); end
+
+  class << self
+    # source://json//lib/json/ext.rb#103
+    def _generate_no_fallback(_arg0, _arg1, _arg2); end
+
+    # source://json//lib/json/ext.rb#103
+    def default_sort_keys_proc=(_arg0); end
+
+    # source://json//lib/json/ext.rb#103
+    def from_state(_arg0); end
+
+    # source://json//lib/json/ext.rb#103
+    def generate(_arg0, _arg1, _arg2); end
+
+    # source://json//lib/json/ext.rb#103
+    def rfc8785_number_formatter_proc=(_arg0); end
+
+    # source://json//lib/json/ext.rb#103
+    def rfc8785_sort_keys_proc=(_arg0); end
+  end
 end
 
 # source://json//lib/json/ext.rb#9
@@ -1656,6 +1792,14 @@ end
 
 # source://json//lib/json/ext.rb#96
 JSON::Ext::Parser::Config = JSON::Ext::ParserConfig
+
+class JSON::Ext::ParserConfig
+  # source://json//lib/json/ext.rb#95
+  def initialize(_arg0); end
+
+  # source://json//lib/json/ext.rb#95
+  def parse(_arg0); end
+end
 
 # Fragment of JSON document that is to be included as is:
 #   fragment = JSON::Fragment.new("[1, 2, 3]")
@@ -1801,9 +1945,13 @@ end
 
 # source://json//lib/json/ext.rb#169
 class JSON::ResumableParser
+  # source://json//lib/json/ext.rb#95
   def initialize(*_arg0); end
 
+  # source://json//lib/json/ext.rb#95
   def <<(_arg0); end
+
+  # source://json//lib/json/ext.rb#95
   def clear; end
 
   # Returns whether the parser is entirely done: no unconsumed bytes in
@@ -1830,13 +1978,28 @@ class JSON::ResumableParser
   # source://json//lib/json/ext.rb#188
   def empty?; end
 
+  # source://json//lib/json/ext.rb#95
   def eos?; end
+
+  # source://json//lib/json/ext.rb#95
   def parse; end
+
+  # source://json//lib/json/ext.rb#95
   def parsed_bytes; end
+
+  # source://json//lib/json/ext.rb#95
   def partial_value; end
+
+  # source://json//lib/json/ext.rb#95
   def partial_value?; end
+
+  # source://json//lib/json/ext.rb#95
   def rest; end
+
+  # source://json//lib/json/ext.rb#95
   def value; end
+
+  # source://json//lib/json/ext.rb#95
   def value?; end
 end
 

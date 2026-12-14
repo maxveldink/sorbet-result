@@ -12,26 +12,26 @@
 # source://rbs//lib/rbs/version.rb#3
 module RBS
   class << self
-    # source://rbs//lib/rbs.rb#92
+    # source://rbs//lib/rbs.rb#94
     def logger; end
 
     # Returns the value of attribute logger_level.
     #
-    # source://rbs//lib/rbs.rb#89
+    # source://rbs//lib/rbs.rb#91
     def logger_level; end
 
-    # source://rbs//lib/rbs.rb#101
+    # source://rbs//lib/rbs.rb#103
     def logger_level=(level); end
 
     # Returns the value of attribute logger_output.
     #
-    # source://rbs//lib/rbs.rb#90
+    # source://rbs//lib/rbs.rb#92
     def logger_output; end
 
-    # source://rbs//lib/rbs.rb#96
+    # source://rbs//lib/rbs.rb#98
     def logger_output=(val); end
 
-    # source://rbs//lib/rbs.rb#106
+    # source://rbs//lib/rbs.rb#108
     def print_warning; end
   end
 end
@@ -73,75 +73,83 @@ end
 class RBS::AST::Comment
   # @return [Comment] a new instance of Comment
   #
-  # source://rbs//lib/rbs/ast/comment.rb#9
-  def initialize(string:, location:); end
+  # source://rbs//lib/rbs/ast/comment.rb#8
+  def initialize(location:, string: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/ast/comment.rb#14
+  # source://rbs//lib/rbs/ast/comment.rb#17
   def ==(other); end
 
-  # source://rbs//lib/rbs/ast/comment.rb#18
+  # source://rbs//lib/rbs/ast/comment.rb#21
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/comment.rb#20
+  # source://rbs//lib/rbs/ast/comment.rb#23
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/comment.rb#7
+  # source://rbs//lib/rbs/ast/comment.rb#6
   def location; end
 
-  # Returns the value of attribute string.
-  #
-  # source://rbs//lib/rbs/ast/comment.rb#6
+  # source://rbs//lib/rbs/ast/comment.rb#13
   def string; end
 
-  # source://rbs//lib/rbs/ast/comment.rb#24
+  # source://rbs//lib/rbs/ast/comment.rb#27
   def to_json(state = T.unsafe(nil)); end
+
+  private
+
+  # source://rbs//lib/rbs/ast/comment.rb#33
+  def string_from_location; end
 end
 
 # source://rbs//lib/rbs/ast/declarations.rb#5
 module RBS::AST::Declarations; end
 
-# source://rbs//lib/rbs/ast/declarations.rb#423
+# source://rbs//lib/rbs/ast/declarations.rb#463
 class RBS::AST::Declarations::AliasDecl < ::RBS::AST::Declarations::Base
   # @return [AliasDecl] a new instance of AliasDecl
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#426
-  def initialize(new_name:, old_name:, location:, comment:, annotations: T.unsafe(nil)); end
+  # source://rbs//lib/rbs/ast/declarations.rb#466
+  def initialize(new_name:, old_name:, location:, comment:, annotations: T.unsafe(nil), unresolved_old_name: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#434
+  # source://rbs//lib/rbs/ast/declarations.rb#475
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#424
+  # source://rbs//lib/rbs/ast/declarations.rb#464
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#424
+  # source://rbs//lib/rbs/ast/declarations.rb#464
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#440
+  # source://rbs//lib/rbs/ast/declarations.rb#481
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#442
+  # source://rbs//lib/rbs/ast/declarations.rb#483
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#424
+  # source://rbs//lib/rbs/ast/declarations.rb#464
   def location; end
 
   # Returns the value of attribute new_name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#424
+  # source://rbs//lib/rbs/ast/declarations.rb#464
   def new_name; end
 
   # Returns the value of attribute old_name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#424
+  # source://rbs//lib/rbs/ast/declarations.rb#464
   def old_name; end
+
+  # Returns the value of attribute unresolved_old_name.
+  #
+  # source://rbs//lib/rbs/ast/declarations.rb#464
+  def unresolved_old_name; end
 end
 
 # source://rbs//lib/rbs/ast/declarations.rb#6
@@ -243,154 +251,154 @@ class RBS::AST::Declarations::Class::Super
   def to_json(state = T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#447
+# source://rbs//lib/rbs/ast/declarations.rb#488
 class RBS::AST::Declarations::ClassAlias < ::RBS::AST::Declarations::AliasDecl
-  # source://rbs//lib/rbs/ast/declarations.rb#448
+  # source://rbs//lib/rbs/ast/declarations.rb#489
   def to_json(state = T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#347
+# source://rbs//lib/rbs/ast/declarations.rb#387
 class RBS::AST::Declarations::Constant < ::RBS::AST::Declarations::Base
   # @return [Constant] a new instance of Constant
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#354
+  # source://rbs//lib/rbs/ast/declarations.rb#394
   def initialize(name:, type:, location:, comment:, annotations: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#362
+  # source://rbs//lib/rbs/ast/declarations.rb#402
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#352
+  # source://rbs//lib/rbs/ast/declarations.rb#392
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#351
+  # source://rbs//lib/rbs/ast/declarations.rb#391
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#368
+  # source://rbs//lib/rbs/ast/declarations.rb#408
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#370
+  # source://rbs//lib/rbs/ast/declarations.rb#410
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#350
+  # source://rbs//lib/rbs/ast/declarations.rb#390
   def location; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#348
+  # source://rbs//lib/rbs/ast/declarations.rb#388
   def name; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#374
+  # source://rbs//lib/rbs/ast/declarations.rb#414
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#349
+  # source://rbs//lib/rbs/ast/declarations.rb#389
   def type; end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#385
+# source://rbs//lib/rbs/ast/declarations.rb#425
 class RBS::AST::Declarations::Global < ::RBS::AST::Declarations::Base
   # @return [Global] a new instance of Global
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#392
+  # source://rbs//lib/rbs/ast/declarations.rb#432
   def initialize(name:, type:, location:, comment:, annotations: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#400
+  # source://rbs//lib/rbs/ast/declarations.rb#440
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#390
+  # source://rbs//lib/rbs/ast/declarations.rb#430
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#389
+  # source://rbs//lib/rbs/ast/declarations.rb#429
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#406
+  # source://rbs//lib/rbs/ast/declarations.rb#446
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#408
+  # source://rbs//lib/rbs/ast/declarations.rb#448
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#388
+  # source://rbs//lib/rbs/ast/declarations.rb#428
   def location; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#386
+  # source://rbs//lib/rbs/ast/declarations.rb#426
   def name; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#412
+  # source://rbs//lib/rbs/ast/declarations.rb#452
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#387
+  # source://rbs//lib/rbs/ast/declarations.rb#427
   def type; end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#248
+# source://rbs//lib/rbs/ast/declarations.rb#288
 class RBS::AST::Declarations::Interface < ::RBS::AST::Declarations::Base
   include ::RBS::AST::Declarations::MixinHelper
 
   # @return [Interface] a new instance of Interface
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#258
+  # source://rbs//lib/rbs/ast/declarations.rb#298
   def initialize(name:, type_params:, members:, annotations:, location:, comment:); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#278
+  # source://rbs//lib/rbs/ast/declarations.rb#318
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#252
+  # source://rbs//lib/rbs/ast/declarations.rb#292
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#254
+  # source://rbs//lib/rbs/ast/declarations.rb#294
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#285
+  # source://rbs//lib/rbs/ast/declarations.rb#325
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#287
+  # source://rbs//lib/rbs/ast/declarations.rb#327
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#253
+  # source://rbs//lib/rbs/ast/declarations.rb#293
   def location; end
 
   # Returns the value of attribute members.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#251
+  # source://rbs//lib/rbs/ast/declarations.rb#291
   def members; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#249
+  # source://rbs//lib/rbs/ast/declarations.rb#289
   def name; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#291
+  # source://rbs//lib/rbs/ast/declarations.rb#331
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type_params.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#250
+  # source://rbs//lib/rbs/ast/declarations.rb#290
   def type_params; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#267
+  # source://rbs//lib/rbs/ast/declarations.rb#307
   def update(name: T.unsafe(nil), type_params: T.unsafe(nil), members: T.unsafe(nil), annotations: T.unsafe(nil), location: T.unsafe(nil), comment: T.unsafe(nil)); end
 end
 
@@ -407,57 +415,57 @@ class RBS::AST::Declarations::Module < ::RBS::AST::Declarations::Base
 
   # @return [Module] a new instance of Module
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#197
+  # source://rbs//lib/rbs/ast/declarations.rb#237
   def initialize(name:, type_params:, members:, self_types:, annotations:, location:, comment:); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#220
+  # source://rbs//lib/rbs/ast/declarations.rb#260
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#193
+  # source://rbs//lib/rbs/ast/declarations.rb#233
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#195
+  # source://rbs//lib/rbs/ast/declarations.rb#235
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#228
+  # source://rbs//lib/rbs/ast/declarations.rb#268
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#230
+  # source://rbs//lib/rbs/ast/declarations.rb#270
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#192
+  # source://rbs//lib/rbs/ast/declarations.rb#232
   def location; end
 
   # Returns the value of attribute members.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#191
+  # source://rbs//lib/rbs/ast/declarations.rb#231
   def members; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#189
+  # source://rbs//lib/rbs/ast/declarations.rb#229
   def name; end
 
   # Returns the value of attribute self_types.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#194
+  # source://rbs//lib/rbs/ast/declarations.rb#234
   def self_types; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#234
+  # source://rbs//lib/rbs/ast/declarations.rb#274
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type_params.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#190
+  # source://rbs//lib/rbs/ast/declarations.rb#230
   def type_params; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#207
+  # source://rbs//lib/rbs/ast/declarations.rb#247
   def update(name: T.unsafe(nil), type_params: T.unsafe(nil), members: T.unsafe(nil), self_types: T.unsafe(nil), annotations: T.unsafe(nil), location: T.unsafe(nil), comment: T.unsafe(nil)); end
 end
 
@@ -468,7 +476,7 @@ class RBS::AST::Declarations::Module::Self
   # source://rbs//lib/rbs/ast/declarations.rb#153
   def initialize(name:, args:, location:); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#159
+  # source://rbs//lib/rbs/ast/declarations.rb#163
   def ==(other); end
 
   # Returns the value of attribute args.
@@ -476,10 +484,10 @@ class RBS::AST::Declarations::Module::Self
   # source://rbs//lib/rbs/ast/declarations.rb#150
   def args; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#163
+  # source://rbs//lib/rbs/ast/declarations.rb#167
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#165
+  # source://rbs//lib/rbs/ast/declarations.rb#169
   def hash; end
 
   # Returns the value of attribute location.
@@ -492,16 +500,55 @@ class RBS::AST::Declarations::Module::Self
   # source://rbs//lib/rbs/ast/declarations.rb#149
   def name; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#169
+  # source://rbs//lib/rbs/ast/declarations.rb#173
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#177
+  # source://rbs//lib/rbs/ast/declarations.rb#181
   def to_s; end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#159
+  def update(name: T.unsafe(nil), args: T.unsafe(nil), location: T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#459
+# source://rbs//lib/rbs/ast/declarations.rb#190
+class RBS::AST::Declarations::Module::SingletonSelf
+  # @return [SingletonSelf] a new instance of SingletonSelf
+  #
+  # source://rbs//lib/rbs/ast/declarations.rb#194
+  def initialize(name:, location:); end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#203
+  def ==(other); end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#207
+  def eql?(other); end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#209
+  def hash; end
+
+  # Returns the value of attribute location.
+  #
+  # source://rbs//lib/rbs/ast/declarations.rb#192
+  def location; end
+
+  # Returns the value of attribute name.
+  #
+  # source://rbs//lib/rbs/ast/declarations.rb#191
+  def name; end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#213
+  def to_json(state = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#221
+  def to_s; end
+
+  # source://rbs//lib/rbs/ast/declarations.rb#199
+  def update(name: T.unsafe(nil), location: T.unsafe(nil)); end
+end
+
+# source://rbs//lib/rbs/ast/declarations.rb#500
 class RBS::AST::Declarations::ModuleAlias < ::RBS::AST::Declarations::AliasDecl
-  # source://rbs//lib/rbs/ast/declarations.rb#460
+  # source://rbs//lib/rbs/ast/declarations.rb#501
   def to_json(state = T.unsafe(nil)); end
 end
 
@@ -514,53 +561,53 @@ module RBS::AST::Declarations::NestedDeclarationHelper
   def each_member; end
 end
 
-# source://rbs//lib/rbs/ast/declarations.rb#304
+# source://rbs//lib/rbs/ast/declarations.rb#344
 class RBS::AST::Declarations::TypeAlias < ::RBS::AST::Declarations::Base
   # @return [TypeAlias] a new instance of TypeAlias
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#312
+  # source://rbs//lib/rbs/ast/declarations.rb#352
   def initialize(name:, type_params:, type:, annotations:, location:, comment:); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#321
+  # source://rbs//lib/rbs/ast/declarations.rb#361
   def ==(other); end
 
   # Returns the value of attribute annotations.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#308
+  # source://rbs//lib/rbs/ast/declarations.rb#348
   def annotations; end
 
   # Returns the value of attribute comment.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#310
+  # source://rbs//lib/rbs/ast/declarations.rb#350
   def comment; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#328
+  # source://rbs//lib/rbs/ast/declarations.rb#368
   def eql?(other); end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#330
+  # source://rbs//lib/rbs/ast/declarations.rb#370
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#309
+  # source://rbs//lib/rbs/ast/declarations.rb#349
   def location; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#305
+  # source://rbs//lib/rbs/ast/declarations.rb#345
   def name; end
 
-  # source://rbs//lib/rbs/ast/declarations.rb#334
+  # source://rbs//lib/rbs/ast/declarations.rb#374
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#307
+  # source://rbs//lib/rbs/ast/declarations.rb#347
   def type; end
 
   # Returns the value of attribute type_params.
   #
-  # source://rbs//lib/rbs/ast/declarations.rb#306
+  # source://rbs//lib/rbs/ast/declarations.rb#346
   def type_params; end
 end
 
@@ -1786,15 +1833,15 @@ end
 class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Declarations::Base
   # @return [ClassModuleAliasDecl] a new instance of ClassModuleAliasDecl
   #
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#240
-  def initialize(buffer, node, new_name, infered_old_name, leading_comment, annotation); end
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#241
+  def initialize(buffer, node, new_name, infered_old_name, leading_comment, annotation, unresolved_old_name: T.unsafe(nil)); end
 
   # Returns the value of attribute annotation.
   #
   # source://rbs//lib/rbs/ast/ruby/declarations.rb#238
   def annotation; end
 
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#274
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#276
   def comment; end
 
   # Returns the value of attribute infered_old_name.
@@ -1807,10 +1854,10 @@ class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Dec
   # source://rbs//lib/rbs/ast/ruby/declarations.rb#235
   def leading_comment; end
 
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#249
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#251
   def location; end
 
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#253
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#255
   def name_location; end
 
   # Returns the value of attribute new_name.
@@ -1823,11 +1870,16 @@ class RBS::AST::Ruby::Declarations::ClassModuleAliasDecl < ::RBS::AST::Ruby::Dec
   # source://rbs//lib/rbs/ast/ruby/declarations.rb#234
   def node; end
 
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#262
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#264
   def old_name; end
 
-  # source://rbs//lib/rbs/ast/ruby/declarations.rb#278
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#280
   def type_fingerprint; end
+
+  # Returns the value of attribute unresolved_old_name.
+  #
+  # source://rbs//lib/rbs/ast/ruby/declarations.rb#239
+  def unresolved_old_name; end
 end
 
 # source://rbs//lib/rbs/ast/ruby/declarations.rb#171
@@ -2795,9 +2847,9 @@ class RBS::CLI::ColoredIO
   def can_display_colors?; end
 end
 
-# source://rbs//lib/rbs/errors.rb#345
+# source://rbs//lib/rbs/errors.rb#347
 class RBS::ClassInstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # source://rbs//lib/rbs/errors.rb#346
+  # source://rbs//lib/rbs/errors.rb#348
   def kind; end
 end
 
@@ -2821,7 +2873,7 @@ class RBS::Collection::Cleaner
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/collection/cleaner.rb#30
+  # source://rbs//lib/rbs/collection/cleaner.rb#29
   def needed?(gem_name, version); end
 end
 
@@ -2949,80 +3001,91 @@ end
 class RBS::Collection::Config::LockfileGenerator
   # @return [LockfileGenerator] a new instance of LockfileGenerator
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#59
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#68
   def initialize(config:, definition:, with_lockfile:); end
 
   # Returns the value of attribute config.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def config; end
 
   # Returns the value of attribute definition.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def definition; end
 
   # Returns the value of attribute existing_lockfile.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def existing_lockfile; end
 
   # Returns the value of attribute gem_entries.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def gem_entries; end
 
   # Returns the value of attribute gem_hash.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def gem_hash; end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#87
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#96
   def generate; end
 
   # Returns the value of attribute lockfile.
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#51
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#60
   def lockfile; end
 
   private
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#120
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#129
   def assign_gem(name:, version:, skip: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#188
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#197
   def assign_stdlib(name:, from_gem: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#259
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#272
   def find_best_version(version:, versions:); end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#253
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#266
   def find_source(name:); end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#112
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#121
   def validate_gemfile_lock_path!(lock:, gemfile_lock_path:); end
 
   class << self
-    # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#53
+    # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#62
     def generate(config:, definition:, with_lockfile: T.unsafe(nil)); end
   end
 end
 
-# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#7
+# Stdlibs in `ALUMNI_STDLIBS` whose gem name differs from the library name.
+#
+# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#29
+RBS::Collection::Config::LockfileGenerator::ALUMNI_GEM_NAMES = T.let(T.unsafe(nil), Hash)
+
+# Stdlibs that used to be bundled in rbs-gem but are now maintained in their own gems.
+#
+# The key is the library name under `stdlib/` (not necessarily the gem name, see `ALUMNI_GEM_NAMES`).
+# The value is the version requirement of the gem that ships the type definitions in its `sig/` directory,
+# or `nil` if no released version of the gem ships them yet.
+#
+# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#12
 RBS::Collection::Config::LockfileGenerator::ALUMNI_STDLIBS = T.let(T.unsafe(nil), Hash)
 
-# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#35
+# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#44
 class RBS::Collection::Config::LockfileGenerator::GemfileLockMismatchError < ::StandardError
   # @return [GemfileLockMismatchError] a new instance of GemfileLockMismatchError
   #
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#36
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#45
   def initialize(expected:, actual:); end
 
-  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#41
+  # source://rbs//lib/rbs/collection/config/lockfile_generator.rb#50
   def message; end
 end
 
-# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#24
+# source://rbs//lib/rbs/collection/config/lockfile_generator.rb#33
 RBS::Collection::Config::LockfileGenerator::NONGEM_STDLIBS = T.let(T.unsafe(nil), Set)
 
 # source://rbs//lib/rbs/collection/config.rb#17
@@ -3188,17 +3251,17 @@ class RBS::Collection::Sources::Local
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/collection/sources/local.rb#17
+  # source://rbs//lib/rbs/collection/sources/local.rb#16
   def has?(name, version); end
 
   # Create a symlink instead of copying file to refer files in @path.
   # By avoiding copying RBS files, the users do not need re-run `rbs collection install`
   # when the RBS files are updated.
   #
-  # source://rbs//lib/rbs/collection/sources/local.rb#32
+  # source://rbs//lib/rbs/collection/sources/local.rb#31
   def install(dest:, name:, version:, stdout:); end
 
-  # source://rbs//lib/rbs/collection/sources/local.rb#64
+  # source://rbs//lib/rbs/collection/sources/local.rb#63
   def manifest_of(name, version); end
 
   # Returns the value of attribute path.
@@ -3206,15 +3269,15 @@ class RBS::Collection::Sources::Local
   # source://rbs//lib/rbs/collection/sources/local.rb#9
   def path; end
 
-  # source://rbs//lib/rbs/collection/sources/local.rb#72
+  # source://rbs//lib/rbs/collection/sources/local.rb#71
   def to_lockfile; end
 
-  # source://rbs//lib/rbs/collection/sources/local.rb#25
+  # source://rbs//lib/rbs/collection/sources/local.rb#24
   def versions(name); end
 
   private
 
-  # source://rbs//lib/rbs/collection/sources/local.rb#59
+  # source://rbs//lib/rbs/collection/sources/local.rb#58
   def _install(src, dst); end
 end
 
@@ -3223,6 +3286,7 @@ end
 # source://rbs//lib/rbs/collection/sources/rubygems.rb#9
 class RBS::Collection::Sources::Rubygems
   include ::RBS::Collection::Sources::Base
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 
@@ -3264,6 +3328,7 @@ end
 # source://rbs//lib/rbs/collection/sources/stdlib.rb#9
 class RBS::Collection::Sources::Stdlib
   include ::RBS::Collection::Sources::Base
+  include ::Singleton::SingletonInstanceMethods
   include ::Singleton
   extend ::Singleton::SingletonClassMethods
 
@@ -3335,51 +3400,51 @@ class RBS::Constant
   def type; end
 end
 
-# source://rbs//lib/rbs/errors.rb#598
+# source://rbs//lib/rbs/errors.rb#600
 class RBS::CyclicClassAliasDefinitionError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [CyclicClassAliasDefinitionError] a new instance of CyclicClassAliasDefinitionError
   #
-  # source://rbs//lib/rbs/errors.rb#603
+  # source://rbs//lib/rbs/errors.rb#605
   def initialize(entry); end
 
   # Returns the value of attribute alias_entry.
   #
-  # source://rbs//lib/rbs/errors.rb#601
+  # source://rbs//lib/rbs/errors.rb#603
   def alias_entry; end
 
-  # source://rbs//lib/rbs/errors.rb#609
+  # source://rbs//lib/rbs/errors.rb#611
   def location; end
 end
 
-# source://rbs//lib/rbs/errors.rb#559
+# source://rbs//lib/rbs/errors.rb#561
 class RBS::CyclicTypeParameterBound < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [CyclicTypeParameterBound] a new instance of CyclicTypeParameterBound
   #
-  # source://rbs//lib/rbs/errors.rb#564
+  # source://rbs//lib/rbs/errors.rb#566
   def initialize(type_name:, method_name:, params:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#562
+  # source://rbs//lib/rbs/errors.rb#564
   def location; end
 
   # Returns the value of attribute method_name.
   #
-  # source://rbs//lib/rbs/errors.rb#562
+  # source://rbs//lib/rbs/errors.rb#564
   def method_name; end
 
   # Returns the value of attribute params.
   #
-  # source://rbs//lib/rbs/errors.rb#562
+  # source://rbs//lib/rbs/errors.rb#564
   def params; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#562
+  # source://rbs//lib/rbs/errors.rb#564
   def type_name; end
 end
 
@@ -3387,170 +3452,175 @@ end
 class RBS::Definition
   # @return [Definition] a new instance of Definition
   #
-  # source://rbs//lib/rbs/definition.rb#302
-  def initialize(type_name:, entry:, self_type:, ancestors:); end
+  # source://rbs//lib/rbs/definition.rb#679
+  def initialize(type_name:, entry:, self_type:, ancestors:, methods: T.unsafe(nil)); end
 
   # Returns the value of attribute ancestors.
   #
-  # source://rbs//lib/rbs/definition.rb#296
+  # source://rbs//lib/rbs/definition.rb#673
   def ancestors; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#325
+  # source://rbs//lib/rbs/definition.rb#702
   def class?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#342
+  # source://rbs//lib/rbs/definition.rb#719
   def class_type?; end
 
   # Returns the value of attribute class_variables.
   #
-  # source://rbs//lib/rbs/definition.rb#300
+  # source://rbs//lib/rbs/definition.rb#677
   def class_variables; end
 
-  # source://rbs//lib/rbs/definition.rb#389
+  # source://rbs//lib/rbs/definition.rb#776
   def each_type(&block); end
 
   # Returns the value of attribute entry.
   #
-  # source://rbs//lib/rbs/definition.rb#295
+  # source://rbs//lib/rbs/definition.rb#672
   def entry; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#346
+  # source://rbs//lib/rbs/definition.rb#723
   def instance_type?; end
 
   # Returns the value of attribute instance_variables.
   #
-  # source://rbs//lib/rbs/definition.rb#299
+  # source://rbs//lib/rbs/definition.rb#676
   def instance_variables; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#333
+  # source://rbs//lib/rbs/definition.rb#710
   def interface?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#350
+  # source://rbs//lib/rbs/definition.rb#727
   def interface_type?; end
 
-  # source://rbs//lib/rbs/definition.rb#379
+  # source://rbs//lib/rbs/definition.rb#761
   def map_method_type(&block); end
 
   # Returns the value of attribute methods.
   #
-  # source://rbs//lib/rbs/definition.rb#298
+  # source://rbs//lib/rbs/definition.rb#675
   def methods; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#329
+  # source://rbs//lib/rbs/definition.rb#706
   def module?; end
 
   # Returns the value of attribute self_type.
   #
-  # source://rbs//lib/rbs/definition.rb#297
+  # source://rbs//lib/rbs/definition.rb#674
   def self_type; end
 
-  # source://rbs//lib/rbs/definition.rb#367
+  # source://rbs//lib/rbs/definition.rb#744
   def sub(s); end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/definition.rb#294
+  # source://rbs//lib/rbs/definition.rb#671
   def type_name; end
 
-  # source://rbs//lib/rbs/definition.rb#354
+  # source://rbs//lib/rbs/definition.rb#731
   def type_params; end
 
-  # source://rbs//lib/rbs/definition.rb#358
+  # source://rbs//lib/rbs/definition.rb#735
   def type_params_decl; end
 end
 
-# source://rbs//lib/rbs/definition.rb#209
+# source://rbs//lib/rbs/definition.rb#585
 module RBS::Definition::Ancestor; end
 
-# source://rbs//lib/rbs/definition.rb#210
+# source://rbs//lib/rbs/definition.rb#586
 class RBS::Definition::Ancestor::Instance
   # @return [Instance] a new instance of Instance
   #
-  # source://rbs//lib/rbs/definition.rb#213
+  # source://rbs//lib/rbs/definition.rb#589
   def initialize(name:, args:, source:); end
 
-  # source://rbs//lib/rbs/definition.rb#219
+  # source://rbs//lib/rbs/definition.rb#595
   def ==(other); end
 
   # Returns the value of attribute args.
   #
-  # source://rbs//lib/rbs/definition.rb#211
+  # source://rbs//lib/rbs/definition.rb#587
   def args; end
 
-  # source://rbs//lib/rbs/definition.rb#223
+  # source://rbs//lib/rbs/definition.rb#599
   def eql?(other); end
 
-  # source://rbs//lib/rbs/definition.rb#225
+  # source://rbs//lib/rbs/definition.rb#601
   def hash; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/definition.rb#211
+  # source://rbs//lib/rbs/definition.rb#587
   def name; end
 
   # Returns the value of attribute source.
   #
-  # source://rbs//lib/rbs/definition.rb#211
+  # source://rbs//lib/rbs/definition.rb#587
   def source; end
 end
 
-# source://rbs//lib/rbs/definition.rb#230
+# source://rbs//lib/rbs/definition.rb#606
 class RBS::Definition::Ancestor::Singleton
   # @return [Singleton] a new instance of Singleton
   #
-  # source://rbs//lib/rbs/definition.rb#233
-  def initialize(name:); end
+  # source://rbs//lib/rbs/definition.rb#609
+  def initialize(name:, source: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/definition.rb#237
+  # source://rbs//lib/rbs/definition.rb#614
   def ==(other); end
 
-  # source://rbs//lib/rbs/definition.rb#241
+  # source://rbs//lib/rbs/definition.rb#618
   def eql?(other); end
 
-  # source://rbs//lib/rbs/definition.rb#243
+  # source://rbs//lib/rbs/definition.rb#620
   def hash; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/definition.rb#231
+  # source://rbs//lib/rbs/definition.rb#607
   def name; end
+
+  # Returns the value of attribute source.
+  #
+  # source://rbs//lib/rbs/definition.rb#607
+  def source; end
 end
 
-# source://rbs//lib/rbs/definition.rb#249
+# source://rbs//lib/rbs/definition.rb#626
 class RBS::Definition::InstanceAncestors
   # @return [InstanceAncestors] a new instance of InstanceAncestors
   #
-  # source://rbs//lib/rbs/definition.rb#254
+  # source://rbs//lib/rbs/definition.rb#631
   def initialize(type_name:, params:, ancestors:); end
 
   # Returns the value of attribute ancestors.
   #
-  # source://rbs//lib/rbs/definition.rb#252
+  # source://rbs//lib/rbs/definition.rb#629
   def ancestors; end
 
-  # source://rbs//lib/rbs/definition.rb#260
+  # source://rbs//lib/rbs/definition.rb#637
   def apply(args, env:, location:); end
 
   # Returns the value of attribute params.
   #
-  # source://rbs//lib/rbs/definition.rb#251
+  # source://rbs//lib/rbs/definition.rb#628
   def params; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/definition.rb#250
+  # source://rbs//lib/rbs/definition.rb#627
   def type_name; end
 end
 
@@ -3558,91 +3628,90 @@ end
 class RBS::Definition::Method
   # @return [Method] a new instance of Method
   #
-  # source://rbs//lib/rbs/definition.rb#107
+  # source://rbs//lib/rbs/definition.rb#146
   def initialize(super_method:, defs:, accessibility:, alias_of:, annotations: T.unsafe(nil), alias_member: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/definition.rb#117
+  # source://rbs//lib/rbs/definition.rb#170
   def ==(other); end
 
   # Returns the value of attribute accessibility.
   #
-  # source://rbs//lib/rbs/definition.rb#101
+  # source://rbs//lib/rbs/definition.rb#142
   def accessibility; end
 
   # Returns the value of attribute alias_member.
   #
-  # source://rbs//lib/rbs/definition.rb#105
+  # source://rbs//lib/rbs/definition.rb#144
   def alias_member; end
 
   # Returns the value of attribute alias_of.
   #
-  # source://rbs//lib/rbs/definition.rb#104
+  # source://rbs//lib/rbs/definition.rb#143
   def alias_of; end
 
-  # Returns the value of attribute annotations.
-  #
-  # source://rbs//lib/rbs/definition.rb#103
+  # source://rbs//lib/rbs/definition.rb#162
   def annotations; end
 
-  # source://rbs//lib/rbs/definition.rb#151
+  # source://rbs//lib/rbs/definition.rb#166
+  def annotations=(annotations); end
+
+  # source://rbs//lib/rbs/definition.rb#204
   def comments; end
 
-  # source://rbs//lib/rbs/definition.rb#133
+  # source://rbs//lib/rbs/definition.rb#186
   def defined_in; end
 
   # Returns the value of attribute defs.
   #
-  # source://rbs//lib/rbs/definition.rb#100
+  # source://rbs//lib/rbs/definition.rb#141
   def defs; end
 
-  # source://rbs//lib/rbs/definition.rb#127
+  # source://rbs//lib/rbs/definition.rb#180
   def eql?(other); end
 
-  # Returns the value of attribute extra_annotations.
-  #
-  # source://rbs//lib/rbs/definition.rb#102
+  # source://rbs//lib/rbs/definition.rb#158
   def extra_annotations; end
 
-  # source://rbs//lib/rbs/definition.rb#129
+  # source://rbs//lib/rbs/definition.rb#182
   def hash; end
 
-  # source://rbs//lib/rbs/definition.rb#140
+  # source://rbs//lib/rbs/definition.rb#193
   def implemented_in; end
 
-  # source://rbs//lib/rbs/definition.rb#190
+  # source://rbs//lib/rbs/definition.rb#243
   def map_method_type(&block); end
 
-  # source://rbs//lib/rbs/definition.rb#176
+  # source://rbs//lib/rbs/definition.rb#229
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/definition.rb#183
+  # source://rbs//lib/rbs/definition.rb#236
   def map_type_bound(&block); end
 
-  # source://rbs//lib/rbs/definition.rb#155
+  # source://rbs//lib/rbs/definition.rb#208
   def members; end
 
-  # source://rbs//lib/rbs/definition.rb#147
+  # source://rbs//lib/rbs/definition.rb#200
   def method_types; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#163
+  # source://rbs//lib/rbs/definition.rb#216
   def private?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#159
+  # source://rbs//lib/rbs/definition.rb#212
   def public?; end
 
-  # source://rbs//lib/rbs/definition.rb#167
+  # source://rbs//lib/rbs/definition.rb#220
   def sub(s); end
 
   # Returns the value of attribute super_method.
   #
-  # source://rbs//lib/rbs/definition.rb#99
+  # source://rbs//lib/rbs/definition.rb#140
   def super_method; end
 
-  # source://rbs//lib/rbs/definition.rb#196
+  # source://rbs//lib/rbs/definition.rb#249
   def update(super_method: T.unsafe(nil), defs: T.unsafe(nil), accessibility: T.unsafe(nil), alias_of: T.unsafe(nil), annotations: T.unsafe(nil), alias_member: T.unsafe(nil)); end
 end
 
@@ -3650,83 +3719,259 @@ end
 class RBS::Definition::Method::TypeDef
   # @return [TypeDef] a new instance of TypeDef
   #
-  # source://rbs//lib/rbs/definition.rb#40
-  def initialize(type:, member:, defined_in:, implemented_in:, overload_annotations: T.unsafe(nil)); end
+  # source://rbs//lib/rbs/definition.rb#36
+  def initialize(type:, member:, defined_in:, implemented_in:, overload_annotations: T.unsafe(nil), subst: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/definition.rb#50
+  # source://rbs//lib/rbs/definition.rb#87
   def ==(other); end
 
-  # Returns the value of attribute annotations.
-  #
-  # source://rbs//lib/rbs/definition.rb#38
+  # source://rbs//lib/rbs/definition.rb#71
   def annotations; end
 
-  # source://rbs//lib/rbs/definition.rb#64
+  # source://rbs//lib/rbs/definition.rb#101
   def comment; end
 
   # Returns the value of attribute defined_in.
   #
-  # source://rbs//lib/rbs/definition.rb#34
+  # source://rbs//lib/rbs/definition.rb#33
   def defined_in; end
 
-  # source://rbs//lib/rbs/definition.rb#89
+  # source://rbs//lib/rbs/definition.rb#130
   def each_annotation(&block); end
 
-  # source://rbs//lib/rbs/definition.rb#58
+  # source://rbs//lib/rbs/definition.rb#95
   def eql?(other); end
 
-  # source://rbs//lib/rbs/definition.rb#60
+  # source://rbs//lib/rbs/definition.rb#97
   def hash; end
 
   # Returns the value of attribute implemented_in.
   #
-  # source://rbs//lib/rbs/definition.rb#35
+  # source://rbs//lib/rbs/definition.rb#34
   def implemented_in; end
 
   # Returns the value of attribute member.
   #
-  # source://rbs//lib/rbs/definition.rb#33
+  # source://rbs//lib/rbs/definition.rb#32
   def member; end
 
-  # Returns the value of attribute member_annotations.
-  #
-  # source://rbs//lib/rbs/definition.rb#36
+  # source://rbs//lib/rbs/definition.rb#55
   def member_annotations; end
+
+  # source://rbs//lib/rbs/definition.rb#59
+  def member_annotations=(annotations); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/definition.rb#80
+  # source://rbs//lib/rbs/definition.rb#121
   def overload?; end
 
-  # Returns the value of attribute overload_annotations.
-  #
-  # source://rbs//lib/rbs/definition.rb#37
+  # source://rbs//lib/rbs/definition.rb#63
   def overload_annotations; end
 
-  # Returns the value of attribute type.
+  # source://rbs//lib/rbs/definition.rb#67
+  def overload_annotations=(annotations); end
+
+  # Returns the method type
   #
-  # source://rbs//lib/rbs/definition.rb#32
+  # The substitution given to `#initialize` is applied when the type is requested for the first time.
+  #
+  # source://rbs//lib/rbs/definition.rb#79
   def type; end
 
-  # source://rbs//lib/rbs/definition.rb#73
+  # source://rbs//lib/rbs/definition.rb#110
   def update(type: T.unsafe(nil), member: T.unsafe(nil), defined_in: T.unsafe(nil), implemented_in: T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/definition.rb#284
+# A table of the methods of a definition
+#
+# It works like a read-only `Hash[Symbol, Method]`, but resolves each method when it is requested.
+# Looking a method up, or testing if the definition has a method, doesn't resolve the other methods of the definition.
+#
+# ```ruby
+# definition.methods[:to_s]           # Resolves `#to_s`
+# definition.methods.key?(:inspect)   # Resolves nothing
+# definition.methods.each_key {}      # Resolves nothing
+# definition.methods.each {}          # Resolves all of the methods
+# ```
+#
+# The methods are yielded in the order they are defined, from the ancestors to the type itself.
+#
+# source://rbs//lib/rbs/definition.rb#278
+class RBS::Definition::MethodTable
+  include ::Enumerable
+
+  # A source gives the methods of the table
+  #
+  # * `method_names` returns the names of the methods in the order of their definition
+  # * `method?(name)` tests if the method is defined, without resolving it
+  # * `resolve_method(name)` returns the method, or `nil` if it is not defined
+  # * `resolve_methods(hash)` stores all of the methods in the hash
+  #
+  # The table memoizes the methods given by the source.
+  #
+  # @return [MethodTable] a new instance of MethodTable
+  #
+  # source://rbs//lib/rbs/definition.rb#290
+  def initialize(source = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/definition.rb#482
+  def ==(other); end
+
+  # source://rbs//lib/rbs/definition.rb#298
+  def [](name); end
+
+  # Defines a method in the table, replacing the method the source gives
+  #
+  # source://rbs//lib/rbs/definition.rb#334
+  def []=(name, method); end
+
+  # source://rbs//lib/rbs/definition.rb#427
+  def count(*args, &block); end
+
+  # source://rbs//lib/rbs/definition.rb#379
+  def each(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#370
+  def each_key(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#400
+  def each_pair(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#402
+  def each_value; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#435
+  def empty?; end
+
+  # @raise [KeyError]
+  #
+  # source://rbs//lib/rbs/definition.rb#302
+  def fetch(name, *default, &block); end
+
+  # source://rbs//lib/rbs/definition.rb#472
+  def filter(&block); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#328
+  def has_key?(name); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#329
+  def include?(name); end
+
+  # source://rbs//lib/rbs/definition.rb#535
+  def inspect; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#318
+  def key?(name); end
+
+  # source://rbs//lib/rbs/definition.rb#357
+  def keys; end
+
+  # source://rbs//lib/rbs/definition.rb#425
+  def length; end
+
+  # Returns a table of the methods converted by the block
+  #
+  # A method is converted when it is requested through the returned table.
+  #
+  # source://rbs//lib/rbs/definition.rb#497
+  def map_method(&block); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#330
+  def member?(name); end
+
+  # source://rbs//lib/rbs/definition.rb#349
+  def merge!(other); end
+
+  # source://rbs//lib/rbs/definition.rb#474
+  def reject(&block); end
+
+  # Stores all of the methods in the given hash
+  #
+  # Unlike `#resolved_methods`, the table doesn't keep the methods it resolves for the hash.
+  #
+  # source://rbs//lib/rbs/definition.rb#527
+  def resolve_methods_into(methods); end
+
+  # Resolves all of the methods, and returns the hash the table keeps them in
+  #
+  # The order of the hash is not defined, and the hash must not be modified. Resolving all of the methods of a
+  # table at once is faster than looking them up one by one.
+  #
+  # source://rbs//lib/rbs/definition.rb#506
+  def resolved_methods; end
+
+  # source://rbs//lib/rbs/definition.rb#464
+  def select(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#421
+  def size; end
+
+  # source://rbs//lib/rbs/definition.rb#439
+  def to_h(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#454
+  def to_hash(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#456
+  def transform_values(&block); end
+
+  # source://rbs//lib/rbs/definition.rb#416
+  def values; end
+
+  private
+
+  # source://rbs//lib/rbs/definition.rb#541
+  def lookup(name); end
+end
+
+# source://rbs//lib/rbs/definition.rb#557
+class RBS::Definition::MethodTable::Mapped
+  # @return [Mapped] a new instance of Mapped
+  #
+  # source://rbs//lib/rbs/definition.rb#558
+  def initialize(table, block); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition.rb#567
+  def method?(name); end
+
+  # source://rbs//lib/rbs/definition.rb#563
+  def method_names; end
+
+  # source://rbs//lib/rbs/definition.rb#571
+  def resolve_method(name); end
+
+  # source://rbs//lib/rbs/definition.rb#577
+  def resolve_methods(methods); end
+end
+
+# source://rbs//lib/rbs/definition.rb#661
 class RBS::Definition::SingletonAncestors
   # @return [SingletonAncestors] a new instance of SingletonAncestors
   #
-  # source://rbs//lib/rbs/definition.rb#288
+  # source://rbs//lib/rbs/definition.rb#665
   def initialize(type_name:, ancestors:); end
 
   # Returns the value of attribute ancestors.
   #
-  # source://rbs//lib/rbs/definition.rb#286
+  # source://rbs//lib/rbs/definition.rb#663
   def ancestors; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/definition.rb#285
+  # source://rbs//lib/rbs/definition.rb#662
   def type_name; end
 end
 
@@ -3765,7 +4010,7 @@ end
 class RBS::DefinitionBuilder
   # @return [DefinitionBuilder] a new instance of DefinitionBuilder
   #
-  # source://rbs//lib/rbs/definition_builder.rb#14
+  # source://rbs//lib/rbs/definition_builder.rb#37
   def initialize(env:, ancestor_builder: T.unsafe(nil), method_builder: T.unsafe(nil)); end
 
   # Returns the value of attribute ancestor_builder.
@@ -3773,30 +4018,29 @@ class RBS::DefinitionBuilder
   # source://rbs//lib/rbs/definition_builder.rb#6
   def ancestor_builder; end
 
-  # source://rbs//lib/rbs/definition_builder.rb#195
+  # source://rbs//lib/rbs/definition_builder.rb#130
   def build_instance(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#43
+  # source://rbs//lib/rbs/definition_builder.rb#72
   def build_interface(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#327
+  # source://rbs//lib/rbs/definition_builder.rb#299
   def build_singleton(type_name); end
 
   # Builds a definition for singleton without .new method.
   #
-  # source://rbs//lib/rbs/definition_builder.rb#257
+  # source://rbs//lib/rbs/definition_builder.rb#235
   def build_singleton0(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#85
-  def define_instance(definition, type_name, subst, define_class_vars:); end
+  # source://rbs//lib/rbs/definition_builder.rb#118
+  def class_subst(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#33
-  def define_interface(definition, type_name, subst); end
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#543
+  def default_self_types?(self_types); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#695
-  def define_method(methods, definition, method, subst, self_type_methods, defined_in:, implemented_in: T.unsafe(nil)); end
-
-  # source://rbs//lib/rbs/definition_builder.rb#25
+  # source://rbs//lib/rbs/definition_builder.rb#59
   def ensure_namespace!(namespace, location:); end
 
   # Returns the value of attribute env.
@@ -3804,19 +4048,21 @@ class RBS::DefinitionBuilder
   # source://rbs//lib/rbs/definition_builder.rb#5
   def env; end
 
-  # source://rbs//lib/rbs/definition_builder.rb#983
+  # source://rbs//lib/rbs/definition_builder.rb#770
   def expand_alias(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#987
+  # source://rbs//lib/rbs/definition_builder.rb#774
   def expand_alias1(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#994
+  # source://rbs//lib/rbs/definition_builder.rb#781
   def expand_alias2(type_name, args); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#634
-  def import_methods(definition, module_name, module_methods, interfaces_methods, subst, self_type_methods); end
+  # Returns the value of attribute generic_layers.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#19
+  def generic_layers; end
 
-  # source://rbs//lib/rbs/definition_builder.rb#583
+  # source://rbs//lib/rbs/definition_builder.rb#715
   def insert_variable(type_name, variables, name:, type:, source:); end
 
   # Returns the value of attribute instance_cache.
@@ -3824,18 +4070,80 @@ class RBS::DefinitionBuilder
   # source://rbs//lib/rbs/definition_builder.rb#9
   def instance_cache; end
 
+  # Adds the layers of a class or a module to `layers`, and the variables to `definition`
+  #
+  # It processes includes and prepends recursively.
+  # If `define_class_vars:` is falsy, it skips inserting class variables.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#447
+  def instance_layers(definition, layers, type_name, subst, define_class_vars:); end
+
+  # Returns the template of the instance methods of a class or a module
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#335
+  def instance_template(type_name); end
+
+  # Returns the value of attribute instance_templates.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#14
+  def instance_templates; end
+
   # Returns the value of attribute interface_cache.
   #
   # source://rbs//lib/rbs/definition_builder.rb#12
   def interface_cache; end
 
-  # source://rbs//lib/rbs/definition_builder.rb#453
+  # source://rbs//lib/rbs/definition_builder.rb#570
   def interface_methods(interface_ancestors); end
+
+  # Returns the interfaces mixed in a module, with the interfaces they include
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#533
+  def interface_mixins(interfaces); end
+
+  # Returns the template of the methods of an interface
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#429
+  def interface_template(type_name); end
+
+  # Returns the value of attribute interface_templates.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#16
+  def interface_templates; end
+
+  # Returns the layer of the template with the substitution
+  #
+  # The layers of a template with the same substitution are the same object, to share the methods between definitions.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#418
+  def layer(template, subst); end
 
   # Returns the value of attribute method_builder.
   #
   # source://rbs//lib/rbs/definition_builder.rb#7
   def method_builder; end
+
+  # Returns the pairs of the names of the modules and the substitutions of the type applications
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#521
+  def mixin_substs(mixins); end
+
+  # Returns the methods and variables of `Object`, that are given to the modules without self type constraints
+  #
+  # They don't include the ones of the super class of `Object`.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#556
+  def object_self_type_prefix(definition); end
+
+  # Returns the value of attribute plain_layers.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#18
+  def plain_layers; end
+
+  # Returns the value of attribute self_type_prefix_cache.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#21
+  def self_type_prefix_cache; end
 
   # Returns the value of attribute singleton0_cache.
   #
@@ -3847,36 +4155,43 @@ class RBS::DefinitionBuilder
   # source://rbs//lib/rbs/definition_builder.rb#10
   def singleton_cache; end
 
-  # source://rbs//lib/rbs/definition_builder.rb#483
+  # Returns the template of the singleton methods of a class or a module
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#402
+  def singleton_template(type_name); end
+
+  # Returns the value of attribute singleton_templates.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#15
+  def singleton_templates; end
+
+  # source://rbs//lib/rbs/definition_builder.rb#610
   def source_location(source, decl); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#973
-  def special_accessibility(is_instance, method_name); end
-
-  # source://rbs//lib/rbs/definition_builder.rb#66
+  # source://rbs//lib/rbs/definition_builder.rb#99
   def tapp_subst(name, args); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#979
+  # source://rbs//lib/rbs/definition_builder.rb#766
   def try_cache(type_name, cache:); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#1018
+  # source://rbs//lib/rbs/definition_builder.rb#805
   def update(env:, except:, ancestor_builder:); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#473
+  # source://rbs//lib/rbs/definition_builder.rb#600
   def validate_params_with(type_params, result:); end
 
   # @raise [NoTypeFoundError]
   #
-  # source://rbs//lib/rbs/definition_builder.rb#1047
+  # source://rbs//lib/rbs/definition_builder.rb#846
   def validate_type_name(name, location); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#501
+  # source://rbs//lib/rbs/definition_builder.rb#628
   def validate_type_params(definition, ancestors:, methods:); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#1036
+  # source://rbs//lib/rbs/definition_builder.rb#835
   def validate_type_presence(type); end
 
-  # source://rbs//lib/rbs/definition_builder.rb#594
+  # source://rbs//lib/rbs/definition_builder.rb#726
   def validate_variable(var); end
 end
 
@@ -3892,10 +4207,10 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#151
   def env; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#664
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#679
   def fill_ancestor_source(ancestor, name:, source:, &block); end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#492
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#502
   def instance_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # Returns the value of attribute instance_ancestors_cache.
@@ -3903,7 +4218,7 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#154
   def instance_ancestors_cache; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#628
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#643
   def interface_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # Returns the value of attribute interface_ancestors_cache.
@@ -3911,13 +4226,13 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#160
   def interface_ancestors_cache; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#474
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#487
   def mixin_ancestors(entry, type_name, included_modules:, included_interfaces:, extended_modules:, prepended_modules:, extended_interfaces:); end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#350
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#363
   def mixin_ancestors0(decl, type_name, align_params:, included_modules:, included_interfaces:, extended_modules:, prepended_modules:, extended_interfaces:); end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#192
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#198
   def one_instance_ancestors(type_name); end
 
   # Returns the value of attribute one_instance_ancestors_cache.
@@ -3925,7 +4240,7 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#153
   def one_instance_ancestors_cache; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#331
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#344
   def one_interface_ancestors(type_name); end
 
   # Returns the value of attribute one_interface_ancestors_cache.
@@ -3933,7 +4248,7 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#159
   def one_interface_ancestors_cache; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#277
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#290
   def one_singleton_ancestors(type_name); end
 
   # Returns the value of attribute one_singleton_ancestors_cache.
@@ -3941,7 +4256,7 @@ class RBS::DefinitionBuilder::AncestorBuilder
   # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#156
   def one_singleton_ancestors_cache; end
 
-  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#573
+  # source://rbs//lib/rbs/definition_builder/ancestor_builder.rb#588
   def singleton_ancestors(type_name, building_ancestors: T.unsafe(nil)); end
 
   # Returns the value of attribute singleton_ancestors_cache.
@@ -4043,58 +4358,337 @@ class RBS::DefinitionBuilder::AncestorBuilder::OneAncestors
   end
 end
 
+# A layer is the methods of a template, with the type arguments given to the module
+#
+# It builds the methods of a definition. A method depends on the methods of the definition that are defined
+# before the layer -- the method it overrides or the original method of an alias -- and the layer returns the
+# same method for the same ones. Definitions share the method objects in this way.
+#
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#171
+class RBS::DefinitionBuilder::Layer
+  # @return [Layer] a new instance of Layer
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#178
+  def initialize(template, subst); end
+
+  # Returns the method of the layer, `nil` if the layer doesn't have the method
+  #
+  # `stack` is the stack of the definition that has the layer at the `index`.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#190
+  def resolve(name, stack, index); end
+
+  # Returns the method defined by the entries before the `position`
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#205
+  def resolve_before(name, position, stack, index); end
+
+  # Returns the value of attribute subst.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#176
+  def subst; end
+
+  # Returns the value of attribute template.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#175
+  def template; end
+
+  private
+
+  # Builds the method of the entry
+  #
+  # `layer_method` is the method defined with the name by an earlier entry of the layer.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#224
+  def build(entry, layer_method, stack, index); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#263
+  def construct(entry, existing_method, layer_method, original_method, stack); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#545
+  def entry_subst(entry); end
+
+  # Returns the method of the self types of a module
+  #
+  # The later self type has the precedence.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#563
+  def self_type_method(name); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#583
+  def special_accessibility(is_instance, method_name); end
+end
+
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#172
+RBS::DefinitionBuilder::Layer::EMPTY_ANNOTATIONS = T.let(T.unsafe(nil), Array)
+
+# The layers of a definition, that give the methods of the definition
+#
+# A stack has the layers of the type and the modules mixed in it. The methods of the other ancestors are given
+# by the `parent`, that is the table of the methods of another definition -- the one of the super class.
+#
+# The layers and the parent are given while the definition is built, before a method is resolved.
+#
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#600
+class RBS::DefinitionBuilder::LayerStack
+  # @return [LayerStack] a new instance of LayerStack
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#607
+  def initialize(type_name:, self_type:); end
+
+  # Returns the value of attribute layers.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#603
+  def layers; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#633
+  def method?(name); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#622
+  def method_names; end
+
+  # Returns the value of attribute parent.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#604
+  def parent; end
+
+  # Returns the value of attribute parent_subst.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#605
+  def parent_subst; end
+
+  # Returns the method defined before the layer of the `limit`
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#664
+  def resolve(name, limit); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#637
+  def resolve_method(name); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#641
+  def resolve_methods(methods); end
+
+  # Returns the value of attribute self_type.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#602
+  def self_type; end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#617
+  def set_parent(table, subst = T.unsafe(nil)); end
+
+  # Returns the value of attribute type_name.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#601
+  def type_name; end
+
+  # Raises an error if a method of the layers cannot be defined
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#683
+  def validate!; end
+
+  private
+
+  # The indexes of the layers that define a method
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#702
+  def index; end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#723
+  def parent_method(name); end
+
+  # Substitutes the method types of a method of the parent
+  #
+  # Returns the same method if the method types are closed, to share the method with the parent.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#738
+  def substitute(method); end
+
+  class << self
+    # @return [Boolean]
+    #
+    # source://rbs//lib/rbs/definition_builder/method_layer.rb#770
+    def closed_method_type?(method_type); end
+
+    # @return [Boolean]
+    #
+    # source://rbs//lib/rbs/definition_builder/method_layer.rb#780
+    def closed_type?(type); end
+  end
+end
+
+# The methods one module gives to a definition -- the methods of a class, a module, the singleton class of
+# them, or an interface, with the methods of the interfaces mixed in it
+#
+# A template is independent from the definition that has the methods. It is shared by the definitions of the
+# module itself and of the classes and modules that inherit the module.
+#
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#11
+class RBS::DefinitionBuilder::LayerTemplate
+  # @return [LayerTemplate] a new instance of LayerTemplate
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#73
+  def initialize(type_name:, methods:, interfaces:, self_types: T.unsafe(nil), included_modules: T.unsafe(nil), prepended_modules: T.unsafe(nil), extended_modules: T.unsafe(nil), variables: T.unsafe(nil)); end
+
+  # The entries that are defined only if the definition has other methods, or cannot be defined
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#53
+  def checks; end
+
+  # The duplicated definition of a method among the interfaces
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#56
+  def duplicated_interface_method; end
+
+  # The methods in the order they are defined
+  #
+  # A name has two entries if the module overloads a method of an interface, or defines an alias with the name.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#44
+  def entries; end
+
+  # Returns the value of attribute extended_modules.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#65
+  def extended_modules; end
+
+  # The modules mixed in the module, with the substitutions of their type applications
+  #
+  # The methods of `included_modules` and `extended_modules` are defined before the methods of the template,
+  # and the ones of `prepended_modules` are defined after them.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#63
+  def included_modules; end
+
+  # The substitutions of the type applications of the interfaces, `nil` if an interface has no type argument
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#47
+  def interface_substs; end
+
+  # Returns the value of attribute prepended_modules.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#64
+  def prepended_modules; end
+
+  # The definitions of the self types of a module, that have the original method of aliases
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#50
+  def self_types; end
+
+  # Returns the value of attribute type_name.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#38
+  def type_name; end
+
+  # The members that define the instance variables and class variables of the module
+  #
+  # A member is paired with the substitution that aligns the type parameters of the declaration it belongs to.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#71
+  def variables; end
+
+  private
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#153
+  def defined_before?(name, position); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#126
+  def insert(entry); end
+end
+
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#12
+class RBS::DefinitionBuilder::LayerTemplate::Entry
+  # @return [Entry] a new instance of Entry
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#28
+  def initialize(name:, definition:, defined_in:, implemented_in:, interface_index:, position:); end
+
+  # The names of the modules recorded in the type defs of the method
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#19
+  def defined_in; end
+
+  # The definition of the method in the module
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#16
+  def definition; end
+
+  # Returns the value of attribute implemented_in.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#20
+  def implemented_in; end
+
+  # The index of the interface in the template if the method is one of an interface mixed in the module
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#23
+  def interface_index; end
+
+  # Returns the value of attribute name.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#13
+  def name; end
+
+  # The index of the entry in the order the methods are defined
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#26
+  def position; end
+end
+
 # source://rbs//lib/rbs/definition_builder/method_builder.rb#5
 class RBS::DefinitionBuilder::MethodBuilder
   # @return [MethodBuilder] a new instance of MethodBuilder
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#91
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#98
   def initialize(env:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#217
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#224
   def build_alias(methods, type, member:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#222
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#229
   def build_attribute(methods, type, member:, accessibility:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#99
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#106
   def build_instance(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#197
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#204
   def build_interface(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#256
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#263
   def build_method(methods, type, member:, accessibility:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#238
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#245
   def build_ruby_attribute(methods, type, member:, accessibility:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#164
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#171
   def build_singleton(type_name); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#267
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#274
   def each_rbs_member_with_accessibility(members, accessibility: T.unsafe(nil)); end
 
   # Returns the value of attribute env.
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#86
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#93
   def env; end
 
   # Returns the value of attribute instance_methods.
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#87
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#94
   def instance_methods; end
 
   # Returns the value of attribute interface_methods.
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#89
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#96
   def interface_methods; end
 
   # Returns the value of attribute singleton_methods.
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#88
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#95
   def singleton_methods; end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#280
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#287
   def update(env:, except:); end
 end
 
@@ -4106,7 +4700,7 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods
   def initialize(type:); end
 
   # source://rbs//lib/rbs/definition_builder/method_builder.rb#49
-  def each; end
+  def each(&block); end
 
   # Returns the value of attribute methods.
   #
@@ -4120,6 +4714,13 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods
 
   # source://rbs//lib/rbs/definition_builder/method_builder.rb#35
   def validate!; end
+
+  private
+
+  # @yield [defn]
+  #
+  # source://rbs//lib/rbs/definition_builder/method_builder.rb#69
+  def each_alias_first(defn, done, visiting, &block); end
 end
 
 # source://rbs//lib/rbs/definition_builder/method_builder.rb#7
@@ -4136,25 +4737,76 @@ class RBS::DefinitionBuilder::MethodBuilder::Methods::Definition < ::Struct
   end
 end
 
-# source://rbs//lib/rbs/definition_builder/method_builder.rb#63
-class RBS::DefinitionBuilder::MethodBuilder::Methods::Sorter
-  include ::TSort
-
-  # @return [Sorter] a new instance of Sorter
+# The methods and variables given to the modules by their self types
+#
+# source://rbs//lib/rbs/definition_builder.rb#25
+class RBS::DefinitionBuilder::SelfTypePrefix
+  # @return [SelfTypePrefix] a new instance of SelfTypePrefix
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#68
-  def initialize(methods); end
+  # source://rbs//lib/rbs/definition_builder.rb#30
+  def initialize(methods:); end
+
+  # Returns the value of attribute class_variables.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#28
+  def class_variables; end
+
+  # Returns the value of attribute instance_variables.
+  #
+  # source://rbs//lib/rbs/definition_builder.rb#27
+  def instance_variables; end
 
   # Returns the value of attribute methods.
   #
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#66
+  # source://rbs//lib/rbs/definition_builder.rb#26
   def methods; end
+end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#76
-  def tsort_each_child(defn); end
+# The methods of the singleton class of a class, where `.new` has the type of `#initialize`
+#
+# It replaces the `.new` method defined in `::Class` and the aliases of it with the methods that have the
+# method types of `#initialize` of the class.
+#
+# source://rbs//lib/rbs/definition_builder/method_layer.rb#796
+class RBS::DefinitionBuilder::SingletonMethods
+  # @return [SingletonMethods] a new instance of SingletonMethods
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#797
+  def initialize(type_name:, type_params:, methods:, instance_methods:); end
 
-  # source://rbs//lib/rbs/definition_builder/method_builder.rb#72
-  def tsort_each_node(&block); end
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#811
+  def method?(name); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#807
+  def method_names; end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#815
+  def resolve_method(name); end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#826
+  def resolve_methods(methods); end
+
+  private
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#875
+  def build_new_methods; end
+
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#883
+  def build_typed_new(new_method, initialize); end
+
+  # Returns the pair of `.new` defined in `::Class` and the one with the types of `#initialize`
+  #
+  # Returns `nil` if `.new` is not replaced.
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#866
+  def new_methods; end
+
+  # Returns the method that replaces `method` -- `.new` or an alias of it -- or `method` itself
+  #
+  # source://rbs//lib/rbs/definition_builder/method_layer.rb#843
+  def replace(name, method, new_method, typed_new); end
 end
 
 # source://rbs//lib/rbs/errors.rb#21
@@ -4200,92 +4852,92 @@ class RBS::Diff
   def each_diff_methods(kind, before_methods, after_methods); end
 end
 
-# source://rbs//lib/rbs/errors.rb#419
+# source://rbs//lib/rbs/errors.rb#421
 class RBS::DuplicatedDeclarationError < ::RBS::LoadingError
   # @return [DuplicatedDeclarationError] a new instance of DuplicatedDeclarationError
   #
-  # source://rbs//lib/rbs/errors.rb#423
+  # source://rbs//lib/rbs/errors.rb#425
   def initialize(name, *decls); end
 
   # Returns the value of attribute decls.
   #
-  # source://rbs//lib/rbs/errors.rb#421
+  # source://rbs//lib/rbs/errors.rb#423
   def decls; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/errors.rb#420
+  # source://rbs//lib/rbs/errors.rb#422
   def name; end
 end
 
-# source://rbs//lib/rbs/errors.rb#292
+# source://rbs//lib/rbs/errors.rb#294
 class RBS::DuplicatedInterfaceMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [DuplicatedInterfaceMethodDefinitionError] a new instance of DuplicatedInterfaceMethodDefinitionError
   #
-  # source://rbs//lib/rbs/errors.rb#299
+  # source://rbs//lib/rbs/errors.rb#301
   def initialize(type:, method_name:, member:); end
 
-  # source://rbs//lib/rbs/errors.rb#307
+  # source://rbs//lib/rbs/errors.rb#309
   def location; end
 
   # Returns the value of attribute member.
   #
-  # source://rbs//lib/rbs/errors.rb#297
+  # source://rbs//lib/rbs/errors.rb#299
   def member; end
 
   # Returns the value of attribute method_name.
   #
-  # source://rbs//lib/rbs/errors.rb#296
+  # source://rbs//lib/rbs/errors.rb#298
   def method_name; end
 
-  # source://rbs//lib/rbs/errors.rb#311
+  # source://rbs//lib/rbs/errors.rb#313
   def qualified_method_name; end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/errors.rb#295
+  # source://rbs//lib/rbs/errors.rb#297
   def type; end
 
-  # source://rbs//lib/rbs/errors.rb#320
+  # source://rbs//lib/rbs/errors.rb#322
   def type_name; end
 end
 
-# source://rbs//lib/rbs/errors.rb#251
+# source://rbs//lib/rbs/errors.rb#253
 class RBS::DuplicatedMethodDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [DuplicatedMethodDefinitionError] a new instance of DuplicatedMethodDefinitionError
   #
-  # source://rbs//lib/rbs/errors.rb#258
+  # source://rbs//lib/rbs/errors.rb#260
   def initialize(type:, method_name:, members:); end
 
-  # source://rbs//lib/rbs/errors.rb#283
+  # source://rbs//lib/rbs/errors.rb#285
   def location; end
 
   # Returns the value of attribute members.
   #
-  # source://rbs//lib/rbs/errors.rb#256
+  # source://rbs//lib/rbs/errors.rb#258
   def members; end
 
   # Returns the value of attribute method_name.
   #
-  # source://rbs//lib/rbs/errors.rb#255
+  # source://rbs//lib/rbs/errors.rb#257
   def method_name; end
 
-  # source://rbs//lib/rbs/errors.rb#287
+  # source://rbs//lib/rbs/errors.rb#289
   def other_locations; end
 
-  # source://rbs//lib/rbs/errors.rb#270
+  # source://rbs//lib/rbs/errors.rb#272
   def qualified_method_name; end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/errors.rb#254
+  # source://rbs//lib/rbs/errors.rb#256
   def type; end
 
-  # source://rbs//lib/rbs/errors.rb#279
+  # source://rbs//lib/rbs/errors.rb#281
   def type_name; end
 end
 
@@ -4296,19 +4948,19 @@ class RBS::Environment
   # source://rbs//lib/rbs/environment.rb#48
   def initialize; end
 
-  # source://rbs//lib/rbs/environment.rb#988
+  # source://rbs//lib/rbs/environment.rb#1015
   def absolute_type(resolver, map, type, context:); end
 
-  # source://rbs//lib/rbs/environment.rb#983
+  # source://rbs//lib/rbs/environment.rb#1010
   def absolute_type_name(resolver, map, type_name, context:); end
 
   # source://rbs//lib/rbs/environment.rb#455
   def add_source(source); end
 
-  # source://rbs//lib/rbs/environment.rb#568
+  # source://rbs//lib/rbs/environment.rb#588
   def append_context(context, decl); end
 
-  # source://rbs//lib/rbs/environment.rb#999
+  # source://rbs//lib/rbs/environment.rb#1026
   def buffers; end
 
   # @return [Boolean]
@@ -4372,7 +5024,7 @@ class RBS::Environment
   # source://rbs//lib/rbs/environment.rb#374
   def insert_ruby_decl(decl, context:, namespace:); end
 
-  # source://rbs//lib/rbs/environment.rb#994
+  # source://rbs//lib/rbs/environment.rb#1021
   def inspect; end
 
   # Returns the value of attribute interface_decls.
@@ -4445,31 +5097,34 @@ class RBS::Environment
   # source://rbs//lib/rbs/environment.rb#223
   def normalized_type_name?(type_name); end
 
-  # source://rbs//lib/rbs/environment.rb#577
+  # source://rbs//lib/rbs/environment.rb#573
+  def record_dependencies(dependencies, resolver, source, only); end
+
+  # source://rbs//lib/rbs/environment.rb#597
   def resolve_declaration(resolver, map, decl, context:, prefix:); end
 
-  # source://rbs//lib/rbs/environment.rb#869
+  # source://rbs//lib/rbs/environment.rb#896
   def resolve_member(resolver, map, member, context:); end
 
-  # source://rbs//lib/rbs/environment.rb#969
+  # source://rbs//lib/rbs/environment.rb#996
   def resolve_method_type(resolver, map, type, context:); end
 
-  # source://rbs//lib/rbs/environment.rb#713
+  # source://rbs//lib/rbs/environment.rb#739
   def resolve_ruby_decl(resolver, decl, context:, prefix:); end
 
-  # source://rbs//lib/rbs/environment.rb#790
+  # source://rbs//lib/rbs/environment.rb#817
   def resolve_ruby_member(resolver, member, context:); end
 
   # source://rbs//lib/rbs/environment.rb#500
   def resolve_signature(resolver, table, dirs, decls, only: T.unsafe(nil)); end
 
   # source://rbs//lib/rbs/environment.rb#522
-  def resolve_type_names(only: T.unsafe(nil)); end
+  def resolve_type_names(only: T.unsafe(nil), dependencies: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/environment.rb#977
+  # source://rbs//lib/rbs/environment.rb#1004
   def resolve_type_params(resolver, map, params, context:); end
 
-  # source://rbs//lib/rbs/environment.rb#562
+  # source://rbs//lib/rbs/environment.rb#582
   def resolver_context(*nesting); end
 
   # Returns the value of attribute sources.
@@ -4492,7 +5147,7 @@ class RBS::Environment
   # source://rbs//lib/rbs/environment.rb#87
   def type_name?(name); end
 
-  # source://rbs//lib/rbs/environment.rb#1003
+  # source://rbs//lib/rbs/environment.rb#1030
   def unload(paths); end
 
   # source://rbs//lib/rbs/environment.rb#494
@@ -4522,17 +5177,20 @@ class RBS::Environment::ClassEntry
   # source://rbs//lib/rbs/environment/class_entry.rb#15
   def <<(context_decl); end
 
+  # source://rbs//lib/rbs/environment/class_entry.rb#75
+  def align_params(decl); end
+
   # Returns the value of attribute context_decls.
   #
   # source://rbs//lib/rbs/environment/class_entry.rb#8
   def context_decls; end
 
-  # source://rbs//lib/rbs/environment/class_entry.rb#21
+  # source://rbs//lib/rbs/environment/class_entry.rb#22
   def each_decl(&block); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/environment/class_entry.rb#31
+  # source://rbs//lib/rbs/environment/class_entry.rb#32
   def empty?; end
 
   # Returns the value of attribute name.
@@ -4540,13 +5198,13 @@ class RBS::Environment::ClassEntry
   # source://rbs//lib/rbs/environment/class_entry.rb#6
   def name; end
 
-  # source://rbs//lib/rbs/environment/class_entry.rb#35
+  # source://rbs//lib/rbs/environment/class_entry.rb#36
   def primary_decl; end
 
-  # source://rbs//lib/rbs/environment/class_entry.rb#47
+  # source://rbs//lib/rbs/environment/class_entry.rb#48
   def type_params; end
 
-  # source://rbs//lib/rbs/environment/class_entry.rb#52
+  # source://rbs//lib/rbs/environment/class_entry.rb#53
   def validate_type_params; end
 end
 
@@ -4572,17 +5230,20 @@ class RBS::Environment::ModuleEntry
   # source://rbs//lib/rbs/environment/module_entry.rb#15
   def <<(context_decl); end
 
+  # source://rbs//lib/rbs/environment/module_entry.rb#66
+  def align_params(decl); end
+
   # Returns the value of attribute context_decls.
   #
   # source://rbs//lib/rbs/environment/module_entry.rb#8
   def context_decls; end
 
-  # source://rbs//lib/rbs/environment/module_entry.rb#20
+  # source://rbs//lib/rbs/environment/module_entry.rb#21
   def each_decl(&block); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/environment/module_entry.rb#30
+  # source://rbs//lib/rbs/environment/module_entry.rb#31
   def empty?; end
 
   # Returns the value of attribute name.
@@ -4590,16 +5251,16 @@ class RBS::Environment::ModuleEntry
   # source://rbs//lib/rbs/environment/module_entry.rb#6
   def name; end
 
-  # source://rbs//lib/rbs/environment/module_entry.rb#34
+  # source://rbs//lib/rbs/environment/module_entry.rb#35
   def primary_decl; end
 
-  # source://rbs//lib/rbs/environment/module_entry.rb#43
+  # source://rbs//lib/rbs/environment/module_entry.rb#46
   def self_types; end
 
-  # source://rbs//lib/rbs/environment/module_entry.rb#38
+  # source://rbs//lib/rbs/environment/module_entry.rb#41
   def type_params; end
 
-  # source://rbs//lib/rbs/environment/module_entry.rb#49
+  # source://rbs//lib/rbs/environment/module_entry.rb#78
   def validate_type_params; end
 end
 
@@ -4629,6 +5290,69 @@ end
 # source://rbs//lib/rbs/environment.rb#39
 class RBS::Environment::TypeAliasEntry < ::RBS::Environment::SingleEntry; end
 
+# source://rbs//lib/rbs/environment/type_name_dependencies.rb#5
+class RBS::Environment::TypeNameDependencies
+  # @return [TypeNameDependencies] a new instance of TypeNameDependencies
+  #
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#33
+  def initialize; end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#103
+  def affected_paths(old_env, new_env, except:); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#127
+  def changed_type_names(old_env, new_env); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#93
+  def delete(path); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#98
+  def keep(paths); end
+
+  # Returns the value of attribute namespaces.
+  #
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#31
+  def namespaces; end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#62
+  def record(source, resolver, merge:); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#43
+  def resolver(env); end
+
+  # Returns the value of attribute type_names.
+  #
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#29
+  def type_names; end
+
+  private
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#158
+  def add_changed_keys(old_decls, new_decls, names); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#38
+  def initialize_copy(other); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#150
+  def update(hash, path, value); end
+end
+
+# source://rbs//lib/rbs/environment/type_name_dependencies.rb#6
+class RBS::Environment::TypeNameDependencies::Recorder
+  # @return [Recorder] a new instance of Recorder
+  #
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#9
+  def initialize(resolver); end
+
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#18
+  def resolve(type_name, context:); end
+
+  # Returns the value of attribute type_names.
+  #
+  # source://rbs//lib/rbs/environment/type_name_dependencies.rb#7
+  def type_names; end
+end
+
 # source://rbs//lib/rbs/environment/use_map.rb#5
 class RBS::Environment::UseMap
   # @return [UseMap] a new instance of UseMap
@@ -4639,12 +5363,12 @@ class RBS::Environment::UseMap
   # source://rbs//lib/rbs/environment/use_map.rb#36
   def build_map(clause); end
 
-  # source://rbs//lib/rbs/environment/use_map.rb#72
+  # source://rbs//lib/rbs/environment/use_map.rb#73
   def resolve(type_name); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/environment/use_map.rb#53
+  # source://rbs//lib/rbs/environment/use_map.rb#54
   def resolve?(type_name); end
 
   # Returns the value of attribute use_dirs.
@@ -4680,13 +5404,13 @@ class RBS::EnvironmentLoader
 
   # @return [EnvironmentLoader] a new instance of EnvironmentLoader
   #
-  # source://rbs//lib/rbs/environment_loader.rb#40
+  # source://rbs//lib/rbs/environment_loader.rb#41
   def initialize(core_root: T.unsafe(nil), repository: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/environment_loader.rb#48
-  def add(path: T.unsafe(nil), library: T.unsafe(nil), version: T.unsafe(nil), resolve_dependencies: T.unsafe(nil)); end
+  # source://rbs//lib/rbs/environment_loader.rb#50
+  def add(path: T.unsafe(nil), library: T.unsafe(nil), version: T.unsafe(nil), resolve_dependencies: T.unsafe(nil), inline: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/environment_loader.rb#74
+  # source://rbs//lib/rbs/environment_loader.rb#78
   def add_collection(lockfile); end
 
   # Returns the value of attribute core_root.
@@ -4699,23 +5423,31 @@ class RBS::EnvironmentLoader
   # source://rbs//lib/rbs/environment_loader.rb#24
   def dirs; end
 
-  # source://rbs//lib/rbs/environment_loader.rb#125
+  # source://rbs//lib/rbs/environment_loader.rb#133
   def each_dir; end
 
-  # source://rbs//lib/rbs/environment_loader.rb#148
+  # source://rbs//lib/rbs/environment_loader.rb#175
+  def each_inline_source; end
+
+  # source://rbs//lib/rbs/environment_loader.rb#156
   def each_signature; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/environment_loader.rb#98
+  # source://rbs//lib/rbs/environment_loader.rb#102
   def has_library?(library:, version:); end
+
+  # Returns the value of attribute inline_dirs.
+  #
+  # source://rbs//lib/rbs/environment_loader.rb#25
+  def inline_dirs; end
 
   # Returns the value of attribute libs.
   #
   # source://rbs//lib/rbs/environment_loader.rb#23
   def libs; end
 
-  # source://rbs//lib/rbs/environment_loader.rb#106
+  # source://rbs//lib/rbs/environment_loader.rb#110
   def load(env:); end
 
   # Returns the value of attribute repository.
@@ -4723,16 +5455,16 @@ class RBS::EnvironmentLoader
   # source://rbs//lib/rbs/environment_loader.rb#21
   def repository; end
 
-  # source://rbs//lib/rbs/environment_loader.rb#59
+  # source://rbs//lib/rbs/environment_loader.rb#63
   def resolve_dependencies(library:, version:); end
 
   class << self
-    # source://rbs//lib/rbs/environment_loader.rb#28
+    # source://rbs//lib/rbs/environment_loader.rb#29
     def gem_sig_path(name, version); end
   end
 end
 
-# source://rbs//lib/rbs/environment_loader.rb#26
+# source://rbs//lib/rbs/environment_loader.rb#27
 RBS::EnvironmentLoader::DEFAULT_CORE_ROOT = T.let(T.unsafe(nil), Pathname)
 
 # source://rbs//lib/rbs/environment_loader.rb#17
@@ -4877,65 +5609,65 @@ end
 module RBS::FileFinder
   class << self
     # source://rbs//lib/rbs/file_finder.rb#7
-    def each_file(path, skip_hidden:, immediate: T.unsafe(nil), &block); end
+    def each_file(path, skip_hidden:, immediate: T.unsafe(nil), extension: T.unsafe(nil), &block); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#407
+# source://rbs//lib/rbs/errors.rb#409
 class RBS::GenericParameterMismatchError < ::RBS::LoadingError
   # @return [GenericParameterMismatchError] a new instance of GenericParameterMismatchError
   #
-  # source://rbs//lib/rbs/errors.rb#411
+  # source://rbs//lib/rbs/errors.rb#413
   def initialize(name:, decl:, location: T.unsafe(nil)); end
 
   # Returns the value of attribute decl.
   #
-  # source://rbs//lib/rbs/errors.rb#409
+  # source://rbs//lib/rbs/errors.rb#411
   def decl; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/errors.rb#408
+  # source://rbs//lib/rbs/errors.rb#410
   def name; end
 end
 
-# source://rbs//lib/rbs/errors.rb#574
+# source://rbs//lib/rbs/errors.rb#576
 class RBS::InconsistentClassModuleAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [InconsistentClassModuleAliasError] a new instance of InconsistentClassModuleAliasError
   #
-  # source://rbs//lib/rbs/errors.rb#579
+  # source://rbs//lib/rbs/errors.rb#581
   def initialize(entry); end
 
   # Returns the value of attribute alias_entry.
   #
-  # source://rbs//lib/rbs/errors.rb#577
+  # source://rbs//lib/rbs/errors.rb#579
   def alias_entry; end
 
-  # source://rbs//lib/rbs/errors.rb#593
+  # source://rbs//lib/rbs/errors.rb#595
   def location; end
 end
 
-# source://rbs//lib/rbs/errors.rb#187
+# source://rbs//lib/rbs/errors.rb#182
 class RBS::InheritModuleError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [InheritModuleError] a new instance of InheritModuleError
   #
-  # source://rbs//lib/rbs/errors.rb#192
+  # source://rbs//lib/rbs/errors.rb#187
   def initialize(super_decl); end
 
-  # source://rbs//lib/rbs/errors.rb#198
+  # source://rbs//lib/rbs/errors.rb#193
   def location; end
 
   # Returns the value of attribute super_decl.
   #
-  # source://rbs//lib/rbs/errors.rb#190
+  # source://rbs//lib/rbs/errors.rb#185
   def super_decl; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#202
+    # source://rbs//lib/rbs/errors.rb#197
     def check!(super_decl, env:); end
   end
 end
@@ -5199,108 +5931,108 @@ class RBS::InlineParser::Result
   def type_fingerprint; end
 end
 
-# source://rbs//lib/rbs/errors.rb#341
+# source://rbs//lib/rbs/errors.rb#343
 class RBS::InstanceVariableDuplicationError < ::RBS::VariableDuplicationError
-  # source://rbs//lib/rbs/errors.rb#342
+  # source://rbs//lib/rbs/errors.rb#344
   def kind; end
 end
 
-# source://rbs//lib/rbs/errors.rb#378
+# source://rbs//lib/rbs/errors.rb#380
 class RBS::InvalidOverloadMethodError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [InvalidOverloadMethodError] a new instance of InvalidOverloadMethodError
   #
-  # source://rbs//lib/rbs/errors.rb#386
+  # source://rbs//lib/rbs/errors.rb#388
   def initialize(type_name:, method_name:, kind:, members:); end
 
   # Returns the value of attribute kind.
   #
-  # source://rbs//lib/rbs/errors.rb#383
+  # source://rbs//lib/rbs/errors.rb#385
   def kind; end
 
-  # source://rbs//lib/rbs/errors.rb#402
+  # source://rbs//lib/rbs/errors.rb#404
   def location; end
 
   # Returns the value of attribute members.
   #
-  # source://rbs//lib/rbs/errors.rb#384
+  # source://rbs//lib/rbs/errors.rb#386
   def members; end
 
   # Returns the value of attribute method_name.
   #
-  # source://rbs//lib/rbs/errors.rb#382
+  # source://rbs//lib/rbs/errors.rb#384
   def method_name; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#381
+  # source://rbs//lib/rbs/errors.rb#383
   def type_name; end
 end
 
-# source://rbs//lib/rbs/errors.rb#67
+# source://rbs//lib/rbs/errors.rb#62
 class RBS::InvalidTypeApplicationError < ::RBS::DefinitionError
   # @return [InvalidTypeApplicationError] a new instance of InvalidTypeApplicationError
   #
-  # source://rbs//lib/rbs/errors.rb#74
+  # source://rbs//lib/rbs/errors.rb#69
   def initialize(type_name:, args:, params:, location:); end
 
   # Returns the value of attribute args.
   #
-  # source://rbs//lib/rbs/errors.rb#69
+  # source://rbs//lib/rbs/errors.rb#64
   def args; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#72
+  # source://rbs//lib/rbs/errors.rb#67
   def location; end
 
   # Returns the value of attribute params.
   #
-  # source://rbs//lib/rbs/errors.rb#70
+  # source://rbs//lib/rbs/errors.rb#65
   def params; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#68
+  # source://rbs//lib/rbs/errors.rb#63
   def type_name; end
 
   # Returns the value of attribute type_params.
   #
-  # source://rbs//lib/rbs/errors.rb#71
+  # source://rbs//lib/rbs/errors.rb#66
   def type_params; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#83
+    # source://rbs//lib/rbs/errors.rb#78
     def check!(type_name:, args:, params:, location:); end
 
-    # source://rbs//lib/rbs/errors.rb#92
+    # source://rbs//lib/rbs/errors.rb#87
     def check2!(env:, type_name:, args:, location:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#432
+# source://rbs//lib/rbs/errors.rb#434
 class RBS::InvalidVarianceAnnotationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [InvalidVarianceAnnotationError] a new instance of InvalidVarianceAnnotationError
   #
-  # source://rbs//lib/rbs/errors.rb#439
+  # source://rbs//lib/rbs/errors.rb#441
   def initialize(type_name:, param:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#437
+  # source://rbs//lib/rbs/errors.rb#439
   def location; end
 
   # Returns the value of attribute param.
   #
-  # source://rbs//lib/rbs/errors.rb#436
+  # source://rbs//lib/rbs/errors.rb#438
   def param; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#435
+  # source://rbs//lib/rbs/errors.rb#437
   def type_name; end
 end
 
@@ -5316,18 +6048,35 @@ class RBS::LoadingError < ::RBS::BaseError; end
 # source://rbs//lib/rbs/location_aux.rb#4
 class RBS::Location
   # @return [Location] a new instance of Location
+  #
+  # source://rbs//lib/rbs.rb#84
   def initialize(_arg0, _arg1, _arg2); end
 
   # source://rbs//lib/rbs/location_aux.rb#79
   def ==(other); end
 
+  # source://rbs//lib/rbs.rb#84
   def [](_arg0); end
+
+  # source://rbs//lib/rbs.rb#84
   def _add_optional_child(_arg0, _arg1, _arg2); end
+
+  # source://rbs//lib/rbs.rb#84
   def _add_optional_no_child(_arg0); end
+
+  # source://rbs//lib/rbs.rb#84
   def _add_required_child(_arg0, _arg1, _arg2); end
+
+  # source://rbs//lib/rbs.rb#84
   def _end_pos; end
+
+  # source://rbs//lib/rbs.rb#84
   def _optional_keys; end
+
+  # source://rbs//lib/rbs.rb#84
   def _required_keys; end
+
+  # source://rbs//lib/rbs.rb#84
   def _start_pos; end
 
   # source://rbs//lib/rbs/location_aux.rb#110
@@ -5340,6 +6089,8 @@ class RBS::Location
   def aref(_arg0); end
 
   # Returns the value of attribute buffer.
+  #
+  # source://rbs//lib/rbs.rb#84
   def buffer; end
 
   # source://rbs//lib/rbs/location_aux.rb#118
@@ -5413,6 +6164,7 @@ class RBS::Location
 
   private
 
+  # source://rbs//lib/rbs.rb#84
   def initialize_copy(_arg0); end
 
   class << self
@@ -5559,38 +6311,38 @@ class RBS::MethodType
   def with_nonreturn_void?; end
 end
 
-# source://rbs//lib/rbs/errors.rb#468
+# source://rbs//lib/rbs/errors.rb#470
 class RBS::MixinClassError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [MixinClassError] a new instance of MixinClassError
   #
-  # source://rbs//lib/rbs/errors.rb#474
+  # source://rbs//lib/rbs/errors.rb#476
   def initialize(type_name:, member:); end
 
-  # source://rbs//lib/rbs/errors.rb#481
+  # source://rbs//lib/rbs/errors.rb#483
   def location; end
 
   # Returns the value of attribute member.
   #
-  # source://rbs//lib/rbs/errors.rb#472
+  # source://rbs//lib/rbs/errors.rb#474
   def member; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#471
+  # source://rbs//lib/rbs/errors.rb#473
   def type_name; end
 
   private
 
-  # source://rbs//lib/rbs/errors.rb#502
+  # source://rbs//lib/rbs/errors.rb#504
   def member_name(member); end
 
-  # source://rbs//lib/rbs/errors.rb#513
+  # source://rbs//lib/rbs/errors.rb#515
   def mixin_name; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#485
+    # source://rbs//lib/rbs/errors.rb#487
     def check!(type_name:, env:, member:); end
   end
 end
@@ -5681,124 +6433,124 @@ end
 # source://rbs//lib/rbs/namespace.rb#18
 module RBS::Namespace::INTERN_LEAF; end
 
-# source://rbs//lib/rbs/errors.rb#229
+# source://rbs//lib/rbs/errors.rb#231
 class RBS::NoMixinFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [NoMixinFoundError] a new instance of NoMixinFoundError
   #
-  # source://rbs//lib/rbs/errors.rb#235
+  # source://rbs//lib/rbs/errors.rb#237
   def initialize(type_name:, member:); end
 
-  # source://rbs//lib/rbs/errors.rb#242
+  # source://rbs//lib/rbs/errors.rb#244
   def location; end
 
   # Returns the value of attribute member.
   #
-  # source://rbs//lib/rbs/errors.rb#233
+  # source://rbs//lib/rbs/errors.rb#235
   def member; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#232
+  # source://rbs//lib/rbs/errors.rb#234
   def type_name; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#246
+    # source://rbs//lib/rbs/errors.rb#248
     def check!(type_name, env:, member:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#210
+# source://rbs//lib/rbs/errors.rb#205
 class RBS::NoSelfTypeFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [NoSelfTypeFoundError] a new instance of NoSelfTypeFoundError
   #
-  # source://rbs//lib/rbs/errors.rb#216
+  # source://rbs//lib/rbs/errors.rb#211
   def initialize(type_name:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#214
+  # source://rbs//lib/rbs/errors.rb#209
   def location; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#213
+  # source://rbs//lib/rbs/errors.rb#208
   def type_name; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#223
+    # source://rbs//lib/rbs/errors.rb#218
     def check!(self_type, env:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#167
+# source://rbs//lib/rbs/errors.rb#162
 class RBS::NoSuperclassFoundError < ::RBS::DefinitionError
   # @return [NoSuperclassFoundError] a new instance of NoSuperclassFoundError
   #
-  # source://rbs//lib/rbs/errors.rb#171
+  # source://rbs//lib/rbs/errors.rb#166
   def initialize(type_name:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#169
+  # source://rbs//lib/rbs/errors.rb#164
   def location; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#168
+  # source://rbs//lib/rbs/errors.rb#163
   def type_name; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#178
+    # source://rbs//lib/rbs/errors.rb#173
     def check!(type_name, env:, location:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#148
+# source://rbs//lib/rbs/errors.rb#143
 class RBS::NoTypeFoundError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [NoTypeFoundError] a new instance of NoTypeFoundError
   #
-  # source://rbs//lib/rbs/errors.rb#154
+  # source://rbs//lib/rbs/errors.rb#149
   def initialize(type_name:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#152
+  # source://rbs//lib/rbs/errors.rb#147
   def location; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#151
+  # source://rbs//lib/rbs/errors.rb#146
   def type_name; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#161
+    # source://rbs//lib/rbs/errors.rb#156
     def check!(type_name, env:, location:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#545
+# source://rbs//lib/rbs/errors.rb#547
 class RBS::NonregularTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [NonregularTypeAliasError] a new instance of NonregularTypeAliasError
   #
-  # source://rbs//lib/rbs/errors.rb#551
+  # source://rbs//lib/rbs/errors.rb#553
   def initialize(diagnostic:, location:); end
 
   # Returns the value of attribute diagnostic.
   #
-  # source://rbs//lib/rbs/errors.rb#548
+  # source://rbs//lib/rbs/errors.rb#550
   def diagnostic; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#549
+  # source://rbs//lib/rbs/errors.rb#551
   def location; end
 end
 
@@ -5812,15 +6564,34 @@ end
 # source://rbs//lib/rbs/parser/lex_result.rb#4
 class RBS::Parser
   class << self
+    # source://rbs//lib/rbs.rb#84
     def _lex(_arg0, _arg1); end
+
+    # source://rbs//lib/rbs.rb#84
     def _parse_inline_leading_annotation(_arg0, _arg1, _arg2, _arg3); end
+
+    # source://rbs//lib/rbs.rb#84
     def _parse_inline_trailing_annotation(_arg0, _arg1, _arg2, _arg3); end
-    def _parse_method_type(_arg0, _arg1, _arg2, _arg3, _arg4); end
-    def _parse_method_type_to_bytes(_arg0, _arg1, _arg2, _arg3, _arg4); end
-    def _parse_signature(_arg0, _arg1, _arg2); end
-    def _parse_signature_to_bytes(_arg0, _arg1, _arg2); end
+
+    # source://rbs//lib/rbs.rb#84
+    def _parse_method_type(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5); end
+
+    # source://rbs//lib/rbs.rb#84
+    def _parse_method_type_to_bytes(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5); end
+
+    # source://rbs//lib/rbs.rb#84
+    def _parse_signature(_arg0, _arg1, _arg2, _arg3); end
+
+    # source://rbs//lib/rbs.rb#84
+    def _parse_signature_to_bytes(_arg0, _arg1, _arg2, _arg3); end
+
+    # source://rbs//lib/rbs.rb#84
     def _parse_type(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5, _arg6, _arg7); end
+
+    # source://rbs//lib/rbs.rb#84
     def _parse_type_params(_arg0, _arg1, _arg2, _arg3); end
+
+    # source://rbs//lib/rbs.rb#84
     def _parse_type_to_bytes(_arg0, _arg1, _arg2, _arg3, _arg4, _arg5, _arg6, _arg7); end
 
     # source://rbs//lib/rbs/parser_aux.rb#79
@@ -5902,28 +6673,28 @@ class RBS::Parser::Token
   def value; end
 end
 
-# source://rbs//lib/rbs/errors.rb#51
+# source://rbs//lib/rbs/errors.rb#46
 class RBS::ParsingError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [ParsingError] a new instance of ParsingError
   #
-  # source://rbs//lib/rbs/errors.rb#58
+  # source://rbs//lib/rbs/errors.rb#53
   def initialize(location, error_message, token_type); end
 
   # Returns the value of attribute error_message.
   #
-  # source://rbs//lib/rbs/errors.rb#55
+  # source://rbs//lib/rbs/errors.rb#50
   def error_message; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#54
+  # source://rbs//lib/rbs/errors.rb#49
   def location; end
 
   # Returns the value of attribute token_type.
   #
-  # source://rbs//lib/rbs/errors.rb#56
+  # source://rbs//lib/rbs/errors.rb#51
   def token_type; end
 end
 
@@ -5936,38 +6707,38 @@ module RBS::Prototype::Helpers
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/prototype/helpers.rb#153
+  # source://rbs//lib/rbs/prototype/helpers.rb#120
   def any_node?(node, nodes: T.unsafe(nil), &block); end
 
   # NOTE: args_node may be a nil by a bug
   #       https://bugs.ruby-lang.org/issues/17495
   #
-  # source://rbs//lib/rbs/prototype/helpers.rb#177
+  # source://rbs//lib/rbs/prototype/helpers.rb#144
   def args_from_node(args_node); end
 
-  # source://rbs//lib/rbs/prototype/helpers.rb#65
+  # source://rbs//lib/rbs/prototype/helpers.rb#32
   def block_from_body(node); end
 
-  # source://rbs//lib/rbs/prototype/helpers.rb#141
+  # source://rbs//lib/rbs/prototype/helpers.rb#108
   def each_child(node, &block); end
 
-  # source://rbs//lib/rbs/prototype/helpers.rb#145
+  # source://rbs//lib/rbs/prototype/helpers.rb#112
   def each_node(nodes); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/prototype/helpers.rb#165
+  # source://rbs//lib/rbs/prototype/helpers.rb#132
   def keyword_hash?(node); end
 
-  # source://rbs//lib/rbs/prototype/helpers.rb#35
+  # source://rbs//lib/rbs/prototype/helpers.rb#8
   def parse_comments(string, include_trailing:); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/prototype/helpers.rb#181
+  # source://rbs//lib/rbs/prototype/helpers.rb#148
   def symbol_literal_node?(node); end
 
-  # source://rbs//lib/rbs/prototype/helpers.rb#192
+  # source://rbs//lib/rbs/prototype/helpers.rb#159
   def untyped; end
 end
 
@@ -6377,26 +7148,26 @@ class RBS::Prototype::Runtime
   def each_mixined_module_one(type_name, mod); end
 end
 
-# source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#213
+# source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#204
 class RBS::Prototype::Runtime::DataGenerator < ::RBS::Prototype::Runtime::ValueObjectBase
   private
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#229
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#219
   def add_decl_members(decl); end
 
   # def self.new: (untyped foo, untyped bar) -> instance
   #             | (foo: untyped, bar: untyped) -> instance
   #
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#237
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#227
   def build_s_new; end
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#225
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#215
   def build_super_class; end
 
   class << self
     # @return [Boolean]
     #
-    # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#214
+    # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#205
     def generatable?(target); end
   end
 end
@@ -6438,27 +7209,27 @@ end
 class RBS::Prototype::Runtime::StructGenerator < ::RBS::Prototype::Runtime::ValueObjectBase
   private
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#108
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#106
   def add_decl_members(decl); end
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#165
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#158
   def build_overload_for_keyword_arguments; end
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#151
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#144
   def build_overload_for_positional_arguments; end
 
   # def self.keyword_init?: () -> bool?
   #
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#180
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#173
   def build_s_keyword_init_p; end
 
   # def self.new: (?untyped foo, ?untyped bar) -> instance
   #             | (?foo: untyped, ?bar: untyped) -> instance
   #
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#117
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#115
   def build_s_new; end
 
-  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#104
+  # source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#102
   def build_super_class; end
 
   class << self
@@ -6468,9 +7239,6 @@ class RBS::Prototype::Runtime::StructGenerator < ::RBS::Prototype::Runtime::Valu
     def generatable?(target); end
   end
 end
-
-# source://rbs//lib/rbs/prototype/runtime/value_object_generator.rb#102
-RBS::Prototype::Runtime::StructGenerator::CAN_CALL_KEYWORD_INIT_P = T.let(T.unsafe(nil), TrueClass)
 
 # source://rbs//lib/rbs/prototype/runtime.rb#10
 class RBS::Prototype::Runtime::Todo
@@ -6531,72 +7299,72 @@ class RBS::Prototype::Runtime::ValueObjectBase
   def build_s_members; end
 end
 
-# source://rbs//lib/rbs/errors.rb#448
+# source://rbs//lib/rbs/errors.rb#450
 class RBS::RecursiveAliasDefinitionError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [RecursiveAliasDefinitionError] a new instance of RecursiveAliasDefinitionError
   #
-  # source://rbs//lib/rbs/errors.rb#454
+  # source://rbs//lib/rbs/errors.rb#456
   def initialize(type:, defs:); end
 
   # Returns the value of attribute defs.
   #
-  # source://rbs//lib/rbs/errors.rb#452
+  # source://rbs//lib/rbs/errors.rb#454
   def defs; end
 
-  # source://rbs//lib/rbs/errors.rb#461
+  # source://rbs//lib/rbs/errors.rb#463
   def location; end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/errors.rb#451
+  # source://rbs//lib/rbs/errors.rb#453
   def type; end
 end
 
-# source://rbs//lib/rbs/errors.rb#110
+# source://rbs//lib/rbs/errors.rb#105
 class RBS::RecursiveAncestorError < ::RBS::DefinitionError
   # @return [RecursiveAncestorError] a new instance of RecursiveAncestorError
   #
-  # source://rbs//lib/rbs/errors.rb#114
+  # source://rbs//lib/rbs/errors.rb#109
   def initialize(ancestors:, location:); end
 
   # Returns the value of attribute ancestors.
   #
-  # source://rbs//lib/rbs/errors.rb#111
+  # source://rbs//lib/rbs/errors.rb#106
   def ancestors; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#112
+  # source://rbs//lib/rbs/errors.rb#107
   def location; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#134
+    # source://rbs//lib/rbs/errors.rb#129
     def check!(self_ancestor, ancestors:, location:); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#527
+# source://rbs//lib/rbs/errors.rb#529
 class RBS::RecursiveTypeAliasError < ::RBS::BaseError
   include ::RBS::DetailedMessageable
 
   # @return [RecursiveTypeAliasError] a new instance of RecursiveTypeAliasError
   #
-  # source://rbs//lib/rbs/errors.rb#533
+  # source://rbs//lib/rbs/errors.rb#535
   def initialize(alias_names:, location:); end
 
   # Returns the value of attribute alias_names.
   #
-  # source://rbs//lib/rbs/errors.rb#530
+  # source://rbs//lib/rbs/errors.rb#532
   def alias_names; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#531
+  # source://rbs//lib/rbs/errors.rb#533
   def location; end
 
-  # source://rbs//lib/rbs/errors.rb#540
+  # source://rbs//lib/rbs/errors.rb#542
   def name; end
 end
 
@@ -6724,55 +7492,100 @@ module RBS::Resolver; end
 class RBS::Resolver::ConstantResolver
   # @return [ConstantResolver] a new instance of ConstantResolver
   #
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#88
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#121
   def initialize(builder:); end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#213
+  def base_constants; end
 
   # Returns the value of attribute builder.
   #
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#85
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#118
   def builder; end
 
   # Returns the value of attribute child_constants_cache.
   #
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#119
   def child_constants_cache; end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#112
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#146
   def children(module_name); end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#100
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#134
   def constants(context); end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#178
-  def constants_from_ancestors(module_name, constants:); end
-
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#163
-  def constants_from_context(context, constants:); end
-
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#201
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#254
   def constants_itself(context, constants:); end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#138
+  def context_constants(context); end
 
   # Returns the value of attribute context_constants_cache.
   #
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#119
   def context_constants_cache; end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#138
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#222
+  def inherited_constants(module_name); end
+
+  # Returns the value of attribute inherited_constants_cache.
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#119
+  def inherited_constants_cache; end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#197
+  def lexical_constants(context); end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#172
   def load_child_constants(name); end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#122
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#156
   def load_context_constants(context); end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#95
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#129
   def resolve(name, context:); end
 
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#108
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#142
   def resolve_child(module_name, name); end
 
   # Returns the value of attribute table.
   #
-  # source://rbs//lib/rbs/resolver/constant_resolver.rb#85
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#118
   def table; end
+end
+
+# source://rbs//lib/rbs/resolver/constant_resolver.rb#85
+class RBS::Resolver::ConstantResolver::ContextConstants
+  # @return [ContextConstants] a new instance of ContextConstants
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#88
+  def initialize(own:, lexical:, inherited:, base:); end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#95
+  def [](name); end
+
+  # Returns the value of attribute base.
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  def base; end
+
+  # Returns the value of attribute inherited.
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  def inherited; end
+
+  # Returns the value of attribute lexical.
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  def lexical; end
+
+  # Returns the value of attribute own.
+  #
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#86
+  def own; end
+
+  # source://rbs//lib/rbs/resolver/constant_resolver.rb#107
+  def to_h; end
 end
 
 # source://rbs//lib/rbs/resolver/constant_resolver.rb#6
@@ -6819,8 +7632,8 @@ class RBS::Resolver::TypeNameResolver
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#80
-  def aliased_name?(type_name); end
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#110
+  def aliased_name?(type_name, names); end
 
   # Returns the value of attribute aliases.
   #
@@ -6839,26 +7652,32 @@ class RBS::Resolver::TypeNameResolver
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#74
-  def has_type_name?(full_name); end
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#102
+  def has_type_name?(full_name, names); end
 
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#119
-  def normalize_namespace(type_name, rhs, context, visited); end
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#151
+  def normalize_namespace(type_name, rhs, context, visited, names); end
 
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#37
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#45
   def resolve(type_name, context:); end
 
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#102
-  def resolve_head_namespace(head, context); end
-
-  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#60
-  def resolve_namespace(type_name, context:); end
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#61
+  def resolve0(type_name, context); end
 
   # source://rbs//lib/rbs/resolver/type_name_resolver.rb#134
-  def resolve_namespace0(type_name, context, visited); end
+  def resolve_head_namespace(head, context, names); end
 
   # source://rbs//lib/rbs/resolver/type_name_resolver.rb#86
-  def resolve_type_name(type_name, context); end
+  def resolve_namespace(type_name, context:); end
+
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#166
+  def resolve_namespace0(type_name, context, visited, names); end
+
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#118
+  def resolve_type_name(type_name, context, names); end
+
+  # source://rbs//lib/rbs/resolver/type_name_resolver.rb#53
+  def resolve_with_dependencies(type_name, context:); end
 
   # source://rbs//lib/rbs/resolver/type_name_resolver.rb#32
   def try_cache(type_name, context); end
@@ -6893,12 +7712,12 @@ class RBS::Rewriter
   # source://rbs//lib/rbs/rewriter.rb#14
   def rewrite(location, string); end
 
-  # source://rbs//lib/rbs/rewriter.rb#51
+  # source://rbs//lib/rbs/rewriter.rb#53
   def string; end
 
   private
 
-  # source://rbs//lib/rbs/rewriter.rb#63
+  # source://rbs//lib/rbs/rewriter.rb#65
   def format_comment(content, indent); end
 end
 
@@ -6972,24 +7791,36 @@ end
 class RBS::Substitution
   # @return [Substitution] a new instance of Substitution
   #
-  # source://rbs//lib/rbs/substitution.rb#12
+  # source://rbs//lib/rbs/substitution.rb#13
   def initialize; end
 
-  # source://rbs//lib/rbs/substitution.rb#66
+  # source://rbs//lib/rbs/substitution.rb#75
   def +(other); end
 
-  # source://rbs//lib/rbs/substitution.rb#53
+  # source://rbs//lib/rbs/substitution.rb#61
   def [](ty); end
 
-  # source://rbs//lib/rbs/substitution.rb#16
+  # source://rbs//lib/rbs/substitution.rb#17
   def add(from:, to:); end
 
-  # source://rbs//lib/rbs/substitution.rb#37
+  # source://rbs//lib/rbs/substitution.rb#39
   def apply(ty); end
+
+  # Returns the value of attribute class_type.
+  #
+  # source://rbs//lib/rbs/substitution.rb#7
+  def class_type; end
+
+  # Sets the attribute class_type
+  #
+  # @param value the value to set the attribute class_type to.
+  #
+  # source://rbs//lib/rbs/substitution.rb#7
+  def class_type=(_arg0); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/substitution.rb#8
+  # source://rbs//lib/rbs/substitution.rb#9
   def empty?; end
 
   # Returns the value of attribute instance_type.
@@ -7009,12 +7840,12 @@ class RBS::Substitution
   # source://rbs//lib/rbs/substitution.rb#5
   def mapping; end
 
-  # source://rbs//lib/rbs/substitution.rb#55
+  # source://rbs//lib/rbs/substitution.rb#63
   def without(*vars); end
 
   class << self
-    # source://rbs//lib/rbs/substitution.rb#20
-    def build(variables, types, instance_type: T.unsafe(nil), &block); end
+    # source://rbs//lib/rbs/substitution.rb#21
+    def build(variables, types, instance_type: T.unsafe(nil), class_type: T.unsafe(nil), &block); end
   end
 end
 
@@ -7079,21 +7910,21 @@ class RBS::Subtractor
   def update_decl(decl, members:); end
 end
 
-# source://rbs//lib/rbs/errors.rb#367
+# source://rbs//lib/rbs/errors.rb#369
 class RBS::SuperclassMismatchError < ::RBS::DefinitionError
   # @return [SuperclassMismatchError] a new instance of SuperclassMismatchError
   #
-  # source://rbs//lib/rbs/errors.rb#371
+  # source://rbs//lib/rbs/errors.rb#373
   def initialize(name:, entry:); end
 
   # Returns the value of attribute entry.
   #
-  # source://rbs//lib/rbs/errors.rb#369
+  # source://rbs//lib/rbs/errors.rb#371
   def entry; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/errors.rb#368
+  # source://rbs//lib/rbs/errors.rb#370
   def name; end
 end
 
@@ -7313,27 +8144,27 @@ class RBS::TypeName
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#614
+# source://rbs//lib/rbs/errors.rb#616
 class RBS::TypeParamDefaultReferenceError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [TypeParamDefaultReferenceError] a new instance of TypeParamDefaultReferenceError
   #
-  # source://rbs//lib/rbs/errors.rb#620
+  # source://rbs//lib/rbs/errors.rb#622
   def initialize(type_param, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#618
+  # source://rbs//lib/rbs/errors.rb#620
   def location; end
 
   # Returns the value of attribute type_param.
   #
-  # source://rbs//lib/rbs/errors.rb#617
+  # source://rbs//lib/rbs/errors.rb#619
   def type_param; end
 
   class << self
-    # source://rbs//lib/rbs/errors.rb#626
+    # source://rbs//lib/rbs/errors.rb#628
     def check!(type_params); end
   end
 end
@@ -7341,76 +8172,76 @@ end
 # source://rbs//lib/rbs/types.rb#4
 module RBS::Types; end
 
-# source://rbs//lib/rbs/types.rb#410
+# source://rbs//lib/rbs/types.rb#414
 class RBS::Types::Alias
   include ::RBS::Types::Application
 
   # @return [Alias] a new instance of Alias
   #
-  # source://rbs//lib/rbs/types.rb#415
+  # source://rbs//lib/rbs/types.rb#419
   def initialize(name:, args:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#411
+  # source://rbs//lib/rbs/types.rb#415
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#439
+  # source://rbs//lib/rbs/types.rb#443
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#431
+  # source://rbs//lib/rbs/types.rb#435
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#425
+  # source://rbs//lib/rbs/types.rb#429
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#421
+  # source://rbs//lib/rbs/types.rb#425
   def to_json(state = T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/types.rb#202
+# source://rbs//lib/rbs/types.rb#206
 module RBS::Types::Application
-  # source://rbs//lib/rbs/types.rb#206
+  # source://rbs//lib/rbs/types.rb#210
   def ==(other); end
 
   # Returns the value of attribute args.
   #
-  # source://rbs//lib/rbs/types.rb#204
+  # source://rbs//lib/rbs/types.rb#208
   def args; end
 
-  # source://rbs//lib/rbs/types.rb#232
+  # source://rbs//lib/rbs/types.rb#236
   def each_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#210
+  # source://rbs//lib/rbs/types.rb#214
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#216
+  # source://rbs//lib/rbs/types.rb#220
   def free_variables(set = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#244
+  # source://rbs//lib/rbs/types.rb#248
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#240
+  # source://rbs//lib/rbs/types.rb#244
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#212
+  # source://rbs//lib/rbs/types.rb#216
   def hash; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/types.rb#203
+  # source://rbs//lib/rbs/types.rb#207
   def name; end
 
-  # source://rbs//lib/rbs/types.rb#224
+  # source://rbs//lib/rbs/types.rb#228
   def to_s(level = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#248
+  # source://rbs//lib/rbs/types.rb#252
   def with_nonreturn_void?; end
 end
 
@@ -7483,7 +8314,10 @@ class RBS::Types::Bases::Bool < ::RBS::Types::Bases::Base; end
 class RBS::Types::Bases::Bottom < ::RBS::Types::Bases::Base; end
 
 # source://rbs//lib/rbs/types.rb#130
-class RBS::Types::Bases::Class < ::RBS::Types::Bases::Base; end
+class RBS::Types::Bases::Class < ::RBS::Types::Bases::Base
+  # source://rbs//lib/rbs/types.rb#131
+  def sub(s); end
+end
 
 # source://rbs//lib/rbs/types.rb#125
 class RBS::Types::Bases::Instance < ::RBS::Types::Bases::Base
@@ -7503,109 +8337,115 @@ class RBS::Types::Bases::Top < ::RBS::Types::Bases::Base; end
 # source://rbs//lib/rbs/types.rb#108
 class RBS::Types::Bases::Void < ::RBS::Types::Bases::Base; end
 
-# source://rbs//lib/rbs/types.rb#1348
+# source://rbs//lib/rbs/types.rb#1394
 class RBS::Types::Block
   # @return [Block] a new instance of Block
   #
-  # source://rbs//lib/rbs/types.rb#1354
+  # source://rbs//lib/rbs/types.rb#1400
   def initialize(type:, required:, location: T.unsafe(nil), self_type: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#1361
+  # source://rbs//lib/rbs/types.rb#1407
   def ==(other); end
+
+  # source://rbs//lib/rbs/types.rb#1414
+  def eql?(other); end
+
+  # source://rbs//lib/rbs/types.rb#1416
+  def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#1352
+  # source://rbs//lib/rbs/types.rb#1398
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#1386
+  # source://rbs//lib/rbs/types.rb#1438
   def map_type(&block); end
 
   # Returns the value of attribute required.
   #
-  # source://rbs//lib/rbs/types.rb#1350
+  # source://rbs//lib/rbs/types.rb#1396
   def required; end
 
   # Returns the value of attribute self_type.
   #
-  # source://rbs//lib/rbs/types.rb#1351
+  # source://rbs//lib/rbs/types.rb#1397
   def self_type; end
 
-  # source://rbs//lib/rbs/types.rb#1376
+  # source://rbs//lib/rbs/types.rb#1428
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#1368
+  # source://rbs//lib/rbs/types.rb#1420
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/types.rb#1349
+  # source://rbs//lib/rbs/types.rb#1395
   def type; end
 end
 
-# source://rbs//lib/rbs/types.rb#366
+# source://rbs//lib/rbs/types.rb#370
 class RBS::Types::ClassInstance
   include ::RBS::Types::Application
 
   # @return [ClassInstance] a new instance of ClassInstance
   #
-  # source://rbs//lib/rbs/types.rb#371
+  # source://rbs//lib/rbs/types.rb#375
   def initialize(name:, args:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#367
+  # source://rbs//lib/rbs/types.rb#371
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#397
+  # source://rbs//lib/rbs/types.rb#401
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#389
+  # source://rbs//lib/rbs/types.rb#393
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#381
+  # source://rbs//lib/rbs/types.rb#385
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#377
+  # source://rbs//lib/rbs/types.rb#381
   def to_json(state = T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/types.rb#260
+# source://rbs//lib/rbs/types.rb#264
 class RBS::Types::ClassSingleton
   include ::RBS::Types::Application
 
   # @return [ClassSingleton] a new instance of ClassSingleton
   #
-  # source://rbs//lib/rbs/types.rb#265
+  # source://rbs//lib/rbs/types.rb#269
   def initialize(name:, location:, args: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#271
+  # source://rbs//lib/rbs/types.rb#275
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#275
+  # source://rbs//lib/rbs/types.rb#279
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#277
+  # source://rbs//lib/rbs/types.rb#281
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#261
+  # source://rbs//lib/rbs/types.rb#265
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#309
+  # source://rbs//lib/rbs/types.rb#313
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#301
+  # source://rbs//lib/rbs/types.rb#305
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#281
+  # source://rbs//lib/rbs/types.rb#285
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#289
+  # source://rbs//lib/rbs/types.rb#293
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#293
+  # source://rbs//lib/rbs/types.rb#297
   def to_s(level = T.unsafe(nil)); end
 end
 
@@ -7618,270 +8458,308 @@ module RBS::Types::EmptyEachType
   def map_type(&block); end
 end
 
-# source://rbs//lib/rbs/types.rb#915
+# source://rbs//lib/rbs/types.rb#919
 class RBS::Types::Function
   # @return [Function] a new instance of Function
   #
-  # source://rbs//lib/rbs/types.rb#971
-  def initialize(required_positionals:, optional_positionals:, rest_positionals:, trailing_positionals:, required_keywords:, optional_keywords:, rest_keywords:, return_type:); end
+  # source://rbs//lib/rbs/types.rb#1003
+  def initialize(required_positionals:, optional_positionals:, rest_positionals:, trailing_positionals:, required_keywords:, optional_keywords:, rest_keywords:, return_type:, forwarding: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#982
+  # source://rbs//lib/rbs/types.rb#1015
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#1053
+  # source://rbs//lib/rbs/types.rb#1089
   def amap(array, &block); end
 
-  # source://rbs//lib/rbs/types.rb#1192
+  # source://rbs//lib/rbs/types.rb#1238
   def drop_head; end
 
-  # source://rbs//lib/rbs/types.rb#1209
+  # source://rbs//lib/rbs/types.rb#1255
   def drop_tail; end
 
-  # source://rbs//lib/rbs/types.rb#1090
+  # source://rbs//lib/rbs/types.rb#1126
   def each_param(&block); end
 
-  # source://rbs//lib/rbs/types.rb#1075
+  # source://rbs//lib/rbs/types.rb#1111
   def each_type; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1163
+  # source://rbs//lib/rbs/types.rb#1203
   def empty?; end
 
-  # source://rbs//lib/rbs/types.rb#994
+  # source://rbs//lib/rbs/types.rb#1028
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#1008
-  def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
+  # Returns the value of attribute forwarding.
   #
-  # source://rbs//lib/rbs/types.rb#1234
-  def has_classish_type?; end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#1222
-  def has_keyword?; end
+  # source://rbs//lib/rbs/types.rb#1000
+  def forwarding; end
 
   # @return [Boolean]
   #
   # source://rbs//lib/rbs/types.rb#1230
+  def forwarding?; end
+
+  # source://rbs//lib/rbs/types.rb#1043
+  def free_variables(set = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1280
+  def has_classish_type?; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1268
+  def has_keyword?; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1276
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#996
+  # source://rbs//lib/rbs/types.rb#1030
   def hash; end
 
-  # source://rbs//lib/rbs/types.rb#1061
+  # source://rbs//lib/rbs/types.rb#1097
   def hmapv(hash, &block); end
 
-  # source://rbs//lib/rbs/types.rb#1036
+  # source://rbs//lib/rbs/types.rb#1071
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#1069
+  # source://rbs//lib/rbs/types.rb#1105
   def map_type_name(&block); end
 
   # Returns the value of attribute optional_keywords.
   #
-  # source://rbs//lib/rbs/types.rb#967
+  # source://rbs//lib/rbs/types.rb#998
   def optional_keywords; end
 
   # Returns the value of attribute optional_positionals.
   #
-  # source://rbs//lib/rbs/types.rb#963
+  # source://rbs//lib/rbs/types.rb#994
   def optional_positionals; end
 
-  # source://rbs//lib/rbs/types.rb#1173
+  # source://rbs//lib/rbs/types.rb#1214
   def param_to_s; end
 
   # Returns the value of attribute required_keywords.
   #
-  # source://rbs//lib/rbs/types.rb#966
+  # source://rbs//lib/rbs/types.rb#997
   def required_keywords; end
 
   # Returns the value of attribute required_positionals.
   #
-  # source://rbs//lib/rbs/types.rb#962
+  # source://rbs//lib/rbs/types.rb#993
   def required_positionals; end
 
   # Returns the value of attribute rest_keywords.
   #
-  # source://rbs//lib/rbs/types.rb#968
+  # source://rbs//lib/rbs/types.rb#999
   def rest_keywords; end
 
   # Returns the value of attribute rest_positionals.
   #
-  # source://rbs//lib/rbs/types.rb#964
+  # source://rbs//lib/rbs/types.rb#995
   def rest_positionals; end
 
-  # source://rbs//lib/rbs/types.rb#1188
+  # source://rbs//lib/rbs/types.rb#1234
   def return_to_s; end
 
   # Returns the value of attribute return_type.
   #
-  # source://rbs//lib/rbs/types.rb#969
+  # source://rbs//lib/rbs/types.rb#1001
   def return_type; end
 
-  # source://rbs//lib/rbs/types.rb#1117
+  # source://rbs//lib/rbs/types.rb#1154
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#1104
+  # source://rbs//lib/rbs/types.rb#1140
   def to_json(state = T.unsafe(nil)); end
 
   # Returns the value of attribute trailing_positionals.
   #
-  # source://rbs//lib/rbs/types.rb#965
+  # source://rbs//lib/rbs/types.rb#996
   def trailing_positionals; end
 
-  # source://rbs//lib/rbs/types.rb#1149
-  def update(required_positionals: T.unsafe(nil), optional_positionals: T.unsafe(nil), rest_positionals: T.unsafe(nil), trailing_positionals: T.unsafe(nil), required_keywords: T.unsafe(nil), optional_keywords: T.unsafe(nil), rest_keywords: T.unsafe(nil), return_type: T.unsafe(nil)); end
+  # source://rbs//lib/rbs/types.rb#1188
+  def update(required_positionals: T.unsafe(nil), optional_positionals: T.unsafe(nil), rest_positionals: T.unsafe(nil), trailing_positionals: T.unsafe(nil), required_keywords: T.unsafe(nil), optional_keywords: T.unsafe(nil), rest_keywords: T.unsafe(nil), forwarding: T.unsafe(nil), return_type: T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1238
+  # source://rbs//lib/rbs/types.rb#1284
   def with_nonreturn_void?; end
 
-  # source://rbs//lib/rbs/types.rb#1136
+  # source://rbs//lib/rbs/types.rb#1174
   def with_return_type(type); end
 
   class << self
-    # source://rbs//lib/rbs/types.rb#1123
+    # source://rbs//lib/rbs/types.rb#1160
     def empty(return_type); end
   end
 end
 
-# source://rbs//lib/rbs/types.rb#916
-class RBS::Types::Function::Param
-  # @return [Param] a new instance of Param
+# source://rbs//lib/rbs/types.rb#966
+class RBS::Types::Function::ForwardingParam
+  # @return [ForwardingParam] a new instance of ForwardingParam
   #
-  # source://rbs//lib/rbs/types.rb#921
-  def initialize(type:, name:, location: T.unsafe(nil)); end
+  # source://rbs//lib/rbs/types.rb#969
+  def initialize(location:); end
 
-  # source://rbs//lib/rbs/types.rb#927
+  # source://rbs//lib/rbs/types.rb#973
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#931
+  # source://rbs//lib/rbs/types.rb#977
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#933
+  # source://rbs//lib/rbs/types.rb#979
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#919
+  # source://rbs//lib/rbs/types.rb#967
   def location; end
 
+  # source://rbs//lib/rbs/types.rb#983
+  def to_json(state = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#988
+  def to_s; end
+end
+
+# source://rbs//lib/rbs/types.rb#920
+class RBS::Types::Function::Param
+  # @return [Param] a new instance of Param
+  #
+  # source://rbs//lib/rbs/types.rb#925
+  def initialize(type:, name:, location: T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#931
+  def ==(other); end
+
+  # source://rbs//lib/rbs/types.rb#935
+  def eql?(other); end
+
   # source://rbs//lib/rbs/types.rb#937
+  def hash; end
+
+  # Returns the value of attribute location.
+  #
+  # source://rbs//lib/rbs/types.rb#923
+  def location; end
+
+  # source://rbs//lib/rbs/types.rb#941
   def map_type(&block); end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/types.rb#918
+  # source://rbs//lib/rbs/types.rb#922
   def name; end
 
-  # source://rbs//lib/rbs/types.rb#945
+  # source://rbs//lib/rbs/types.rb#949
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#949
+  # source://rbs//lib/rbs/types.rb#953
   def to_s; end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/types.rb#917
+  # source://rbs//lib/rbs/types.rb#921
   def type; end
 end
 
-# source://rbs//lib/rbs/types.rb#322
+# source://rbs//lib/rbs/types.rb#326
 class RBS::Types::Interface
   include ::RBS::Types::Application
 
   # @return [Interface] a new instance of Interface
   #
-  # source://rbs//lib/rbs/types.rb#327
+  # source://rbs//lib/rbs/types.rb#331
   def initialize(name:, args:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#323
+  # source://rbs//lib/rbs/types.rb#327
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#353
+  # source://rbs//lib/rbs/types.rb#357
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#345
+  # source://rbs//lib/rbs/types.rb#349
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#337
+  # source://rbs//lib/rbs/types.rb#341
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#333
+  # source://rbs//lib/rbs/types.rb#337
   def to_json(state = T.unsafe(nil)); end
 end
 
-# source://rbs//lib/rbs/types.rb#832
+# source://rbs//lib/rbs/types.rb#836
 class RBS::Types::Intersection
   # @return [Intersection] a new instance of Intersection
   #
-  # source://rbs//lib/rbs/types.rb#836
+  # source://rbs//lib/rbs/types.rb#840
   def initialize(types:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#841
+  # source://rbs//lib/rbs/types.rb#845
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#879
+  # source://rbs//lib/rbs/types.rb#883
   def each_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#845
+  # source://rbs//lib/rbs/types.rb#849
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#851
+  # source://rbs//lib/rbs/types.rb#855
   def free_variables(set = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#906
+  # source://rbs//lib/rbs/types.rb#910
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#902
+  # source://rbs//lib/rbs/types.rb#906
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#847
+  # source://rbs//lib/rbs/types.rb#851
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#834
+  # source://rbs//lib/rbs/types.rb#838
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#887
+  # source://rbs//lib/rbs/types.rb#891
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#895
+  # source://rbs//lib/rbs/types.rb#899
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#863
+  # source://rbs//lib/rbs/types.rb#867
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#859
+  # source://rbs//lib/rbs/types.rb#863
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#870
+  # source://rbs//lib/rbs/types.rb#874
   def to_s(level = T.unsafe(nil)); end
 
   # Returns the value of attribute types.
   #
-  # source://rbs//lib/rbs/types.rb#833
+  # source://rbs//lib/rbs/types.rb#837
   def types; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#910
+  # source://rbs//lib/rbs/types.rb#914
   def with_nonreturn_void?; end
 end
 
-# source://rbs//lib/rbs/types.rb#1530
+# source://rbs//lib/rbs/types.rb#1582
 class RBS::Types::Literal
   include ::RBS::Types::NoFreeVariables
   include ::RBS::Types::NoSubst
@@ -7890,56 +8768,56 @@ class RBS::Types::Literal
 
   # @return [Literal] a new instance of Literal
   #
-  # source://rbs//lib/rbs/types.rb#1534
+  # source://rbs//lib/rbs/types.rb#1586
   def initialize(literal:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#1539
+  # source://rbs//lib/rbs/types.rb#1591
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#1543
+  # source://rbs//lib/rbs/types.rb#1595
   def eql?(other); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1566
+  # source://rbs//lib/rbs/types.rb#1618
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1562
+  # source://rbs//lib/rbs/types.rb#1614
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#1545
+  # source://rbs//lib/rbs/types.rb#1597
   def hash; end
 
   # Returns the value of attribute literal.
   #
-  # source://rbs//lib/rbs/types.rb#1531
+  # source://rbs//lib/rbs/types.rb#1583
   def literal; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#1532
+  # source://rbs//lib/rbs/types.rb#1584
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#1554
+  # source://rbs//lib/rbs/types.rb#1606
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#1558
+  # source://rbs//lib/rbs/types.rb#1610
   def to_s(level = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1570
+  # source://rbs//lib/rbs/types.rb#1622
   def with_nonreturn_void?; end
 
   class << self
-    # source://rbs//lib/rbs/types.rb#1590
+    # source://rbs//lib/rbs/types.rb#1642
     def unescape_string(string, is_double_quote); end
   end
 end
 
-# source://rbs//lib/rbs/types.rb#1574
+# source://rbs//lib/rbs/types.rb#1626
 RBS::Types::Literal::TABLE = T.let(T.unsafe(nil), Hash)
 
 # source://rbs//lib/rbs/types.rb#5
@@ -7960,521 +8838,521 @@ module RBS::Types::NoTypeName
   def map_type_name(&_arg0); end
 end
 
-# source://rbs//lib/rbs/types.rb#655
+# source://rbs//lib/rbs/types.rb#659
 class RBS::Types::Optional
   # @return [Optional] a new instance of Optional
   #
-  # source://rbs//lib/rbs/types.rb#659
+  # source://rbs//lib/rbs/types.rb#663
   def initialize(type:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#664
+  # source://rbs//lib/rbs/types.rb#668
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#702
+  # source://rbs//lib/rbs/types.rb#706
   def each_type; end
 
-  # source://rbs//lib/rbs/types.rb#668
+  # source://rbs//lib/rbs/types.rb#672
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#674
-  def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#732
-  def has_classish_type?; end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#728
-  def has_self_type?; end
-
-  # source://rbs//lib/rbs/types.rb#670
-  def hash; end
-
-  # Returns the value of attribute location.
-  #
-  # source://rbs//lib/rbs/types.rb#657
-  def location; end
-
-  # source://rbs//lib/rbs/types.rb#717
-  def map_type(&block); end
-
-  # source://rbs//lib/rbs/types.rb#710
-  def map_type_name(&block); end
-
-  # source://rbs//lib/rbs/types.rb#682
-  def sub(s); end
-
   # source://rbs//lib/rbs/types.rb#678
-  def to_json(state = T.unsafe(nil)); end
-
-  # source://rbs//lib/rbs/types.rb#688
-  def to_s(level = T.unsafe(nil)); end
-
-  # Returns the value of attribute type.
-  #
-  # source://rbs//lib/rbs/types.rb#656
-  def type; end
+  def free_variables(set = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
   # source://rbs//lib/rbs/types.rb#736
-  def with_nonreturn_void?; end
-end
-
-# source://rbs//lib/rbs/types.rb#1407
-class RBS::Types::Proc
-  # @return [Proc] a new instance of Proc
-  #
-  # source://rbs//lib/rbs/types.rb#1413
-  def initialize(location:, type:, block:, self_type: T.unsafe(nil)); end
-
-  # source://rbs//lib/rbs/types.rb#1420
-  def ==(other); end
-
-  # Returns the value of attribute block.
-  #
-  # source://rbs//lib/rbs/types.rb#1409
-  def block; end
-
-  # source://rbs//lib/rbs/types.rb#1474
-  def each_type(&block); end
-
-  # source://rbs//lib/rbs/types.rb#1424
-  def eql?(other); end
-
-  # source://rbs//lib/rbs/types.rb#1430
-  def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#1513
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1509
+  # source://rbs//lib/rbs/types.rb#732
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#1426
+  # source://rbs//lib/rbs/types.rb#674
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#1411
+  # source://rbs//lib/rbs/types.rb#661
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#1496
+  # source://rbs//lib/rbs/types.rb#721
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#1487
+  # source://rbs//lib/rbs/types.rb#714
   def map_type_name(&block); end
 
-  # Returns the value of attribute self_type.
-  #
-  # source://rbs//lib/rbs/types.rb#1410
-  def self_type; end
-
-  # source://rbs//lib/rbs/types.rb#1447
+  # source://rbs//lib/rbs/types.rb#686
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#1437
+  # source://rbs//lib/rbs/types.rb#682
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#1458
+  # source://rbs//lib/rbs/types.rb#692
   def to_s(level = T.unsafe(nil)); end
 
   # Returns the value of attribute type.
   #
-  # source://rbs//lib/rbs/types.rb#1408
+  # source://rbs//lib/rbs/types.rb#660
   def type; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1517
+  # source://rbs//lib/rbs/types.rb#740
   def with_nonreturn_void?; end
 end
 
-# source://rbs//lib/rbs/types.rb#537
+# source://rbs//lib/rbs/types.rb#1459
+class RBS::Types::Proc
+  # @return [Proc] a new instance of Proc
+  #
+  # source://rbs//lib/rbs/types.rb#1465
+  def initialize(location:, type:, block:, self_type: T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#1472
+  def ==(other); end
+
+  # Returns the value of attribute block.
+  #
+  # source://rbs//lib/rbs/types.rb#1461
+  def block; end
+
+  # source://rbs//lib/rbs/types.rb#1526
+  def each_type(&block); end
+
+  # source://rbs//lib/rbs/types.rb#1476
+  def eql?(other); end
+
+  # source://rbs//lib/rbs/types.rb#1482
+  def free_variables(set = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1565
+  def has_classish_type?; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1561
+  def has_self_type?; end
+
+  # source://rbs//lib/rbs/types.rb#1478
+  def hash; end
+
+  # Returns the value of attribute location.
+  #
+  # source://rbs//lib/rbs/types.rb#1463
+  def location; end
+
+  # source://rbs//lib/rbs/types.rb#1548
+  def map_type(&block); end
+
+  # source://rbs//lib/rbs/types.rb#1539
+  def map_type_name(&block); end
+
+  # Returns the value of attribute self_type.
+  #
+  # source://rbs//lib/rbs/types.rb#1462
+  def self_type; end
+
+  # source://rbs//lib/rbs/types.rb#1499
+  def sub(s); end
+
+  # source://rbs//lib/rbs/types.rb#1489
+  def to_json(state = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#1510
+  def to_s(level = T.unsafe(nil)); end
+
+  # Returns the value of attribute type.
+  #
+  # source://rbs//lib/rbs/types.rb#1460
+  def type; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1569
+  def with_nonreturn_void?; end
+end
+
+# source://rbs//lib/rbs/types.rb#541
 class RBS::Types::Record
   # @return [Record] a new instance of Record
   #
-  # source://rbs//lib/rbs/types.rb#541
+  # source://rbs//lib/rbs/types.rb#545
   def initialize(location:, all_fields: T.unsafe(nil), fields: T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#565
+  # source://rbs//lib/rbs/types.rb#569
   def ==(other); end
 
   # Returns the value of attribute all_fields.
   #
-  # source://rbs//lib/rbs/types.rb#538
+  # source://rbs//lib/rbs/types.rb#542
   def all_fields; end
 
-  # source://rbs//lib/rbs/types.rb#615
+  # source://rbs//lib/rbs/types.rb#619
   def each_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#569
+  # source://rbs//lib/rbs/types.rb#573
   def eql?(other); end
 
   # Returns the value of attribute fields.
   #
-  # source://rbs//lib/rbs/types.rb#538
+  # source://rbs//lib/rbs/types.rb#542
   def fields; end
 
-  # source://rbs//lib/rbs/types.rb#575
+  # source://rbs//lib/rbs/types.rb#579
   def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#646
-  def has_classish_type?; end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#642
-  def has_self_type?; end
-
-  # source://rbs//lib/rbs/types.rb#571
-  def hash; end
-
-  # Returns the value of attribute location.
-  #
-  # source://rbs//lib/rbs/types.rb#539
-  def location; end
-
-  # source://rbs//lib/rbs/types.rb#631
-  def map_type(&block); end
-
-  # source://rbs//lib/rbs/types.rb#624
-  def map_type_name(&block); end
-
-  # Returns the value of attribute optional_fields.
-  #
-  # source://rbs//lib/rbs/types.rb#538
-  def optional_fields; end
-
-  # source://rbs//lib/rbs/types.rb#590
-  def sub(s); end
-
-  # source://rbs//lib/rbs/types.rb#586
-  def to_json(state = T.unsafe(nil)); end
-
-  # source://rbs//lib/rbs/types.rb#599
-  def to_s(level = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
   # source://rbs//lib/rbs/types.rb#650
+  def has_classish_type?; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#646
+  def has_self_type?; end
+
+  # source://rbs//lib/rbs/types.rb#575
+  def hash; end
+
+  # Returns the value of attribute location.
+  #
+  # source://rbs//lib/rbs/types.rb#543
+  def location; end
+
+  # source://rbs//lib/rbs/types.rb#635
+  def map_type(&block); end
+
+  # source://rbs//lib/rbs/types.rb#628
+  def map_type_name(&block); end
+
+  # Returns the value of attribute optional_fields.
+  #
+  # source://rbs//lib/rbs/types.rb#542
+  def optional_fields; end
+
+  # source://rbs//lib/rbs/types.rb#594
+  def sub(s); end
+
+  # source://rbs//lib/rbs/types.rb#590
+  def to_json(state = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#603
+  def to_s(level = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#654
   def with_nonreturn_void?; end
 end
 
-# source://rbs//lib/rbs/types.rb#1395
+# source://rbs//lib/rbs/types.rb#1447
 module RBS::Types::SelfTypeBindingHelper
   private
 
-  # source://rbs//lib/rbs/types.rb#1398
+  # source://rbs//lib/rbs/types.rb#1450
   def self_type_binding_to_s(t); end
 
   class << self
-    # source://rbs//lib/rbs/types.rb#1398
+    # source://rbs//lib/rbs/types.rb#1450
     def self_type_binding_to_s(t); end
   end
 end
 
-# source://rbs//lib/rbs/types.rb#452
+# source://rbs//lib/rbs/types.rb#456
 class RBS::Types::Tuple
   # @return [Tuple] a new instance of Tuple
   #
-  # source://rbs//lib/rbs/types.rb#456
+  # source://rbs//lib/rbs/types.rb#460
   def initialize(types:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#461
+  # source://rbs//lib/rbs/types.rb#465
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#498
+  # source://rbs//lib/rbs/types.rb#502
   def each_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#465
+  # source://rbs//lib/rbs/types.rb#469
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#471
+  # source://rbs//lib/rbs/types.rb#475
   def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#528
-  def has_classish_type?; end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#524
-  def has_self_type?; end
-
-  # source://rbs//lib/rbs/types.rb#467
-  def hash; end
-
-  # Returns the value of attribute location.
-  #
-  # source://rbs//lib/rbs/types.rb#454
-  def location; end
-
-  # source://rbs//lib/rbs/types.rb#513
-  def map_type(&block); end
-
-  # source://rbs//lib/rbs/types.rb#506
-  def map_type_name(&block); end
-
-  # source://rbs//lib/rbs/types.rb#483
-  def sub(s); end
-
-  # source://rbs//lib/rbs/types.rb#479
-  def to_json(state = T.unsafe(nil)); end
-
-  # source://rbs//lib/rbs/types.rb#490
-  def to_s(level = T.unsafe(nil)); end
-
-  # Returns the value of attribute types.
-  #
-  # source://rbs//lib/rbs/types.rb#453
-  def types; end
 
   # @return [Boolean]
   #
   # source://rbs//lib/rbs/types.rb#532
-  def with_nonreturn_void?; end
-end
-
-# source://rbs//lib/rbs/types.rb#741
-class RBS::Types::Union
-  # @return [Union] a new instance of Union
-  #
-  # source://rbs//lib/rbs/types.rb#745
-  def initialize(types:, location:); end
-
-  # source://rbs//lib/rbs/types.rb#750
-  def ==(other); end
-
-  # source://rbs//lib/rbs/types.rb#796
-  def each_type(&block); end
-
-  # source://rbs//lib/rbs/types.rb#754
-  def eql?(other); end
-
-  # source://rbs//lib/rbs/types.rb#760
-  def free_variables(set = T.unsafe(nil)); end
-
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#823
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#819
+  # source://rbs//lib/rbs/types.rb#528
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#756
+  # source://rbs//lib/rbs/types.rb#471
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#743
+  # source://rbs//lib/rbs/types.rb#458
   def location; end
 
-  # source://rbs//lib/rbs/types.rb#804
+  # source://rbs//lib/rbs/types.rb#517
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#812
+  # source://rbs//lib/rbs/types.rb#510
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#772
+  # source://rbs//lib/rbs/types.rb#487
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#768
+  # source://rbs//lib/rbs/types.rb#483
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#779
+  # source://rbs//lib/rbs/types.rb#494
   def to_s(level = T.unsafe(nil)); end
 
   # Returns the value of attribute types.
   #
-  # source://rbs//lib/rbs/types.rb#742
+  # source://rbs//lib/rbs/types.rb#457
   def types; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#827
+  # source://rbs//lib/rbs/types.rb#536
   def with_nonreturn_void?; end
 end
 
-# source://rbs//lib/rbs/types.rb#1251
-class RBS::Types::UntypedFunction
-  # @return [UntypedFunction] a new instance of UntypedFunction
+# source://rbs//lib/rbs/types.rb#745
+class RBS::Types::Union
+  # @return [Union] a new instance of Union
   #
-  # source://rbs//lib/rbs/types.rb#1254
-  def initialize(return_type:); end
+  # source://rbs//lib/rbs/types.rb#749
+  def initialize(types:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#1336
+  # source://rbs//lib/rbs/types.rb#754
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#1284
-  def each_param(&block); end
-
-  # source://rbs//lib/rbs/types.rb#1276
+  # source://rbs//lib/rbs/types.rb#800
   def each_type(&block); end
 
-  # @return [Boolean]
-  #
-  # source://rbs//lib/rbs/types.rb#1312
-  def empty?; end
-
-  # source://rbs//lib/rbs/types.rb#1340
+  # source://rbs//lib/rbs/types.rb#758
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#1258
-  def free_variables(acc = T.unsafe(nil)); end
+  # source://rbs//lib/rbs/types.rb#764
+  def free_variables(set = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1320
+  # source://rbs//lib/rbs/types.rb#827
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1316
+  # source://rbs//lib/rbs/types.rb#823
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#1342
+  # source://rbs//lib/rbs/types.rb#760
   def hash; end
 
-  # source://rbs//lib/rbs/types.rb#1262
+  # Returns the value of attribute location.
+  #
+  # source://rbs//lib/rbs/types.rb#747
+  def location; end
+
+  # source://rbs//lib/rbs/types.rb#808
   def map_type(&block); end
 
-  # source://rbs//lib/rbs/types.rb#1270
+  # source://rbs//lib/rbs/types.rb#816
   def map_type_name(&block); end
 
-  # source://rbs//lib/rbs/types.rb#1328
+  # source://rbs//lib/rbs/types.rb#776
+  def sub(s); end
+
+  # source://rbs//lib/rbs/types.rb#772
+  def to_json(state = T.unsafe(nil)); end
+
+  # source://rbs//lib/rbs/types.rb#783
+  def to_s(level = T.unsafe(nil)); end
+
+  # Returns the value of attribute types.
+  #
+  # source://rbs//lib/rbs/types.rb#746
+  def types; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#831
+  def with_nonreturn_void?; end
+end
+
+# source://rbs//lib/rbs/types.rb#1297
+class RBS::Types::UntypedFunction
+  # @return [UntypedFunction] a new instance of UntypedFunction
+  #
+  # source://rbs//lib/rbs/types.rb#1300
+  def initialize(return_type:); end
+
+  # source://rbs//lib/rbs/types.rb#1382
+  def ==(other); end
+
+  # source://rbs//lib/rbs/types.rb#1330
+  def each_param(&block); end
+
+  # source://rbs//lib/rbs/types.rb#1322
+  def each_type(&block); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1358
+  def empty?; end
+
+  # source://rbs//lib/rbs/types.rb#1386
+  def eql?(other); end
+
+  # source://rbs//lib/rbs/types.rb#1304
+  def free_variables(acc = T.unsafe(nil)); end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1366
+  def has_classish_type?; end
+
+  # @return [Boolean]
+  #
+  # source://rbs//lib/rbs/types.rb#1362
+  def has_self_type?; end
+
+  # source://rbs//lib/rbs/types.rb#1388
+  def hash; end
+
+  # source://rbs//lib/rbs/types.rb#1308
+  def map_type(&block); end
+
+  # source://rbs//lib/rbs/types.rb#1316
+  def map_type_name(&block); end
+
+  # source://rbs//lib/rbs/types.rb#1374
   def param_to_s; end
 
-  # source://rbs//lib/rbs/types.rb#1332
+  # source://rbs//lib/rbs/types.rb#1378
   def return_to_s; end
 
   # Returns the value of attribute return_type.
   #
-  # source://rbs//lib/rbs/types.rb#1252
+  # source://rbs//lib/rbs/types.rb#1298
   def return_type; end
 
-  # source://rbs//lib/rbs/types.rb#1298
+  # source://rbs//lib/rbs/types.rb#1344
   def sub(subst); end
 
-  # source://rbs//lib/rbs/types.rb#1292
+  # source://rbs//lib/rbs/types.rb#1338
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#1308
+  # source://rbs//lib/rbs/types.rb#1354
   def update(return_type: T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#1324
+  # source://rbs//lib/rbs/types.rb#1370
   def with_nonreturn_void?; end
 
-  # source://rbs//lib/rbs/types.rb#1304
+  # source://rbs//lib/rbs/types.rb#1350
   def with_return_type(ty); end
 end
 
-# source://rbs//lib/rbs/types.rb#133
+# source://rbs//lib/rbs/types.rb#137
 class RBS::Types::Variable
   include ::RBS::Types::NoTypeName
   include ::RBS::Types::EmptyEachType
 
   # @return [Variable] a new instance of Variable
   #
-  # source://rbs//lib/rbs/types.rb#139
+  # source://rbs//lib/rbs/types.rb#143
   def initialize(name:, location:); end
 
-  # source://rbs//lib/rbs/types.rb#144
+  # source://rbs//lib/rbs/types.rb#148
   def ==(other); end
 
-  # source://rbs//lib/rbs/types.rb#148
+  # source://rbs//lib/rbs/types.rb#152
   def eql?(other); end
 
-  # source://rbs//lib/rbs/types.rb#154
+  # source://rbs//lib/rbs/types.rb#158
   def free_variables(set = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#193
+  # source://rbs//lib/rbs/types.rb#197
   def has_classish_type?; end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#189
+  # source://rbs//lib/rbs/types.rb#193
   def has_self_type?; end
 
-  # source://rbs//lib/rbs/types.rb#150
+  # source://rbs//lib/rbs/types.rb#154
   def hash; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/types.rb#135
+  # source://rbs//lib/rbs/types.rb#139
   def location; end
 
   # Returns the value of attribute name.
   #
-  # source://rbs//lib/rbs/types.rb#134
+  # source://rbs//lib/rbs/types.rb#138
   def name; end
 
-  # source://rbs//lib/rbs/types.rb#164
+  # source://rbs//lib/rbs/types.rb#168
   def sub(s); end
 
-  # source://rbs//lib/rbs/types.rb#160
+  # source://rbs//lib/rbs/types.rb#164
   def to_json(state = T.unsafe(nil)); end
 
-  # source://rbs//lib/rbs/types.rb#183
+  # source://rbs//lib/rbs/types.rb#187
   def to_s(level = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
-  # source://rbs//lib/rbs/types.rb#197
+  # source://rbs//lib/rbs/types.rb#201
   def with_nonreturn_void?; end
 
   class << self
-    # source://rbs//lib/rbs/types.rb#168
+    # source://rbs//lib/rbs/types.rb#172
     def build(v); end
 
-    # source://rbs//lib/rbs/types.rb#178
+    # source://rbs//lib/rbs/types.rb#182
     def fresh(v = T.unsafe(nil)); end
   end
 end
 
-# source://rbs//lib/rbs/errors.rb#349
+# source://rbs//lib/rbs/errors.rb#351
 class RBS::UnknownMethodAliasError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [UnknownMethodAliasError] a new instance of UnknownMethodAliasError
   #
-  # source://rbs//lib/rbs/errors.rb#357
+  # source://rbs//lib/rbs/errors.rb#359
   def initialize(type_name:, original_name:, aliased_name:, location:); end
 
   # Returns the value of attribute aliased_name.
   #
-  # source://rbs//lib/rbs/errors.rb#354
+  # source://rbs//lib/rbs/errors.rb#356
   def aliased_name; end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#355
+  # source://rbs//lib/rbs/errors.rb#357
   def location; end
 
   # Returns the value of attribute original_name.
   #
-  # source://rbs//lib/rbs/errors.rb#353
+  # source://rbs//lib/rbs/errors.rb#355
   def original_name; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#352
+  # source://rbs//lib/rbs/errors.rb#354
   def type_name; end
 end
 
@@ -8506,10 +9384,10 @@ class RBS::Validator
   # source://rbs//lib/rbs/validator.rb#6
   def resolver; end
 
-  # source://rbs//lib/rbs/validator.rb#178
+  # source://rbs//lib/rbs/validator.rb#185
   def type_alias_dependency; end
 
-  # source://rbs//lib/rbs/validator.rb#182
+  # source://rbs//lib/rbs/validator.rb#189
   def type_alias_regularity; end
 
   # source://rbs//lib/rbs/validator.rb#158
@@ -8533,28 +9411,28 @@ class RBS::Validator
   def validate_variable(var); end
 end
 
-# source://rbs//lib/rbs/errors.rb#325
+# source://rbs//lib/rbs/errors.rb#327
 class RBS::VariableDuplicationError < ::RBS::DefinitionError
   include ::RBS::DetailedMessageable
 
   # @return [VariableDuplicationError] a new instance of VariableDuplicationError
   #
-  # source://rbs//lib/rbs/errors.rb#332
+  # source://rbs//lib/rbs/errors.rb#334
   def initialize(type_name:, variable_name:, location:); end
 
   # Returns the value of attribute location.
   #
-  # source://rbs//lib/rbs/errors.rb#330
+  # source://rbs//lib/rbs/errors.rb#332
   def location; end
 
   # Returns the value of attribute type_name.
   #
-  # source://rbs//lib/rbs/errors.rb#328
+  # source://rbs//lib/rbs/errors.rb#330
   def type_name; end
 
   # Returns the value of attribute variable_name.
   #
-  # source://rbs//lib/rbs/errors.rb#329
+  # source://rbs//lib/rbs/errors.rb#331
   def variable_name; end
 end
 
@@ -8666,7 +9544,7 @@ class RBS::Writer
   # source://rbs//lib/rbs/writer.rb#8
   def initialize(out:); end
 
-  # source://rbs//lib/rbs/writer.rb#366
+  # source://rbs//lib/rbs/writer.rb#370
   def attribute(kind, attr); end
 
   # source://rbs//lib/rbs/writer.rb#42
@@ -8680,13 +9558,13 @@ class RBS::Writer
   # source://rbs//lib/rbs/writer.rb#6
   def indentation; end
 
-  # source://rbs//lib/rbs/writer.rb#293
+  # source://rbs//lib/rbs/writer.rb#297
   def method_name(name); end
 
-  # source://rbs//lib/rbs/writer.rb#219
+  # source://rbs//lib/rbs/writer.rb#223
   def name_and_args(name, args); end
 
-  # source://rbs//lib/rbs/writer.rb#207
+  # source://rbs//lib/rbs/writer.rb#211
   def name_and_params(name, params); end
 
   # Returns the value of attribute out.
@@ -8705,10 +9583,10 @@ class RBS::Writer
   # source://rbs//lib/rbs/writer.rb#14
   def preserve?; end
 
-  # source://rbs//lib/rbs/writer.rb#396
+  # source://rbs//lib/rbs/writer.rb#400
   def preserve_empty_line(prev, decl); end
 
-  # source://rbs//lib/rbs/writer.rb#229
+  # source://rbs//lib/rbs/writer.rb#233
   def put_lines(lines, leading_spaces:); end
 
   # source://rbs//lib/rbs/writer.rb#34
@@ -8726,13 +9604,13 @@ class RBS::Writer
   # source://rbs//lib/rbs/writer.rb#119
   def write_decl(decl); end
 
-  # source://rbs//lib/rbs/writer.rb#314
+  # source://rbs//lib/rbs/writer.rb#318
   def write_def(member); end
 
-  # source://rbs//lib/rbs/writer.rb#306
+  # source://rbs//lib/rbs/writer.rb#310
   def write_loc_source(located); end
 
-  # source://rbs//lib/rbs/writer.rb#239
+  # source://rbs//lib/rbs/writer.rb#243
   def write_member(member); end
 
   # source://rbs//lib/rbs/writer.rb#102

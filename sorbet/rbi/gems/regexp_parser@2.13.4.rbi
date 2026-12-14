@@ -3923,7 +3923,7 @@ class Regexp::Syntax::V3_1_0 < ::Regexp::Syntax::V2_6_3; end
 class Regexp::Syntax::V3_2_0 < ::Regexp::Syntax::V3_1_0; end
 
 # source://regexp_parser//lib/regexp_parser/syntax/version_lookup.rb#64
-Regexp::Syntax::V3_2_11 = Regexp::Syntax::V3_2_0
+Regexp::Syntax::V3_4_13 = Regexp::Syntax::V3_2_0
 
 # source://regexp_parser//lib/regexp_parser/syntax/versions/3.5.0.rb#1
 class Regexp::Syntax::V3_5_0 < ::Regexp::Syntax::V3_2_0; end

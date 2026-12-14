@@ -3749,7 +3749,7 @@ REXML::FunctionsClass::AVAILABLE_FUNCTIONS = T.let(T.unsafe(nil), Set)
 # A Source that wraps an IO.  See the Source class for method
 # documentation
 #
-# source://rexml//lib/rexml/source.rb#222
+# source://rexml//lib/rexml/source.rb#221
 class REXML::IOSource < ::REXML::Source
   # block_size has been deprecated
   #
@@ -4380,7 +4380,7 @@ class REXML::Parsers::BaseParser
   # source://rexml//lib/rexml/parsers/baseparser.rb#653
   def record_entity_expansion(delta = T.unsafe(nil)); end
 
-  # source://rexml//lib/rexml/parsers/baseparser.rb#818
+  # source://rexml//lib/rexml/parsers/baseparser.rb#822
   def scan_quote; end
 
   # source://rexml//lib/rexml/parsers/baseparser.rb#756
@@ -4475,9 +4475,6 @@ class REXML::Parsers::StreamParser
   # source://rexml//lib/rexml/parsers/streamparser.rb#29
   def parse; end
 end
-
-# source://rexml//lib/rexml/parsers/baseparser.rb#30
-module REXML::Parsers::StringScannerCaptures; end
 
 # source://rexml//lib/rexml/parsers/treeparser.rb#7
 class REXML::Parsers::TreeParser

@@ -4,24 +4,53 @@ on:
   workflow_call:
   pull_request:
 jobs:
-  tapioca:
+  quality:
+    name: Ruby 3.4.13 Tooling
     permissions:
       contents: read
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    - name: Confirm Ruby 3.4.13 tool pins
+      run: |
+        ruby_version="$(tr -d '[:space:]' < .ruby-version)"
+        test "$ruby_version" = "3.4.13"
+        grep -qx 'ruby = "3.4.13"' mise.toml
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.4
+        ruby-version: '3.4.13'
         bundler-cache: true
-    - run: bin/tapioca gem --verify
+    - name: Verify frozen bundle environment
+      run: |
+        ruby -v
+        bundle -v
+        bundle list
+        test -z "$(git status --porcelain)"
+    - name: Verify gem RBIs and clean Linux regeneration
+      run: |
+        bin/tapioca gem --verify
+        gen1="$RUNNER_TEMP/rbi-gen-1"
+        gen2="$RUNNER_TEMP/rbi-gen-2"
+        rm -rf "$gen1" "$gen2"
+        mkdir -p "$gen1" "$gen2"
+        tar --exclude='./vendor' -cf - . | (cd "$gen1" && tar -xf -)
+        tar --exclude='./vendor' -cf - . | (cd "$gen2" && tar -xf -)
+        (cd "$gen1" && rm -rf sorbet/rbi/gems && mkdir -p sorbet/rbi/gems && bin/tapioca gem)
+        (cd "$gen2" && rm -rf sorbet/rbi/gems && mkdir -p sorbet/rbi/gems && bin/tapioca gem)
+        diff -ruN "$gen1/sorbet/rbi/gems" "$gen2/sorbet/rbi/gems"
+        diff -ruN sorbet/rbi/gems "$gen1/sorbet/rbi/gems"
+        grep -rn '^# typed:' sorbet/rbi/gems | sort
+    - name: Run quality gate
+      run: |
+        bundle exec rake standard sorbet test compiler
+        test -z "$(git status --porcelain)"
   build:
     permissions:
       contents: read
     runs-on: ubuntu-latest
     name: Ruby ${{ matrix.ruby }}
-    needs: tapioca
+    needs: quality
     strategy:
       matrix:
         ruby:
@@ -34,6 +63,68 @@ jobs:
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
-        bundler-cache: true
-    - name: Run the default task
-      run: bundle exec rake
+        bundler-cache: false
+    - name: Build, inspect, and test installed gem package
+      run: |
+        ruby -v
+        gem -v
+        repo_dir="$PWD"
+        scratch_dir="$(mktemp -d)"
+        trap 'rm -rf "$scratch_dir"' EXIT
+        gem build sorbet-result.gemspec --output "$scratch_dir/sorbet-result.gem"
+        test -z "$(git status --porcelain)"
+        ruby - "$repo_dir/sorbet-result.gemspec" "$scratch_dir/sorbet-result.gem" <<'RUBY'
+          require "rubygems/package"
+          expected_spec = Gem::Specification.load(ARGV[0])
+          pkg = Gem::Package.new(ARGV[1])
+          spec = pkg.spec
+          abort "Unexpected name: #{spec.name}" unless spec.name == "sorbet-result"
+          abort "Unexpected version: #{spec.version}" unless spec.version == expected_spec.version
+          abort "Unexpected Ruby floor: #{spec.required_ruby_version}" unless spec.required_ruby_version == Gem::Requirement.new(">= 3.2")
+          runtime_deps = spec.runtime_dependencies.map { |d| [d.name, d.requirement.to_s] }
+          abort "Unexpected runtime deps: #{runtime_deps.inspect}" unless runtime_deps == [["sorbet-runtime", "~> 0.5.0"]]
+          abort "Unexpected dev deps in built gem: #{spec.development_dependencies.inspect}" unless spec.development_dependencies.empty?
+          contents = pkg.contents
+          %w[
+            lib/sorbet-result.rb
+            lib/typed/result.rb
+            lib/typed/no_error_on_success_error.rb
+            lib/typed/no_payload_on_failure_error.rb
+            lib/minitest/result_assertions.rb
+          ].each do |path|
+            abort "Missing packaged file: #{path}" unless contents.include?(path)
+          end
+          forbidden = contents.grep(%r{\A(?:bin|test|spec|features|\.git|\.github)/|\Asorbet-result\.gemspec\z})
+          abort "Forbidden files in package: #{forbidden.inspect}" unless forbidden.empty?
+          puts "Verified #{spec.full_name} metadata and #{contents.size} packaged files"
+        RUBY
+        unset BUNDLE_GEMFILE BUNDLE_BIN_PATH BUNDLE_PATH RUBYOPT
+        export GEM_HOME="$scratch_dir/gem_home"
+        export GEM_PATH="$scratch_dir/gem_home"
+        gem install --no-document "$scratch_dir/sorbet-result.gem"
+        (
+          cd "$scratch_dir"
+          ruby -e '
+            require "sorbet-result"
+            gem_home = ENV.fetch("GEM_HOME")
+            loaded = $LOADED_FEATURES.select { |f| f.end_with?("/lib/sorbet-result.rb", "/lib/typed/result.rb") }
+            abort "Expected installed gem features, got #{loaded.inspect}" unless loaded.size == 2 && loaded.all? { |f| f.start_with?(gem_home) }
+            abort "Unexpected runtime behavior" unless Typed::Success.new("ok").payload == "ok"
+          '
+        )
+        gem install --no-document minitest:6.1.0 debug:1.11.2
+        (
+          cd "$scratch_dir"
+          ruby -I "$repo_dir/test" -e '
+            repo_lib = File.join(ARGV.shift, "lib")
+            abort "lib/ leaked onto $LOAD_PATH" if $LOAD_PATH.any? { |p| File.expand_path(p) == repo_lib }
+            files = Dir.glob(ARGV).sort
+            abort "No runtime test files found" if files.empty?
+            files.each { |f| require f }
+            gem_home = ENV.fetch("GEM_HOME")
+            %w[/lib/sorbet-result.rb /lib/typed/result.rb /lib/minitest/result_assertions.rb].each do |suffix|
+              hit = $LOADED_FEATURES.find { |f| f.end_with?(suffix) }
+              abort "Feature #{suffix} did not load from GEM_HOME: #{hit.inspect}" unless hit && hit.start_with?(gem_home)
+            end
+          ' "$repo_dir" "$repo_dir/test/**/*_test.rb"
+        )

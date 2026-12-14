@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-14
+
+### Changed
+
+- Pin development Ruby to `3.4.13` in `.ruby-version` and `mise.toml` while retaining consumer compatibility with Ruby `>= 3.2` and `sorbet-runtime` `~> 0.5.0`.
+- Refresh `spoom` (`1.8.14`), `rbi` (`0.5.0`), and `rbs` (`4.3.0`) while keeping `sorbet` `0.5.12443` and `tapioca` `0.17.9`, and regenerate gem RBIs.
+- Split CI into a Ruby `3.4.13` tooling and RBI quality gate and an isolated packaged-gem test matrix across Ruby `3.2`, `3.3`, and `3.4`.
+
 ## [1.4.1] - 2026-12-14
 
 ### Changed
