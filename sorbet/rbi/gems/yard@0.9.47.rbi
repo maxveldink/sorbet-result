@@ -10630,7 +10630,7 @@ end
 # source://yard//lib/yard/parser/ruby/ast_node.rb#481
 class YARD::Parser::Ruby::MethodDefinitionNode < ::YARD::Parser::Ruby::AstNode
   # source://yard//lib/yard/parser/ruby/ast_node.rb#508
-  def block(*_arg0); end
+  def block(n = T.unsafe(nil)); end
 
   # @return [Boolean]
   #
