@@ -7,7 +7,7 @@
 
 # Kernel extensions for minitest
 #
-# source://minitest//lib/minitest/spec.rb#31
+# pkg:gem/minitest#lib/minitest/spec.rb:31
 module Kernel
   private
 
@@ -45,14 +45,18 @@ module Kernel
   #
   # For more information about expectations, see Minitest::Expectations.
   #
-  # source://minitest//lib/minitest/spec.rb#67
+  # pkg:gem/minitest#lib/minitest/spec.rb:67
   def describe(desc, *additional_desc, &block); end
 end
 
 # The top-level namespace for Minitest. Also the location of the main
 # runtime. See +Minitest.run+ for more information.
+# this is gonna break some shit?
+# for ruby 3
+# :stopdoc:
+# :startdoc:
 #
-# source://minitest//lib/minitest/parallel.rb#3
+# pkg:gem/minitest#lib/minitest/parallel.rb:3
 module Minitest
   class << self
     # A simple hook allowing you to run a block of code after everything
@@ -60,13 +64,13 @@ module Minitest
     #
     #   Minitest.after_run { p $debugging_info }
     #
-    # source://minitest//lib/minitest.rb#106
+    # pkg:gem/minitest#lib/minitest.rb:106
     def after_run(&block); end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def allow_fork; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def allow_fork=(_arg0); end
 
     # Registers Minitest to run at process exit. Usually called by
@@ -74,75 +78,73 @@ module Minitest
     #
     #   require "minitest/autorun"
     #
-    # source://minitest//lib/minitest.rb#72
+    # pkg:gem/minitest#lib/minitest.rb:72
     def autorun; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def backtrace_filter; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def backtrace_filter=(_arg0); end
 
-    # source://minitest//lib/minitest.rb#19
+    # pkg:gem/minitest#lib/minitest.rb:19
     def cattr_accessor(name); end
 
-    # source://minitest//lib/minitest.rb#1229
+    # pkg:gem/minitest#lib/minitest.rb:1229
     def clock_time; end
 
-    # source://minitest//lib/minitest.rb#352
+    # pkg:gem/minitest#lib/minitest.rb:352
     def empty_run!(options); end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def extensions; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def extensions=(_arg0); end
 
-    # source://minitest//lib/minitest.rb#385
+    # pkg:gem/minitest#lib/minitest.rb:385
     def filter_backtrace(bt); end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def info_signal; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def info_signal=(_arg0); end
 
-    # source://minitest//lib/minitest.rb#145
+    # pkg:gem/minitest#lib/minitest.rb:145
     def init_plugins(options); end
 
     # Returns true if Minitest.autorun has been called.
     #
-    # @return [Boolean]
-    #
-    # source://minitest//lib/minitest.rb#96
+    # pkg:gem/minitest#lib/minitest.rb:96
     def installed_at_exit?; end
 
     # Manually load plugins by name.
     #
-    # source://minitest//lib/minitest.rb#113
+    # pkg:gem/minitest#lib/minitest.rb:113
     def load(*names); end
 
-    # source://minitest//lib/minitest.rb#129
+    # pkg:gem/minitest#lib/minitest.rb:129
     def load_plugins; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def parallel_executor; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def parallel_executor=(_arg0); end
 
-    # source://minitest//lib/minitest.rb#163
+    # pkg:gem/minitest#lib/minitest.rb:163
     def process_args(args = T.unsafe(nil)); end
 
     # Register a plugin to be used. Does NOT require / load it.
     #
-    # source://minitest//lib/minitest.rb#124
+    # pkg:gem/minitest#lib/minitest.rb:124
     def register_plugin(name_or_mod); end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def reporter; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def reporter=(_arg0); end
 
     # This is the top-level run method. Everything starts from here. It
@@ -167,19 +169,19 @@ module Minitest
     # See also:
     # * Minitest::Test#run
     #
-    # source://minitest//lib/minitest.rb#319
+    # pkg:gem/minitest#lib/minitest.rb:319
     def run(args = T.unsafe(nil)); end
 
     # Internal run method. Responsible for telling all Runnable
     # sub-classes to run.
     #
-    # source://minitest//lib/minitest.rb#372
+    # pkg:gem/minitest#lib/minitest.rb:372
     def run_all_suites(reporter, options); end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def seed; end
 
-    # source://minitest//lib/minitest.rb#20
+    # pkg:gem/minitest#lib/minitest.rb:20
     def seed=(_arg0); end
   end
 end
@@ -187,24 +189,20 @@ end
 # Defines the API for Reporters. Subclass this and override whatever
 # you want. Go nuts.
 #
-# source://minitest//lib/minitest.rb#727
+# pkg:gem/minitest#lib/minitest.rb:727
 class Minitest::AbstractReporter
-  # @return [AbstractReporter] a new instance of AbstractReporter
-  #
-  # source://minitest//lib/minitest.rb#729
+  # pkg:gem/minitest#lib/minitest.rb:729
   def initialize; end
 
   # Did this run pass?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#764
+  # pkg:gem/minitest#lib/minitest.rb:764
   def passed?; end
 
   # About to start running a test. This allows a reporter to show
   # that it is starting or that we are in the middle of a test run.
   #
-  # source://minitest//lib/minitest.rb#743
+  # pkg:gem/minitest#lib/minitest.rb:743
   def prerecord(klass, name); end
 
   # Output and record the result of the test. Call
@@ -212,43 +210,43 @@ class Minitest::AbstractReporter
   # result character string. Stores the result of the run if the run
   # did not pass.
   #
-  # source://minitest//lib/minitest.rb#752
+  # pkg:gem/minitest#lib/minitest.rb:752
   def record(result); end
 
   # Outputs the summary of the run.
   #
-  # source://minitest//lib/minitest.rb#758
+  # pkg:gem/minitest#lib/minitest.rb:758
   def report; end
 
   # Starts reporting on the run.
   #
-  # source://minitest//lib/minitest.rb#736
+  # pkg:gem/minitest#lib/minitest.rb:736
   def start; end
 
-  # source://minitest//lib/minitest.rb#768
+  # pkg:gem/minitest#lib/minitest.rb:768
   def synchronize(&block); end
 end
 
 # Represents run failures.
 #
-# source://minitest//lib/minitest.rb#1059
+# pkg:gem/minitest#lib/minitest.rb:1059
 class Minitest::Assertion < ::Exception
-  # source://minitest//lib/minitest.rb#1062
+  # pkg:gem/minitest#lib/minitest.rb:1062
   def error; end
 
   # Where was this run before an assertion was raised?
   #
-  # source://minitest//lib/minitest.rb#1069
+  # pkg:gem/minitest#lib/minitest.rb:1069
   def location; end
 
-  # source://minitest//lib/minitest.rb#1077
+  # pkg:gem/minitest#lib/minitest.rb:1077
   def result_code; end
 
-  # source://minitest//lib/minitest.rb#1081
+  # pkg:gem/minitest#lib/minitest.rb:1081
   def result_label; end
 end
 
-# source://minitest//lib/minitest.rb#1060
+# pkg:gem/minitest#lib/minitest.rb:1060
 Minitest::Assertion::RE = T.let(T.unsafe(nil), Regexp)
 
 # Minitest Assertions.  All assertion methods accept a +msg+ which is
@@ -260,19 +258,19 @@ Minitest::Assertion::RE = T.let(T.unsafe(nil), Regexp)
 # provided by the thing including Assertions. See Minitest::Runnable
 # for an example.
 #
-# source://minitest//lib/minitest/assertions.rb#16
+# pkg:gem/minitest#lib/minitest/assertions.rb:16
 module Minitest::Assertions
-  # source://minitest//lib/minitest/assertions.rb#181
+  # pkg:gem/minitest#lib/minitest/assertions.rb:181
   def _synchronize; end
 
   # Fails unless +test+ is truthy.
   #
-  # source://minitest//lib/minitest/assertions.rb#171
+  # pkg:gem/minitest#lib/minitest/assertions.rb:171
   def assert(test, msg = T.unsafe(nil)); end
 
   # Fails unless +obj+ is empty.
   #
-  # source://minitest//lib/minitest/assertions.rb#188
+  # pkg:gem/minitest#lib/minitest/assertions.rb:188
   def assert_empty(obj, msg = T.unsafe(nil)); end
 
   # Fails unless <tt>exp == act</tt> printing the difference between
@@ -287,7 +285,7 @@ module Minitest::Assertions
   #
   # See also: Minitest::Assertions.diff
   #
-  # source://minitest//lib/minitest/assertions.rb#206
+  # pkg:gem/minitest#lib/minitest/assertions.rb:206
   def assert_equal(exp, act, msg = T.unsafe(nil)); end
 
   # For comparing Floats.  Fails unless +exp+ and +act+ are within +delta+
@@ -295,45 +293,45 @@ module Minitest::Assertions
   #
   #   assert_in_delta Math::PI, (22.0 / 7.0), 0.01
   #
-  # source://minitest//lib/minitest/assertions.rb#220
+  # pkg:gem/minitest#lib/minitest/assertions.rb:220
   def assert_in_delta(exp, act, delta = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # For comparing Floats.  Fails unless +exp+ and +act+ have a relative
   # error less than +epsilon+.
   #
-  # source://minitest//lib/minitest/assertions.rb#232
+  # pkg:gem/minitest#lib/minitest/assertions.rb:232
   def assert_in_epsilon(exp, act, epsilon = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # Fails unless +collection+ includes +obj+.
   #
-  # source://minitest//lib/minitest/assertions.rb#239
+  # pkg:gem/minitest#lib/minitest/assertions.rb:239
   def assert_includes(collection, obj, msg = T.unsafe(nil)); end
 
   # Fails unless +obj+ is an instance of +cls+.
   #
-  # source://minitest//lib/minitest/assertions.rb#249
+  # pkg:gem/minitest#lib/minitest/assertions.rb:249
   def assert_instance_of(cls, obj, msg = T.unsafe(nil)); end
 
   # Fails unless +obj+ is a kind of +cls+.
   #
-  # source://minitest//lib/minitest/assertions.rb#260
+  # pkg:gem/minitest#lib/minitest/assertions.rb:260
   def assert_kind_of(cls, obj, msg = T.unsafe(nil)); end
 
   # Fails unless +matcher+ <tt>=~</tt> +obj+.
   #
-  # source://minitest//lib/minitest/assertions.rb#271
+  # pkg:gem/minitest#lib/minitest/assertions.rb:271
   def assert_match(matcher, obj, msg = T.unsafe(nil)); end
 
   # Fails unless +obj+ is nil
   #
-  # source://minitest//lib/minitest/assertions.rb#283
+  # pkg:gem/minitest#lib/minitest/assertions.rb:283
   def assert_nil(obj, msg = T.unsafe(nil)); end
 
   # For testing with binary operators. Eg:
   #
   #   assert_operator 5, :<=, 4
   #
-  # source://minitest//lib/minitest/assertions.rb#293
+  # pkg:gem/minitest#lib/minitest/assertions.rb:293
   def assert_operator(o1, op, o2 = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # Fails if stdout or stderr do not output the expected results.
@@ -347,12 +345,12 @@ module Minitest::Assertions
   #
   # See also: #assert_silent
   #
-  # source://minitest//lib/minitest/assertions.rb#312
+  # pkg:gem/minitest#lib/minitest/assertions.rb:312
   def assert_output(stdout = T.unsafe(nil), stderr = T.unsafe(nil)); end
 
   # Fails unless +path+ exists.
   #
-  # source://minitest//lib/minitest/assertions.rb#336
+  # pkg:gem/minitest#lib/minitest/assertions.rb:336
   def assert_path_exists(path, msg = T.unsafe(nil)); end
 
   # For testing with pattern matching (only supported with Ruby 3.0 and later)
@@ -368,7 +366,7 @@ module Minitest::Assertions
   # generates a test failure. Any other exception will be raised as normal and generate a test
   # error.
   #
-  # source://minitest//lib/minitest/assertions.rb#355
+  # pkg:gem/minitest#lib/minitest/assertions.rb:355
   def assert_pattern; end
 
   # For testing with predicates. Eg:
@@ -379,7 +377,7 @@ module Minitest::Assertions
   #
   #   str.must_be :empty?
   #
-  # source://minitest//lib/minitest/assertions.rb#373
+  # pkg:gem/minitest#lib/minitest/assertions.rb:373
   def assert_predicate(o1, op, msg = T.unsafe(nil)); end
 
   # Fails unless the block raises one of +exp+. Returns the
@@ -403,32 +401,30 @@ module Minitest::Assertions
   #
   #   assert_equal 'This is really bad', error.message
   #
-  # @raise [TypeError]
-  #
-  # source://minitest//lib/minitest/assertions.rb#403
+  # pkg:gem/minitest#lib/minitest/assertions.rb:403
   def assert_raises(*exp); end
 
   # Fails unless +obj+ responds to +meth+.
   # include_all defaults to false to match Object#respond_to?
   #
-  # source://minitest//lib/minitest/assertions.rb#438
+  # pkg:gem/minitest#lib/minitest/assertions.rb:438
   def assert_respond_to(obj, meth, msg = T.unsafe(nil), include_all: T.unsafe(nil)); end
 
   # Fails unless +exp+ and +act+ are #equal?
   #
-  # source://minitest//lib/minitest/assertions.rb#446
+  # pkg:gem/minitest#lib/minitest/assertions.rb:446
   def assert_same(exp, act, msg = T.unsafe(nil)); end
 
   # Fails if the block outputs anything to stderr or stdout.
   #
   # See also: #assert_output
   #
-  # source://minitest//lib/minitest/assertions.rb#462
+  # pkg:gem/minitest#lib/minitest/assertions.rb:462
   def assert_silent; end
 
   # Fails unless the block throws +sym+
   #
-  # source://minitest//lib/minitest/assertions.rb#471
+  # pkg:gem/minitest#lib/minitest/assertions.rb:471
   def assert_throws(sym, msg = T.unsafe(nil)); end
 
   # Captures $stdout and $stderr into strings:
@@ -445,7 +441,7 @@ module Minitest::Assertions
   # capture IO for subprocesses. Use #capture_subprocess_io for
   # that.
   #
-  # source://minitest//lib/minitest/assertions.rb#507
+  # pkg:gem/minitest#lib/minitest/assertions.rb:507
   def capture_io; end
 
   # Captures $stdout and $stderr into strings, using Tempfile to
@@ -462,7 +458,7 @@ module Minitest::Assertions
   # NOTE: This method is approximately 10x slower than #capture_io so
   # only use it when you need to test the output of a subprocess.
   #
-  # source://minitest//lib/minitest/assertions.rb#540
+  # pkg:gem/minitest#lib/minitest/assertions.rb:540
   def capture_subprocess_io; end
 
   # Returns a diff between +exp+ and +act+. If there is no known
@@ -472,24 +468,24 @@ module Minitest::Assertions
   #
   # See +things_to_diff+ for more info.
   #
-  # source://minitest//lib/minitest/assertions.rb#57
+  # pkg:gem/minitest#lib/minitest/assertions.rb:57
   def diff(exp, act); end
 
   # Returns details for exception +e+
   #
-  # source://minitest//lib/minitest/assertions.rb#572
+  # pkg:gem/minitest#lib/minitest/assertions.rb:572
   def exception_details(e, msg); end
 
   # Fails after a given date (in the local time zone). This allows
   # you to put time-bombs in your tests if you need to keep
   # something around until a later date lest you forget about it.
   #
-  # source://minitest//lib/minitest/assertions.rb#588
+  # pkg:gem/minitest#lib/minitest/assertions.rb:588
   def fail_after(y, m, d, msg); end
 
   # Fails with +msg+.
   #
-  # source://minitest//lib/minitest/assertions.rb#595
+  # pkg:gem/minitest#lib/minitest/assertions.rb:595
   def flunk(msg = T.unsafe(nil)); end
 
   # Returns a proc that delays generation of an output message. If
@@ -497,7 +493,7 @@ module Minitest::Assertions
   # as-is. Otherwise, return a proc that will output +msg+ along
   # with the value of the result of the block passed to +message+.
   #
-  # source://minitest//lib/minitest/assertions.rb#606
+  # pkg:gem/minitest#lib/minitest/assertions.rb:606
   def message(msg = T.unsafe(nil), ending = T.unsafe(nil), &default); end
 
   # This returns a human-readable version of +obj+. By default
@@ -506,7 +502,7 @@ module Minitest::Assertions
   #
   # See Minitest::Test.make_my_diffs_pretty!
   #
-  # source://minitest//lib/minitest/assertions.rb#127
+  # pkg:gem/minitest#lib/minitest/assertions.rb:127
   def mu_pp(obj); end
 
   # This returns a diff-able more human-readable version of +obj+.
@@ -514,67 +510,67 @@ module Minitest::Assertions
   # newlines and makes hex-values (like object_ids) generic. This
   # uses mu_pp to do the first pass and then cleans it up.
   #
-  # source://minitest//lib/minitest/assertions.rb#145
+  # pkg:gem/minitest#lib/minitest/assertions.rb:145
   def mu_pp_for_diff(obj); end
 
   # used for counting assertions
   #
-  # source://minitest//lib/minitest/assertions.rb#617
+  # pkg:gem/minitest#lib/minitest/assertions.rb:617
   def pass(_msg = T.unsafe(nil)); end
 
   # Fails if +test+ is truthy.
   #
-  # source://minitest//lib/minitest/assertions.rb#624
+  # pkg:gem/minitest#lib/minitest/assertions.rb:624
   def refute(test, msg = T.unsafe(nil)); end
 
   # Fails if +obj+ is empty.
   #
-  # source://minitest//lib/minitest/assertions.rb#632
+  # pkg:gem/minitest#lib/minitest/assertions.rb:632
   def refute_empty(obj, msg = T.unsafe(nil)); end
 
   # Fails if <tt>exp == act</tt>.
   #
   # For floats use refute_in_delta.
   #
-  # source://minitest//lib/minitest/assertions.rb#642
+  # pkg:gem/minitest#lib/minitest/assertions.rb:642
   def refute_equal(exp, act, msg = T.unsafe(nil)); end
 
   # For comparing Floats.  Fails if +exp+ is within +delta+ of +act+.
   #
   #   refute_in_delta Math::PI, (22.0 / 7.0)
   #
-  # source://minitest//lib/minitest/assertions.rb#654
+  # pkg:gem/minitest#lib/minitest/assertions.rb:654
   def refute_in_delta(exp, act, delta = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # For comparing Floats.  Fails if +exp+ and +act+ have a relative error
   # less than +epsilon+.
   #
-  # source://minitest//lib/minitest/assertions.rb#666
+  # pkg:gem/minitest#lib/minitest/assertions.rb:666
   def refute_in_epsilon(exp, act, epsilon = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # Fails if +obj+ includes +sub+.
   #
-  # source://minitest//lib/minitest/assertions.rb#673
+  # pkg:gem/minitest#lib/minitest/assertions.rb:673
   def refute_includes(obj, sub, msg = T.unsafe(nil)); end
 
   # Fails if +obj+ is an instance of +cls+.
   #
-  # source://minitest//lib/minitest/assertions.rb#681
+  # pkg:gem/minitest#lib/minitest/assertions.rb:681
   def refute_instance_of(cls, obj, msg = T.unsafe(nil)); end
 
   # Fails if +obj+ is a kind of +cls+.
   #
-  # source://minitest//lib/minitest/assertions.rb#691
+  # pkg:gem/minitest#lib/minitest/assertions.rb:691
   def refute_kind_of(cls, obj, msg = T.unsafe(nil)); end
 
   # Fails if +matcher+ <tt>=~</tt> +obj+.
   #
-  # source://minitest//lib/minitest/assertions.rb#699
+  # pkg:gem/minitest#lib/minitest/assertions.rb:699
   def refute_match(matcher, obj, msg = T.unsafe(nil)); end
 
   # Fails if +obj+ is nil.
   #
-  # source://minitest//lib/minitest/assertions.rb#708
+  # pkg:gem/minitest#lib/minitest/assertions.rb:708
   def refute_nil(obj, msg = T.unsafe(nil)); end
 
   # Fails if +o1+ is not +op+ +o2+. Eg:
@@ -582,12 +578,12 @@ module Minitest::Assertions
   #   refute_operator 1, :>, 2 #=> pass
   #   refute_operator 1, :<, 2 #=> fail
   #
-  # source://minitest//lib/minitest/assertions.rb#740
+  # pkg:gem/minitest#lib/minitest/assertions.rb:740
   def refute_operator(o1, op, o2 = T.unsafe(nil), msg = T.unsafe(nil)); end
 
   # Fails if +path+ exists.
   #
-  # source://minitest//lib/minitest/assertions.rb#750
+  # pkg:gem/minitest#lib/minitest/assertions.rb:750
   def refute_path_exists(path, msg = T.unsafe(nil)); end
 
   # For testing with pattern matching (only supported with Ruby 3.0 and later)
@@ -601,7 +597,7 @@ module Minitest::Assertions
   # This assertion expects a NoMatchingPatternError exception, and will fail if none is raised. Any
   # other exceptions will be raised as normal and generate a test error.
   #
-  # source://minitest//lib/minitest/assertions.rb#725
+  # pkg:gem/minitest#lib/minitest/assertions.rb:725
   def refute_pattern; end
 
   # For testing with predicates.
@@ -612,27 +608,25 @@ module Minitest::Assertions
   #
   #   str.wont_be :empty?
   #
-  # source://minitest//lib/minitest/assertions.rb#764
+  # pkg:gem/minitest#lib/minitest/assertions.rb:764
   def refute_predicate(o1, op, msg = T.unsafe(nil)); end
 
   # Fails if +obj+ responds to the message +meth+.
   # include_all defaults to false to match Object#respond_to?
   #
-  # source://minitest//lib/minitest/assertions.rb#774
+  # pkg:gem/minitest#lib/minitest/assertions.rb:774
   def refute_respond_to(obj, meth, msg = T.unsafe(nil), include_all: T.unsafe(nil)); end
 
   # Fails if +exp+ is the same (by object identity) as +act+.
   #
-  # source://minitest//lib/minitest/assertions.rb#783
+  # pkg:gem/minitest#lib/minitest/assertions.rb:783
   def refute_same(exp, act, msg = T.unsafe(nil)); end
 
   # Skips the current run. If run in verbose-mode, the skipped run
   # gets listed at the end of the run but doesn't cause a failure
   # exit code.
   #
-  # @raise [Minitest::Skip]
-  #
-  # source://minitest//lib/minitest/assertions.rb#796
+  # pkg:gem/minitest#lib/minitest/assertions.rb:796
   def skip(msg = T.unsafe(nil), _ignored = T.unsafe(nil)); end
 
   # Skips the current run until a given date (in the local time
@@ -640,14 +634,12 @@ module Minitest::Assertions
   # date, but still holds you accountable and prevents you from
   # forgetting it.
   #
-  # source://minitest//lib/minitest/assertions.rb#808
+  # pkg:gem/minitest#lib/minitest/assertions.rb:808
   def skip_until(y, m, d, msg); end
 
   # Was this testcase skipped? Meant for #teardown.
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest/assertions.rb#817
+  # pkg:gem/minitest#lib/minitest/assertions.rb:817
   def skipped?; end
 
   # Returns things to diff [expect, butwas], or [nil, nil] if nothing to diff.
@@ -659,164 +651,140 @@ module Minitest::Assertions
   # 3. or:  Strings are equal to each other (but maybe different encodings?).
   # 4. and: we found a diff executable.
   #
-  # source://minitest//lib/minitest/assertions.rb#102
+  # pkg:gem/minitest#lib/minitest/assertions.rb:102
   def things_to_diff(exp, act); end
 
   class << self
     # Returns the diff command to use in #diff. Tries to intelligently
     # figure out what diff to use.
     #
-    # source://minitest//lib/minitest/assertions.rb#27
+    # pkg:gem/minitest#lib/minitest/assertions.rb:27
     def diff; end
 
     # Set the diff command to use in #diff.
     #
-    # source://minitest//lib/minitest/assertions.rb#45
+    # pkg:gem/minitest#lib/minitest/assertions.rb:45
     def diff=(o); end
   end
 end
 
-# source://minitest//lib/minitest/assertions.rb#379
+# pkg:gem/minitest#lib/minitest/assertions.rb:379
 Minitest::Assertions::NO_RE_MSG = T.let(T.unsafe(nil), String)
 
-# source://minitest//lib/minitest/assertions.rb#17
+# pkg:gem/minitest#lib/minitest/assertions.rb:17
 Minitest::Assertions::UNDEFINED = T.let(T.unsafe(nil), Object)
 
 # The standard backtrace filter for minitest.
 #
 # See Minitest.backtrace_filter=.
 #
-# source://minitest//lib/minitest.rb#1194
+# pkg:gem/minitest#lib/minitest.rb:1194
 class Minitest::BacktraceFilter
-  # @return [BacktraceFilter] a new instance of BacktraceFilter
-  #
-  # source://minitest//lib/minitest.rb#1203
+  # pkg:gem/minitest#lib/minitest.rb:1203
   def initialize(regexp = T.unsafe(nil)); end
 
   # Filter +bt+ to something useful. Returns the whole thing if
   # $DEBUG (ruby) or $MT_DEBUG (env).
   #
-  # source://minitest//lib/minitest.rb#1211
+  # pkg:gem/minitest#lib/minitest.rb:1211
   def filter(bt); end
 
   # The regular expression to use to filter backtraces. Defaults to +MT_RE+.
   #
-  # source://minitest//lib/minitest.rb#1201
+  # pkg:gem/minitest#lib/minitest.rb:1201
   def regexp; end
 
   # The regular expression to use to filter backtraces. Defaults to +MT_RE+.
   #
-  # source://minitest//lib/minitest.rb#1201
+  # pkg:gem/minitest#lib/minitest.rb:1201
   def regexp=(_arg0); end
 end
 
-# source://minitest//lib/minitest.rb#1196
+# pkg:gem/minitest#lib/minitest.rb:1196
 Minitest::BacktraceFilter::MT_RE = T.let(T.unsafe(nil), Regexp)
 
 # Dispatch to multiple reporters as one.
 #
-# source://minitest//lib/minitest.rb#1009
+# pkg:gem/minitest#lib/minitest.rb:1009
 class Minitest::CompositeReporter < ::Minitest::AbstractReporter
-  # @return [CompositeReporter] a new instance of CompositeReporter
-  #
-  # source://minitest//lib/minitest.rb#1015
+  # pkg:gem/minitest#lib/minitest.rb:1015
   def initialize(*reporters); end
 
   # Add another reporter to the mix.
   #
-  # source://minitest//lib/minitest.rb#1027
+  # pkg:gem/minitest#lib/minitest.rb:1027
   def <<(reporter); end
 
-  # source://minitest//lib/minitest.rb#1020
+  # pkg:gem/minitest#lib/minitest.rb:1020
   def io; end
 
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#1031
+  # pkg:gem/minitest#lib/minitest.rb:1031
   def passed?; end
 
-  # source://minitest//lib/minitest.rb#1039
+  # pkg:gem/minitest#lib/minitest.rb:1039
   def prerecord(klass, name); end
 
-  # source://minitest//lib/minitest.rb#1045
+  # pkg:gem/minitest#lib/minitest.rb:1045
   def record(result); end
 
-  # source://minitest//lib/minitest.rb#1051
+  # pkg:gem/minitest#lib/minitest.rb:1051
   def report; end
 
   # The list of reporters to dispatch to.
   #
-  # source://minitest//lib/minitest.rb#1013
+  # pkg:gem/minitest#lib/minitest.rb:1013
   def reporters; end
 
   # The list of reporters to dispatch to.
   #
-  # source://minitest//lib/minitest.rb#1013
+  # pkg:gem/minitest#lib/minitest.rb:1013
   def reporters=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#1035
+  # pkg:gem/minitest#lib/minitest.rb:1035
   def start; end
 end
 
 # Compresses backtraces.
 #
-# source://minitest//lib/minitest/compress.rb#5
+# pkg:gem/minitest#lib/minitest/compress.rb:5
 module Minitest::Compress
   # Takes a backtrace (array of strings) and compresses repeating
   # cycles in it to make it more readable.
   #
-  # source://minitest//lib/minitest/compress.rb#11
+  # pkg:gem/minitest#lib/minitest/compress.rb:11
   def compress(orig); end
 end
 
-# source://minitest//lib/minitest/spec.rb#25
+# pkg:gem/minitest#lib/minitest/spec.rb:25
 class Minitest::Expectation < ::Struct
   include ::Minitest::Expectations
 
-  # Returns the value of attribute ctx
-  #
-  # @return [Object] the current value of ctx
-  #
-  # source://minitest//lib/minitest/spec.rb#25
+  # pkg:gem/minitest#lib/minitest/spec.rb:25
   def ctx; end
 
-  # Sets the attribute ctx
-  #
-  # @param value [Object] the value to set the attribute ctx to.
-  # @return [Object] the newly set value
-  #
-  # source://minitest//lib/minitest/spec.rb#25
+  # pkg:gem/minitest#lib/minitest/spec.rb:25
   def ctx=(_); end
 
-  # Returns the value of attribute target
-  #
-  # @return [Object] the current value of target
-  #
-  # source://minitest//lib/minitest/spec.rb#25
+  # pkg:gem/minitest#lib/minitest/spec.rb:25
   def target; end
 
-  # Sets the attribute target
-  #
-  # @param value [Object] the value to set the attribute target to.
-  # @return [Object] the newly set value
-  #
-  # source://minitest//lib/minitest/spec.rb#25
+  # pkg:gem/minitest#lib/minitest/spec.rb:25
   def target=(_); end
 
   class << self
-    # source://minitest//lib/minitest/spec.rb#25
+    # pkg:gem/minitest#lib/minitest/spec.rb:25
     def [](*_arg0); end
 
-    # source://minitest//lib/minitest/spec.rb#25
+    # pkg:gem/minitest#lib/minitest/spec.rb:25
     def inspect; end
 
-    # source://minitest//lib/minitest/spec.rb#25
+    # pkg:gem/minitest#lib/minitest/spec.rb:25
     def keyword_init?; end
 
-    # source://minitest//lib/minitest/spec.rb#25
+    # pkg:gem/minitest#lib/minitest/spec.rb:25
     def members; end
 
-    # source://minitest//lib/minitest/spec.rb#25
+    # pkg:gem/minitest#lib/minitest/spec.rb:25
     def new(*_arg0); end
   end
 end
@@ -839,108 +807,108 @@ end
 #       end
 #     end
 #
-# source://minitest//lib/minitest/expectations.rb#20
+# pkg:gem/minitest#lib/minitest/expectations.rb:20
 module Minitest::Expectations
-  # source://minitest//lib/minitest/expectations.rb#116
+  # pkg:gem/minitest#lib/minitest/expectations.rb:116
   def must_be(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#47
+  # pkg:gem/minitest#lib/minitest/expectations.rb:47
   def must_be_close_to(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#29
+  # pkg:gem/minitest#lib/minitest/expectations.rb:29
   def must_be_empty(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#76
+  # pkg:gem/minitest#lib/minitest/expectations.rb:76
   def must_be_instance_of(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#85
+  # pkg:gem/minitest#lib/minitest/expectations.rb:85
   def must_be_kind_of(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#103
+  # pkg:gem/minitest#lib/minitest/expectations.rb:103
   def must_be_nil(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#161
+  # pkg:gem/minitest#lib/minitest/expectations.rb:161
   def must_be_same_as(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#170
+  # pkg:gem/minitest#lib/minitest/expectations.rb:170
   def must_be_silent(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#49
+  # pkg:gem/minitest#lib/minitest/expectations.rb:49
   def must_be_within_delta(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#58
+  # pkg:gem/minitest#lib/minitest/expectations.rb:58
   def must_be_within_epsilon(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#38
+  # pkg:gem/minitest#lib/minitest/expectations.rb:38
   def must_equal(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#67
+  # pkg:gem/minitest#lib/minitest/expectations.rb:67
   def must_include(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#94
+  # pkg:gem/minitest#lib/minitest/expectations.rb:94
   def must_match(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#125
+  # pkg:gem/minitest#lib/minitest/expectations.rb:125
   def must_output(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#134
+  # pkg:gem/minitest#lib/minitest/expectations.rb:134
   def must_pattern_match(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#143
+  # pkg:gem/minitest#lib/minitest/expectations.rb:143
   def must_raise(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#152
+  # pkg:gem/minitest#lib/minitest/expectations.rb:152
   def must_respond_to(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#179
+  # pkg:gem/minitest#lib/minitest/expectations.rb:179
   def must_throw(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#188
+  # pkg:gem/minitest#lib/minitest/expectations.rb:188
   def path_must_exist(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#197
+  # pkg:gem/minitest#lib/minitest/expectations.rb:197
   def path_wont_exist(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#293
+  # pkg:gem/minitest#lib/minitest/expectations.rb:293
   def wont_be(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#224
+  # pkg:gem/minitest#lib/minitest/expectations.rb:224
   def wont_be_close_to(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#206
+  # pkg:gem/minitest#lib/minitest/expectations.rb:206
   def wont_be_empty(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#253
+  # pkg:gem/minitest#lib/minitest/expectations.rb:253
   def wont_be_instance_of(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#262
+  # pkg:gem/minitest#lib/minitest/expectations.rb:262
   def wont_be_kind_of(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#280
+  # pkg:gem/minitest#lib/minitest/expectations.rb:280
   def wont_be_nil(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#320
+  # pkg:gem/minitest#lib/minitest/expectations.rb:320
   def wont_be_same_as(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#226
+  # pkg:gem/minitest#lib/minitest/expectations.rb:226
   def wont_be_within_delta(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#235
+  # pkg:gem/minitest#lib/minitest/expectations.rb:235
   def wont_be_within_epsilon(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#215
+  # pkg:gem/minitest#lib/minitest/expectations.rb:215
   def wont_equal(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#244
+  # pkg:gem/minitest#lib/minitest/expectations.rb:244
   def wont_include(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#271
+  # pkg:gem/minitest#lib/minitest/expectations.rb:271
   def wont_match(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#302
+  # pkg:gem/minitest#lib/minitest/expectations.rb:302
   def wont_pattern_match(*args, **kws); end
 
-  # source://minitest//lib/minitest/expectations.rb#311
+  # pkg:gem/minitest#lib/minitest/expectations.rb:311
   def wont_respond_to(*args, **kws); end
 end
 
@@ -958,86 +926,76 @@ end
 #     # ... lots of test methods ...
 #   end
 #
-# source://minitest//lib/minitest.rb#1158
+# pkg:gem/minitest#lib/minitest.rb:1158
 module Minitest::Guard
   # Is this running on jruby?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#1163
+  # pkg:gem/minitest#lib/minitest.rb:1163
   def jruby?(platform = T.unsafe(nil)); end
 
   # Is this running on mri?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#1170
+  # pkg:gem/minitest#lib/minitest.rb:1170
   def mri?(platform = T.unsafe(nil)); end
 
   # Is this running on macOS?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#1177
+  # pkg:gem/minitest#lib/minitest.rb:1177
   def osx?(platform = T.unsafe(nil)); end
 
   # Is this running on windows?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#1184
+  # pkg:gem/minitest#lib/minitest.rb:1184
   def windows?(platform = T.unsafe(nil)); end
 end
 
-# source://minitest//lib/minitest/parallel.rb#4
+# pkg:gem/minitest#lib/minitest/parallel.rb:4
 module Minitest::Parallel; end
 
 # The engine used to run multiple tests in parallel.
 #
-# source://minitest//lib/minitest/parallel.rb#9
+# pkg:gem/minitest#lib/minitest/parallel.rb:9
 class Minitest::Parallel::Executor
   # Create a parallel test executor of with +size+ workers.
   #
-  # @return [Executor] a new instance of Executor
-  #
-  # source://minitest//lib/minitest/parallel.rb#19
+  # pkg:gem/minitest#lib/minitest/parallel.rb:19
   def initialize(size); end
 
   # Add a job to the queue
   #
-  # source://minitest//lib/minitest/parallel.rb#45
+  # pkg:gem/minitest#lib/minitest/parallel.rb:45
   def <<(work); end
 
   # Shuts down the pool of workers by signalling them to quit and
   # waiting for them all to finish what they're currently working
   # on.
   #
-  # source://minitest//lib/minitest/parallel.rb#52
+  # pkg:gem/minitest#lib/minitest/parallel.rb:52
   def shutdown; end
 
   # The size of the pool of workers.
   #
-  # source://minitest//lib/minitest/parallel.rb#14
+  # pkg:gem/minitest#lib/minitest/parallel.rb:14
   def size; end
 
   # Start the executor
   #
-  # source://minitest//lib/minitest/parallel.rb#28
+  # pkg:gem/minitest#lib/minitest/parallel.rb:28
   def start; end
 end
 
-# source://minitest//lib/minitest/parallel.rb#58
+# pkg:gem/minitest#lib/minitest/parallel.rb:58
 module Minitest::Parallel::Test
-  # source://minitest//lib/minitest/parallel.rb#59
+  # pkg:gem/minitest#lib/minitest/parallel.rb:59
   def _synchronize; end
 end
 
-# source://minitest//lib/minitest/parallel.rb#61
+# pkg:gem/minitest#lib/minitest/parallel.rb:61
 module Minitest::Parallel::Test::ClassMethods
-  # source://minitest//lib/minitest/parallel.rb#62
+  # pkg:gem/minitest#lib/minitest/parallel.rb:62
   def run(klass, method_name, reporter); end
 
-  # source://minitest//lib/minitest/parallel.rb#66
+  # pkg:gem/minitest#lib/minitest/parallel.rb:66
   def run_order; end
 end
 
@@ -1048,36 +1006,32 @@ end
 # plugin, pull this out of the composite and replace it with your
 # own.
 #
-# source://minitest//lib/minitest.rb#799
+# pkg:gem/minitest#lib/minitest.rb:799
 class Minitest::ProgressReporter < ::Minitest::Reporter
-  # source://minitest//lib/minitest.rb#800
+  # pkg:gem/minitest#lib/minitest.rb:800
   def prerecord(klass, name); end
 
-  # source://minitest//lib/minitest.rb#807
+  # pkg:gem/minitest#lib/minitest.rb:807
   def record(result); end
 end
 
 # Shared code for anything that can get passed to a Reporter. See
 # Minitest::Test & Minitest::Result.
 #
-# source://minitest//lib/minitest.rb#624
+# pkg:gem/minitest#lib/minitest.rb:624
 module Minitest::Reportable
-  # @raise [NotImplementedError]
-  #
-  # source://minitest//lib/minitest.rb#646
+  # pkg:gem/minitest#lib/minitest.rb:646
   def class_name; end
 
   # Did this run error?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#667
+  # pkg:gem/minitest#lib/minitest.rb:667
   def error?; end
 
   # The location identifier of this test. Depends on a method
   # existing called class_name.
   #
-  # source://minitest//lib/minitest.rb#641
+  # pkg:gem/minitest#lib/minitest.rb:641
   def location; end
 
   # Did this run pass?
@@ -1085,54 +1039,48 @@ module Minitest::Reportable
   # Note: skipped runs are not considered passing, but they don't
   # cause the process to exit non-zero.
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#631
+  # pkg:gem/minitest#lib/minitest.rb:631
   def passed?; end
 
   # Returns ".", "F", or "E" based on the result of the run.
   #
-  # source://minitest//lib/minitest.rb#653
+  # pkg:gem/minitest#lib/minitest.rb:653
   def result_code; end
 
   # Was this run skipped?
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#660
+  # pkg:gem/minitest#lib/minitest.rb:660
   def skipped?; end
 end
 
-# source://minitest//lib/minitest.rb#635
+# pkg:gem/minitest#lib/minitest.rb:635
 Minitest::Reportable::BASE_DIR = T.let(T.unsafe(nil), String)
 
 # AbstractReportera
 #
-# source://minitest//lib/minitest.rb#773
+# pkg:gem/minitest#lib/minitest.rb:773
 class Minitest::Reporter < ::Minitest::AbstractReporter
-  # @return [Reporter] a new instance of Reporter
-  #
-  # source://minitest//lib/minitest.rb#784
+  # pkg:gem/minitest#lib/minitest.rb:784
   def initialize(io = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # The IO used to report.
   #
-  # source://minitest//lib/minitest.rb#777
+  # pkg:gem/minitest#lib/minitest.rb:777
   def io; end
 
   # The IO used to report.
   #
-  # source://minitest//lib/minitest.rb#777
+  # pkg:gem/minitest#lib/minitest.rb:777
   def io=(_arg0); end
 
   # Command-line options for this run.
   #
-  # source://minitest//lib/minitest.rb#782
+  # pkg:gem/minitest#lib/minitest.rb:782
   def options; end
 
   # Command-line options for this run.
   #
-  # source://minitest//lib/minitest.rb#782
+  # pkg:gem/minitest#lib/minitest.rb:782
   def options=(_arg0); end
 end
 
@@ -1142,74 +1090,76 @@ end
 # blow up. By using Result.from(a_test) you can be reasonably sure
 # that the test result can be marshalled.
 #
-# source://minitest//lib/minitest.rb#679
+# pkg:gem/minitest#lib/minitest.rb:679
 class Minitest::Result < ::Minitest::Runnable
   include ::Minitest::Reportable
 
-  # source://minitest//lib/minitest.rb#710
+  # pkg:gem/minitest#lib/minitest.rb:710
   def class_name; end
 
   # The class name of the test result.
   #
-  # source://minitest//lib/minitest.rb#685
+  # pkg:gem/minitest#lib/minitest.rb:685
   def klass; end
 
   # The class name of the test result.
   #
-  # source://minitest//lib/minitest.rb#685
+  # pkg:gem/minitest#lib/minitest.rb:685
   def klass=(_arg0); end
 
   # The location of the test method.
   #
-  # source://minitest//lib/minitest.rb#690
+  # pkg:gem/minitest#lib/minitest.rb:690
   def source_location; end
 
   # The location of the test method.
   #
-  # source://minitest//lib/minitest.rb#690
+  # pkg:gem/minitest#lib/minitest.rb:690
   def source_location=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#714
+  # pkg:gem/minitest#lib/minitest.rb:714
   def to_s; end
 
   class << self
     # Create a new test result from a Runnable instance.
     #
-    # source://minitest//lib/minitest.rb#695
+    # pkg:gem/minitest#lib/minitest.rb:695
     def from(runnable); end
   end
 end
 
-# re-open
+# Represents anything "runnable", like Test, Spec, Benchmark, or
+# whatever you can dream up.
 #
-# source://minitest//lib/minitest.rb#398
+# Subclasses of this are automatically registered and available in
+# Runnable.runnables.
+#
+# pkg:gem/minitest#lib/minitest.rb:398
 class Minitest::Runnable
-  # @return [Runnable] a new instance of Runnable
-  #
-  # source://minitest//lib/minitest.rb#555
+  # pkg:gem/minitest#lib/minitest.rb:555
   def initialize(name); end
 
   # Number of assertions executed in this run.
   #
-  # source://minitest//lib/minitest.rb#402
+  # pkg:gem/minitest#lib/minitest.rb:402
   def assertions; end
 
   # Number of assertions executed in this run.
   #
-  # source://minitest//lib/minitest.rb#402
+  # pkg:gem/minitest#lib/minitest.rb:402
   def assertions=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#551
+  # pkg:gem/minitest#lib/minitest.rb:551
   def failure; end
 
   # An assertion raised during the run, if any.
   #
-  # source://minitest//lib/minitest.rb#407
+  # pkg:gem/minitest#lib/minitest.rb:407
   def failures; end
 
   # An assertion raised during the run, if any.
   #
-  # source://minitest//lib/minitest.rb#407
+  # pkg:gem/minitest#lib/minitest.rb:407
   def failures=(_arg0); end
 
   # Metadata you attach to the test results that get sent to the reporter.
@@ -1219,29 +1169,36 @@ class Minitest::Runnable
   # NOTE: this data *must* be plain (read: marshal-able) data!
   # Hashes! Arrays! Strings!
   #
-  # source://minitest//lib/minitest.rb#570
-  def metadata; end
-
   # Sets metadata, mainly used for +Result.from+.
   #
-  # source://minitest//lib/minitest.rb#577
+  # pkg:gem/minitest#lib/minitest.rb:570
+  def metadata; end
+
+  # Metadata you attach to the test results that get sent to the reporter.
+  #
+  # Lazily initializes to a hash, to keep memory down.
+  #
+  # NOTE: this data *must* be plain (read: marshal-able) data!
+  # Hashes! Arrays! Strings!
+  #
+  # Sets metadata, mainly used for +Result.from+.
+  #
+  # pkg:gem/minitest#lib/minitest.rb:577
   def metadata=(_arg0); end
 
   # Returns true if metadata exists.
   #
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#582
+  # pkg:gem/minitest#lib/minitest.rb:582
   def metadata?; end
 
   # Name of the run.
   #
-  # source://minitest//lib/minitest.rb#425
+  # pkg:gem/minitest#lib/minitest.rb:425
   def name; end
 
   # Set the name of the run.
   #
-  # source://minitest//lib/minitest.rb#432
+  # pkg:gem/minitest#lib/minitest.rb:432
   def name=(o); end
 
   # Did this run pass?
@@ -1249,47 +1206,37 @@ class Minitest::Runnable
   # Note: skipped runs are not considered passing, but they don't
   # cause the process to exit non-zero.
   #
-  # @raise [NotImplementedError]
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#599
+  # pkg:gem/minitest#lib/minitest.rb:599
   def passed?; end
 
   # Returns a single character string to print based on the result
   # of the run. One of <tt>"."</tt>, <tt>"F"</tt>,
   # <tt>"E"</tt> or <tt>"S"</tt>.
   #
-  # @raise [NotImplementedError]
-  #
-  # source://minitest//lib/minitest.rb#608
+  # pkg:gem/minitest#lib/minitest.rb:608
   def result_code; end
 
   # Runs a single method. Needs to return self.
   #
-  # @raise [NotImplementedError]
-  #
-  # source://minitest//lib/minitest.rb#589
+  # pkg:gem/minitest#lib/minitest.rb:589
   def run; end
 
   # Was this run skipped? See #passed? for more information.
   #
-  # @raise [NotImplementedError]
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#615
+  # pkg:gem/minitest#lib/minitest.rb:615
   def skipped?; end
 
   # The time it took to run.
   #
-  # source://minitest//lib/minitest.rb#412
+  # pkg:gem/minitest#lib/minitest.rb:412
   def time; end
 
   # The time it took to run.
   #
-  # source://minitest//lib/minitest.rb#412
+  # pkg:gem/minitest#lib/minitest.rb:412
   def time=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#414
+  # pkg:gem/minitest#lib/minitest.rb:414
   def time_it; end
 
   class << self
@@ -1297,61 +1244,70 @@ class Minitest::Runnable
     # options[:include] (--include arguments) and options[:exclude]
     # (--exclude arguments) values to filter.
     #
-    # source://minitest//lib/minitest.rb#454
+    # pkg:gem/minitest#lib/minitest.rb:454
     def filter_runnable_methods(options = T.unsafe(nil)); end
 
-    # source://minitest//lib/minitest.rb#1239
+    # re-open
+    #
+    # pkg:gem/minitest#lib/minitest.rb:1239
     def inherited(klass); end
 
     # Returns all public instance methods matching the pattern +re+.
     #
-    # source://minitest//lib/minitest.rb#439
+    # pkg:gem/minitest#lib/minitest.rb:439
     def methods_matching(re); end
 
-    # source://minitest//lib/minitest.rb#523
+    # pkg:gem/minitest#lib/minitest.rb:523
     def on_signal(name, action); end
 
-    # source://minitest//lib/minitest.rb#443
+    # pkg:gem/minitest#lib/minitest.rb:443
     def reset; end
 
-    # source://minitest//lib/minitest.rb#504
+    # Runs a single method and has the reporter record the result.
+    # This was considered internal API but is factored out of run so
+    # that subclasses can specialize the running of an individual
+    # test.
+    #
+    # pkg:gem/minitest#lib/minitest.rb:504
     def run(klass, method_name, reporter); end
 
     # Defines the order to run tests (:random by default). Override
     # this or use a convenience method to change it for your tests.
     #
-    # source://minitest//lib/minitest.rb#513
+    # pkg:gem/minitest#lib/minitest.rb:513
     def run_order; end
 
-    # source://minitest//lib/minitest.rb#472
+    # Responsible for running all runnable methods in a given class,
+    # each in its own instance. Each instance is passed to the
+    # reporter to record.
+    #
+    # pkg:gem/minitest#lib/minitest.rb:472
     def run_suite(reporter, options = T.unsafe(nil)); end
 
     # Each subclass of Runnable is responsible for overriding this
     # method to return all runnable methods. See #methods_matching.
     #
-    # @raise [NotImplementedError]
-    #
-    # source://minitest//lib/minitest.rb#540
+    # pkg:gem/minitest#lib/minitest.rb:540
     def runnable_methods; end
 
     # Returns all subclasses of Runnable.
     #
-    # source://minitest//lib/minitest.rb#547
+    # pkg:gem/minitest#lib/minitest.rb:547
     def runnables; end
 
-    # source://minitest//lib/minitest.rb#517
+    # pkg:gem/minitest#lib/minitest.rb:517
     def with_info_handler(_reporter = T.unsafe(nil), &block); end
   end
 end
 
-# source://minitest//lib/minitest.rb#521
+# pkg:gem/minitest#lib/minitest.rb:521
 Minitest::Runnable::SIGNALS = T.let(T.unsafe(nil), Hash)
 
 # Assertion raised when skipping a run.
 #
-# source://minitest//lib/minitest.rb#1089
+# pkg:gem/minitest#lib/minitest.rb:1089
 class Minitest::Skip < ::Minitest::Assertion
-  # source://minitest//lib/minitest.rb#1090
+  # pkg:gem/minitest#lib/minitest.rb:1090
   def result_label; end
 end
 
@@ -1359,7 +1315,7 @@ end
 #
 # For a list of expectations, see Minitest::Expectations.
 #
-# source://minitest//lib/minitest/spec.rb#92
+# pkg:gem/minitest#lib/minitest/spec.rb:92
 class Minitest::Spec < ::Minitest::Test
   include ::Minitest::Spec::DSL::InstanceMethods
   extend ::Minitest::Spec::DSL
@@ -1367,7 +1323,7 @@ end
 
 # Oh look! A Minitest::Spec::DSL module! Eat your heart out DHH.
 #
-# source://minitest//lib/minitest/spec.rb#97
+# pkg:gem/minitest#lib/minitest/spec.rb:97
 module Minitest::Spec::DSL
   # Define an 'after' action. Inherits the way normal methods should.
   #
@@ -1375,7 +1331,7 @@ module Minitest::Spec::DSL
   #
   # Equivalent to Minitest::Test#teardown.
   #
-  # source://minitest//lib/minitest/spec.rb#182
+  # pkg:gem/minitest#lib/minitest/spec.rb:182
   def after(_type = T.unsafe(nil), &block); end
 
   # Define a 'before' action. Inherits the way normal methods should.
@@ -1384,22 +1340,22 @@ module Minitest::Spec::DSL
   #
   # Equivalent to Minitest::Test#setup.
   #
-  # source://minitest//lib/minitest/spec.rb#168
+  # pkg:gem/minitest#lib/minitest/spec.rb:168
   def before(_type = T.unsafe(nil), &block); end
 
-  # source://minitest//lib/minitest/spec.rb#151
+  # pkg:gem/minitest#lib/minitest/spec.rb:151
   def children; end
 
-  # source://minitest//lib/minitest/spec.rb#247
+  # pkg:gem/minitest#lib/minitest/spec.rb:247
   def create(name, desc); end
 
-  # source://minitest//lib/minitest/spec.rb#267
+  # pkg:gem/minitest#lib/minitest/spec.rb:267
   def desc; end
 
-  # source://minitest//lib/minitest/spec.rb#147
+  # pkg:gem/minitest#lib/minitest/spec.rb:147
   def describe_stack; end
 
-  # source://minitest//lib/minitest/spec.rb#265
+  # pkg:gem/minitest#lib/minitest/spec.rb:265
   def inspect; end
 
   # Define an expectation with name +desc+. Name gets morphed to a
@@ -1412,22 +1368,20 @@ module Minitest::Spec::DSL
   # Hint: If you _do_ want inheritance, use minitest/test. You can mix
   # and match between assertions and expectations as much as you want.
   #
-  # source://minitest//lib/minitest/spec.rb#200
+  # pkg:gem/minitest#lib/minitest/spec.rb:200
   def it(desc = T.unsafe(nil), &block); end
 
   # Essentially, define an accessor for +name+ with +block+.
   #
   # Why use let instead of def? I honestly don't know.
   #
-  # @raise [ArgumentError]
-  #
-  # source://minitest//lib/minitest/spec.rb#224
+  # pkg:gem/minitest#lib/minitest/spec.rb:224
   def let(name, &block); end
 
-  # source://minitest//lib/minitest/spec.rb#260
+  # pkg:gem/minitest#lib/minitest/spec.rb:260
   def name; end
 
-  # source://minitest//lib/minitest/spec.rb#155
+  # pkg:gem/minitest#lib/minitest/spec.rb:155
   def nuke_test_methods!; end
 
   # Register a new type of spec that matches the spec's description.
@@ -1445,47 +1399,37 @@ module Minitest::Spec::DSL
   #       desc.superclass == ActiveRecord::Base
   #     end
   #
-  # source://minitest//lib/minitest/spec.rb#123
+  # pkg:gem/minitest#lib/minitest/spec.rb:123
   def register_spec_type(*args, &block); end
 
   # Figure out the spec class to use based on a spec's description. Eg:
   #
   #     spec_type("BlahController") # => Minitest::Spec::Rails
   #
-  # source://minitest//lib/minitest/spec.rb#137
+  # pkg:gem/minitest#lib/minitest/spec.rb:137
   def spec_type(desc, *additional); end
 
-  # Define an expectation with name +desc+. Name gets morphed to a
-  # proper test method name. For some freakish reason, people who
-  # write specs don't like class inheritance, so this goes way out of
-  # its way to make sure that expectations aren't inherited.
-  #
-  # This is also aliased to #specify and doesn't require a +desc+ arg.
-  #
-  # Hint: If you _do_ want inheritance, use minitest/test. You can mix
-  # and match between assertions and expectations as much as you want.
-  #
-  # source://minitest//lib/minitest/spec.rb#268
+  # pkg:gem/minitest#lib/minitest/spec.rb:268
   def specify(desc = T.unsafe(nil), &block); end
 
   # Another lazy man's accessor generator. Made even more lazy by
   # setting the name for you to +subject+.
   #
-  # source://minitest//lib/minitest/spec.rb#243
+  # pkg:gem/minitest#lib/minitest/spec.rb:243
   def subject(&block); end
 
-  # source://minitest//lib/minitest/spec.rb#264
+  # pkg:gem/minitest#lib/minitest/spec.rb:264
   def to_s; end
 
   class << self
-    # source://minitest//lib/minitest/spec.rb#303
+    # pkg:gem/minitest#lib/minitest/spec.rb:303
     def extended(obj); end
   end
 end
 
 # Rdoc... why are you so dumb?
 #
-# source://minitest//lib/minitest/spec.rb#273
+# pkg:gem/minitest#lib/minitest/spec.rb:273
 module Minitest::Spec::DSL::InstanceMethods
   # Takes a value or a block and returns a value monad that has
   # all of Expectations methods available to it.
@@ -1507,53 +1451,13 @@ module Minitest::Spec::DSL::InstanceMethods
   #     value(1 + 1).must_equal 2
   #    expect(1 + 1).must_equal 2
   #
-  # source://minitest//lib/minitest/spec.rb#295
+  # pkg:gem/minitest#lib/minitest/spec.rb:295
   def _(value = T.unsafe(nil), &block); end
 
-  # Takes a value or a block and returns a value monad that has
-  # all of Expectations methods available to it.
-  #
-  #   _(1 + 1).must_equal 2
-  #
-  # And for blocks:
-  #
-  #   _ { 1 + "1" }.must_raise TypeError
-  #
-  # This method of expectation-based testing is preferable to
-  # straight-expectation methods (on Object) because it stores its
-  # test context, bypassing our hacky use of thread-local variables.
-  #
-  # It is also aliased to #value and #expect for your aesthetic
-  # pleasure:
-  #
-  #         _(1 + 1).must_equal 2
-  #     value(1 + 1).must_equal 2
-  #    expect(1 + 1).must_equal 2
-  #
-  # source://minitest//lib/minitest/spec.rb#300
+  # pkg:gem/minitest#lib/minitest/spec.rb:300
   def expect(value = T.unsafe(nil), &block); end
 
-  # Takes a value or a block and returns a value monad that has
-  # all of Expectations methods available to it.
-  #
-  #   _(1 + 1).must_equal 2
-  #
-  # And for blocks:
-  #
-  #   _ { 1 + "1" }.must_raise TypeError
-  #
-  # This method of expectation-based testing is preferable to
-  # straight-expectation methods (on Object) because it stores its
-  # test context, bypassing our hacky use of thread-local variables.
-  #
-  # It is also aliased to #value and #expect for your aesthetic
-  # pleasure:
-  #
-  #         _(1 + 1).must_equal 2
-  #     value(1 + 1).must_equal 2
-  #    expect(1 + 1).must_equal 2
-  #
-  # source://minitest//lib/minitest/spec.rb#299
+  # pkg:gem/minitest#lib/minitest/spec.rb:299
   def value(value = T.unsafe(nil), &block); end
 end
 
@@ -1563,10 +1467,10 @@ end
 #
 # See: register_spec_type and spec_type
 #
-# source://minitest//lib/minitest/spec.rb#105
+# pkg:gem/minitest#lib/minitest/spec.rb:105
 Minitest::Spec::DSL::TYPES = T.let(T.unsafe(nil), Array)
 
-# source://minitest//lib/minitest/spec.rb#310
+# pkg:gem/minitest#lib/minitest/spec.rb:310
 Minitest::Spec::TYPES = T.let(T.unsafe(nil), Array)
 
 # A reporter that gathers statistics about a test run. Does not do
@@ -1589,123 +1493,119 @@ Minitest::Spec::TYPES = T.let(T.unsafe(nil), Array)
 #     end
 #   end
 #
-# source://minitest//lib/minitest.rb#835
+# pkg:gem/minitest#lib/minitest.rb:835
 class Minitest::StatisticsReporter < ::Minitest::Reporter
-  # @return [StatisticsReporter] a new instance of StatisticsReporter
-  #
-  # source://minitest//lib/minitest.rb#884
+  # pkg:gem/minitest#lib/minitest.rb:884
   def initialize(io = T.unsafe(nil), options = T.unsafe(nil)); end
 
   # Total number of assertions.
   #
-  # source://minitest//lib/minitest.rb#839
+  # pkg:gem/minitest#lib/minitest.rb:839
   def assertions; end
 
   # Total number of assertions.
   #
-  # source://minitest//lib/minitest.rb#839
+  # pkg:gem/minitest#lib/minitest.rb:839
   def assertions=(_arg0); end
 
   # Total number of test cases.
   #
-  # source://minitest//lib/minitest.rb#844
+  # pkg:gem/minitest#lib/minitest.rb:844
   def count; end
 
   # Total number of test cases.
   #
-  # source://minitest//lib/minitest.rb#844
+  # pkg:gem/minitest#lib/minitest.rb:844
   def count=(_arg0); end
 
   # Total number of tests that erred.
   #
-  # source://minitest//lib/minitest.rb#872
+  # pkg:gem/minitest#lib/minitest.rb:872
   def errors; end
 
   # Total number of tests that erred.
   #
-  # source://minitest//lib/minitest.rb#872
+  # pkg:gem/minitest#lib/minitest.rb:872
   def errors=(_arg0); end
 
   # Total number of tests that failed.
   #
-  # source://minitest//lib/minitest.rb#867
+  # pkg:gem/minitest#lib/minitest.rb:867
   def failures; end
 
   # Total number of tests that failed.
   #
-  # source://minitest//lib/minitest.rb#867
+  # pkg:gem/minitest#lib/minitest.rb:867
   def failures=(_arg0); end
 
-  # @return [Boolean]
-  #
-  # source://minitest//lib/minitest.rb#898
+  # pkg:gem/minitest#lib/minitest.rb:898
   def passed?; end
 
-  # source://minitest//lib/minitest.rb#906
+  # pkg:gem/minitest#lib/minitest.rb:906
   def record(result); end
 
   # Report on the tracked statistics.
   #
-  # source://minitest//lib/minitest.rb#916
+  # pkg:gem/minitest#lib/minitest.rb:916
   def report; end
 
   # An +Array+ of test cases that failed or were skipped.
   #
-  # source://minitest//lib/minitest.rb#849
+  # pkg:gem/minitest#lib/minitest.rb:849
   def results; end
 
   # An +Array+ of test cases that failed or were skipped.
   #
-  # source://minitest//lib/minitest.rb#849
+  # pkg:gem/minitest#lib/minitest.rb:849
   def results=(_arg0); end
 
   # Total number of tests that where skipped.
   #
-  # source://minitest//lib/minitest.rb#882
+  # pkg:gem/minitest#lib/minitest.rb:882
   def skips; end
 
   # Total number of tests that where skipped.
   #
-  # source://minitest//lib/minitest.rb#882
+  # pkg:gem/minitest#lib/minitest.rb:882
   def skips=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#902
+  # pkg:gem/minitest#lib/minitest.rb:902
   def start; end
 
   # Time the test run started. If available, the monotonic clock is
   # used and this is a +Float+, otherwise it's an instance of
   # +Time+.
   #
-  # source://minitest//lib/minitest.rb#856
+  # pkg:gem/minitest#lib/minitest.rb:856
   def start_time; end
 
   # Time the test run started. If available, the monotonic clock is
   # used and this is a +Float+, otherwise it's an instance of
   # +Time+.
   #
-  # source://minitest//lib/minitest.rb#856
+  # pkg:gem/minitest#lib/minitest.rb:856
   def start_time=(_arg0); end
 
   # Test run time. If available, the monotonic clock is used and
   # this is a +Float+, otherwise it's an instance of +Time+.
   #
-  # source://minitest//lib/minitest.rb#862
+  # pkg:gem/minitest#lib/minitest.rb:862
   def total_time; end
 
   # Test run time. If available, the monotonic clock is used and
   # this is a +Float+, otherwise it's an instance of +Time+.
   #
-  # source://minitest//lib/minitest.rb#862
+  # pkg:gem/minitest#lib/minitest.rb:862
   def total_time=(_arg0); end
 
   # Total number of tests that warned.
   #
-  # source://minitest//lib/minitest.rb#877
+  # pkg:gem/minitest#lib/minitest.rb:877
   def warnings; end
 
   # Total number of tests that warned.
   #
-  # source://minitest//lib/minitest.rb#877
+  # pkg:gem/minitest#lib/minitest.rb:877
   def warnings=(_arg0); end
 end
 
@@ -1717,36 +1617,36 @@ end
 # plugin, pull this out of the composite and replace it with your
 # own.
 #
-# source://minitest//lib/minitest.rb#937
+# pkg:gem/minitest#lib/minitest.rb:937
 class Minitest::SummaryReporter < ::Minitest::StatisticsReporter
-  # source://minitest//lib/minitest.rb#970
+  # pkg:gem/minitest#lib/minitest.rb:970
   def aggregated_results(io); end
 
-  # source://minitest//lib/minitest.rb#939
+  # pkg:gem/minitest#lib/minitest.rb:939
   def old_sync; end
 
-  # source://minitest//lib/minitest.rb#939
+  # pkg:gem/minitest#lib/minitest.rb:939
   def old_sync=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#953
+  # pkg:gem/minitest#lib/minitest.rb:953
   def report; end
 
-  # source://minitest//lib/minitest.rb#941
+  # pkg:gem/minitest#lib/minitest.rb:941
   def start; end
 
-  # source://minitest//lib/minitest.rb#965
+  # pkg:gem/minitest#lib/minitest.rb:965
   def statistics; end
 
-  # source://minitest//lib/minitest.rb#990
+  # pkg:gem/minitest#lib/minitest.rb:990
   def summary; end
 
-  # source://minitest//lib/minitest.rb#938
+  # pkg:gem/minitest#lib/minitest.rb:938
   def sync; end
 
-  # source://minitest//lib/minitest.rb#938
+  # pkg:gem/minitest#lib/minitest.rb:938
   def sync=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#986
+  # pkg:gem/minitest#lib/minitest.rb:986
   def to_s; end
 end
 
@@ -1755,7 +1655,7 @@ end
 #
 # See Minitest::Assertions
 #
-# source://minitest//lib/minitest/test.rb#10
+# pkg:gem/minitest#lib/minitest/test.rb:10
 class Minitest::Test < ::Minitest::Runnable
   include ::Minitest::Reportable
   include ::Minitest::Assertions
@@ -1765,13 +1665,13 @@ class Minitest::Test < ::Minitest::Runnable
 
   # LifecycleHooks
   #
-  # source://minitest//lib/minitest/test.rb#244
+  # pkg:gem/minitest#lib/minitest/test.rb:244
   def capture_exceptions; end
 
-  # source://minitest//lib/minitest/test.rb#261
+  # pkg:gem/minitest#lib/minitest/test.rb:261
   def neuter_exception(e); end
 
-  # source://minitest//lib/minitest/test.rb#272
+  # pkg:gem/minitest#lib/minitest/test.rb:272
   def new_exception(klass, msg, bt, kill = T.unsafe(nil)); end
 
   # Runs a single test with setup/teardown hooks. Override this
@@ -1788,10 +1688,10 @@ class Minitest::Test < ::Minitest::Runnable
   #     end
   #   end
   #
-  # source://minitest//lib/minitest/test.rb#142
+  # pkg:gem/minitest#lib/minitest/test.rb:142
   def run; end
 
-  # source://minitest//lib/minitest/test.rb#254
+  # pkg:gem/minitest#lib/minitest/test.rb:254
   def sanitize_exception(e); end
 
   class << self
@@ -1814,25 +1714,19 @@ class Minitest::Test < ::Minitest::Runnable
     #      def setup = self.obj = Concrete.new
     #    end
     #
-    # source://minitest//lib/minitest/test.rb#46
+    # pkg:gem/minitest#lib/minitest/test.rb:46
     def abstract_test_case!(klass = T.unsafe(nil)); end
 
     # Call this at the top of your tests when you absolutely
     # positively need to have ordered tests.
     #
-    # source://minitest//lib/minitest/test.rb#58
+    # pkg:gem/minitest#lib/minitest/test.rb:58
     def i_suck_and_my_tests_are_order_dependent!; end
 
-    # Returns the value of attribute io_lock.
-    #
-    # source://minitest//lib/minitest/test.rb#22
+    # pkg:gem/minitest#lib/minitest/test.rb:22
     def io_lock; end
 
-    # Sets the attribute io_lock
-    #
-    # @param value the value to set the attribute io_lock to.
-    #
-    # source://minitest//lib/minitest/test.rb#22
+    # pkg:gem/minitest#lib/minitest/test.rb:22
     def io_lock=(_arg0); end
 
     # Make diffs for this Test use +pretty_inspect+ so that diff
@@ -1852,7 +1746,7 @@ class Minitest::Test < ::Minitest::Runnable
     #     end
     #   end
     #
-    # source://minitest//lib/minitest/test.rb#83
+    # pkg:gem/minitest#lib/minitest/test.rb:83
     def make_my_diffs_pretty!; end
 
     # Call this at the top of your tests (inside the +Minitest::Test+
@@ -1867,14 +1761,14 @@ class Minitest::Test < ::Minitest::Runnable
     #     # ... tests ...
     #   end
     #
-    # source://minitest//lib/minitest/test.rb#102
+    # pkg:gem/minitest#lib/minitest/test.rb:102
     def parallelize_me!; end
 
     # Returns all public instance methods starting with "test_". Based on
     # #run_order, the methods are either sorted, randomized
     # (default), or run in parallel.
     #
-    # source://minitest//lib/minitest/test.rb#113
+    # pkg:gem/minitest#lib/minitest/test.rb:113
     def runnable_methods; end
   end
 end
@@ -1883,7 +1777,7 @@ end
 # meant for library writers, NOT for regular test authors. See
 # #before_setup for an example.
 #
-# source://minitest//lib/minitest/test.rb#167
+# pkg:gem/minitest#lib/minitest/test.rb:167
 module Minitest::Test::LifecycleHooks
   # Runs before every test, after setup. This hook is meant for
   # libraries to extend minitest. It is not meant to be used by
@@ -1891,7 +1785,7 @@ module Minitest::Test::LifecycleHooks
   #
   # See #before_setup for an example.
   #
-  # source://minitest//lib/minitest/test.rb#217
+  # pkg:gem/minitest#lib/minitest/test.rb:217
   def after_setup; end
 
   # Runs after every test, after teardown. This hook is meant for
@@ -1900,7 +1794,7 @@ module Minitest::Test::LifecycleHooks
   #
   # See #before_setup for an example.
   #
-  # source://minitest//lib/minitest/test.rb#241
+  # pkg:gem/minitest#lib/minitest/test.rb:241
   def after_teardown; end
 
   # Runs before every test, before setup. This hook is meant for
@@ -1935,7 +1829,7 @@ module Minitest::Test::LifecycleHooks
   #     include MyMinitestPlugin
   #   end
   #
-  # source://minitest//lib/minitest/test.rb#202
+  # pkg:gem/minitest#lib/minitest/test.rb:202
   def before_setup; end
 
   # Runs after every test, before teardown. This hook is meant for
@@ -1944,78 +1838,76 @@ module Minitest::Test::LifecycleHooks
   #
   # See #before_setup for an example.
   #
-  # source://minitest//lib/minitest/test.rb#226
+  # pkg:gem/minitest#lib/minitest/test.rb:226
   def before_teardown; end
 
   # Runs before every test. Use this to set up before each test
   # run.
   #
-  # source://minitest//lib/minitest/test.rb#208
+  # pkg:gem/minitest#lib/minitest/test.rb:208
   def setup; end
 
   # Runs after every test. Use this to clean up after each test
   # run.
   #
-  # source://minitest//lib/minitest/test.rb#232
+  # pkg:gem/minitest#lib/minitest/test.rb:232
   def teardown; end
 end
 
-# source://minitest//lib/minitest/test.rb#15
+# pkg:gem/minitest#lib/minitest/test.rb:15
 Minitest::Test::PASSTHROUGH_EXCEPTIONS = T.let(T.unsafe(nil), Array)
 
-# source://minitest//lib/minitest/test.rb#17
+# pkg:gem/minitest#lib/minitest/test.rb:17
 Minitest::Test::SETUP_METHODS = T.let(T.unsafe(nil), Array)
 
-# source://minitest//lib/minitest/test.rb#19
+# pkg:gem/minitest#lib/minitest/test.rb:19
 Minitest::Test::TEARDOWN_METHODS = T.let(T.unsafe(nil), Array)
 
 # Assertion wrapping an unexpected error that was raised during a run.
 #
-# source://minitest//lib/minitest.rb#1098
+# pkg:gem/minitest#lib/minitest.rb:1098
 class Minitest::UnexpectedError < ::Minitest::Assertion
   include ::Minitest::Compress
 
-  # @return [UnexpectedError] a new instance of UnexpectedError
-  #
-  # source://minitest//lib/minitest.rb#1104
+  # pkg:gem/minitest#lib/minitest.rb:1104
   def initialize(error); end
 
-  # source://minitest//lib/minitest.rb#1117
+  # pkg:gem/minitest#lib/minitest.rb:1117
   def backtrace; end
 
   # TODO: figure out how to use `cause` instead
   #
-  # source://minitest//lib/minitest.rb#1102
+  # pkg:gem/minitest#lib/minitest.rb:1102
   def error; end
 
   # TODO: figure out how to use `cause` instead
   #
-  # source://minitest//lib/minitest.rb#1102
+  # pkg:gem/minitest#lib/minitest.rb:1102
   def error=(_arg0); end
 
-  # source://minitest//lib/minitest.rb#1123
+  # pkg:gem/minitest#lib/minitest.rb:1123
   def message; end
 
-  # source://minitest//lib/minitest.rb#1129
+  # pkg:gem/minitest#lib/minitest.rb:1129
   def result_label; end
 end
 
-# source://minitest//lib/minitest.rb#1121
+# pkg:gem/minitest#lib/minitest.rb:1121
 Minitest::UnexpectedError::BASE_RE = T.let(T.unsafe(nil), Regexp)
 
 # Assertion raised on warning when running in -Werror mode.
 #
-# source://minitest//lib/minitest.rb#1137
+# pkg:gem/minitest#lib/minitest.rb:1137
 class Minitest::UnexpectedWarning < ::Minitest::Assertion
-  # source://minitest//lib/minitest.rb#1138
+  # pkg:gem/minitest#lib/minitest.rb:1138
   def result_label; end
 end
 
-# source://minitest//lib/minitest.rb#13
+# pkg:gem/minitest#lib/minitest.rb:13
 Minitest::VERSION = T.let(T.unsafe(nil), String)
 
-# source://minitest//lib/minitest/spec.rb#3
+# pkg:gem/minitest#lib/minitest/spec.rb:3
 class Module
-  # source://minitest//lib/minitest/spec.rb#4
+  # pkg:gem/minitest#lib/minitest/spec.rb:4
   def infect_an_assertion(meth, new_name, dont_flip = T.unsafe(nil)); end
 end

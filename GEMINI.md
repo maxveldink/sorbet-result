@@ -4,8 +4,8 @@ Ruby gem adding `Typed::Result` (`Typed::Success` / `Typed::Failure`) to `sorbet
 
 ## Tooling
 
-- Development Ruby `3.4.13`, managed with `mise` (`mise.toml` and `.ruby-version`)
-- Consumer gem minimum remains Ruby `>= 3.2` (`sorbet-result.gemspec`; `.standard.yml` retains the consumer-compatible syntax target)
+- Development Ruby `4.0.10`, managed with `mise` (`mise.toml` and `.ruby-version`)
+- Consumer gem minimum is Ruby `>= 4.0` (`sorbet-result.gemspec`; `.standard.yml` targets Ruby `4.0`)
 - Run commands via `mise x -- bundle exec <cmd>`
 
 ## Testing & Quality

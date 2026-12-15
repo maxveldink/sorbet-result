@@ -136,9 +136,12 @@ module Typed
       payload
     end
 
-    sig { params(other: T.untyped).returns(T::Boolean) }
+    sig { params(other: T.anything).returns(T::Boolean) }
     def ==(other)
-      other.is_a?(Success) && other.payload == payload
+      case other
+      when Success then other.payload == payload
+      else false
+      end
     end
   end
 
@@ -235,9 +238,12 @@ module Typed
       value
     end
 
-    sig { params(other: T.untyped).returns(T::Boolean) }
+    sig { params(other: T.anything).returns(T::Boolean) }
     def ==(other)
-      other.is_a?(Failure) && other.error == error
+      case other
+      when Failure then other.error == error
+      else false
+      end
     end
   end
 end
