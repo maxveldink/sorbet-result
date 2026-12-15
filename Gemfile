@@ -9,9 +9,9 @@ group :development do
   gem "rake"
   gem "standard"
   gem "standard-sorbet"
-  gem "sorbet", "~> 0.5.0"
+  gem "sorbet", "~> 0.6"
   gem "spoom"
-  gem "tapioca", "< 0.17.10", require: false
+  gem "tapioca", require: false
 end
 
 group :development, :test do

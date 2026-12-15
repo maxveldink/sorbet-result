@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     sorbet-result (1.5.0)
-      sorbet-runtime (~> 0.5.0)
+      sorbet-runtime (~> 0.6)
 
 GEM
   remote: https://rubygems.org/
@@ -29,7 +29,7 @@ GEM
       drb (~> 2.0)
       prism (>= 1.5, < 3)
     netrc (0.11.0)
-    parallel (1.28.0)
+    parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -56,7 +56,7 @@ GEM
     reline (0.8.0)
       io-console (~> 0.9)
     require-hooks (0.5.1)
-    rexml (3.4.7)
+    rexml (3.4.8)
     rubocop (1.91.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -81,14 +81,19 @@ GEM
       lint_roller (~> 1.1)
       rubocop (>= 1)
     ruby-progressbar (1.13.0)
-    sorbet (0.5.12443)
-      sorbet-static (= 0.5.12443)
-    sorbet-runtime (0.5.12443)
-    sorbet-static (0.5.12443-universal-darwin)
-    sorbet-static (0.5.12443-x86_64-linux)
-    sorbet-static-and-runtime (0.5.12443)
-      sorbet (= 0.5.12443)
-      sorbet-runtime (= 0.5.12443)
+    rubydex (0.4.4-aarch64-linux)
+    rubydex (0.4.4-arm64-darwin)
+    rubydex (0.4.4-x86_64-darwin)
+    rubydex (0.4.4-x86_64-linux)
+    sorbet (0.6.13766)
+      sorbet-static (= 0.6.13766)
+    sorbet-runtime (0.6.13766)
+    sorbet-static (0.6.13766-aarch64-linux)
+    sorbet-static (0.6.13766-universal-darwin)
+    sorbet-static (0.6.13766-x86_64-linux)
+    sorbet-static-and-runtime (0.6.13766)
+      sorbet (= 0.6.13766)
+      sorbet-runtime (= 0.6.13766)
     spoom (1.8.14)
       erubi (>= 1.10.0)
       prism (>= 0.28.0)
@@ -112,46 +117,100 @@ GEM
     standard-sorbet (0.0.3)
       lint_roller (~> 1.1)
       rubocop-sorbet (~> 0.9.0)
-    tapioca (0.17.9)
+    tapioca (0.20.0)
       benchmark
       bundler (>= 2.2.25)
       netrc (>= 0.11.0)
       parallel (>= 1.21.0)
-      rbi (>= 0.3.7)
+      rbi (>= 0.4.1)
       require-hooks (>= 0.2.2)
-      sorbet-static-and-runtime (>= 0.5.11087)
-      spoom (>= 1.7.9)
+      rubydex (>= 0.1.0.beta10)
+      sorbet-static-and-runtime (>= 0.6.12698)
+      spoom (>= 1.7.16)
       thor (>= 1.2.0)
-      yard-sorbet
+      tsort
     thor (1.5.0)
     tsort (0.2.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
-    yard (0.9.47)
-    yard-sorbet (0.9.0)
-      sorbet-runtime
-      yard
 
 PLATFORMS
-  arm64-darwin-22
-  arm64-darwin-23
-  arm64-darwin-24
-  arm64-darwin-25
-  arm64-darwin-27
+  aarch64-linux
+  arm64-darwin
+  universal-darwin
+  x86_64-darwin
   x86_64-linux
 
 DEPENDENCIES
   debug
   minitest
   rake
-  sorbet (~> 0.5.0)
+  sorbet (~> 0.6)
   sorbet-result!
   sorbet-runtime
   spoom
   standard
   standard-sorbet
-  tapioca (< 0.17.10)
+  tapioca
+
+CHECKSUMS
+  ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+  benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
+  bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
+  debug (1.11.2) sha256=8f124b8f1811a1f02b28087fea6febd663176311ff378e148fbdffbcf001b894
+  drb (2.3.0) sha256=f9565086a6f73af41499c3ccc051dc5211a8e085816eaae61802105cb42e6118
+  erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
+  erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
+  io-console (0.9.6) sha256=1df4aee1622ab6666cd0a5ae5ad9ccc77bddd32d6c3a325fa452011ef1e4b9c1
+  irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
+  json (3.3.0) sha256=94cf56d788d6c3f7728e8e8d8d1a33f6423f8497a65239c0710dd6a3320f4a0a
+  language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
+  lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  minitest (6.1.0) sha256=ff373595aa8888631e8a5463986a76b3845346ae6d7fa46e139c1633d418076e
+  netrc (0.11.0) sha256=de1ce33da8c99ab1d97871726cba75151113f117146becbe45aa85cb3dabee3f
+  parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+  parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
+  pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
+  prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
+  prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+  rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  rbi (0.5.0) sha256=8311af9761f2e89b1448c4b2cfba18b3b3a90b0d03056879fd6f5483b9c3adab
+  rbs (4.3.0) sha256=b8d2b93b10b13599251ffc47545773b10856ca42be83b1339c743e28ed4c9ee0
+  rdoc (8.1.0) sha256=befc37880a5cfd36dcb176c748b5fd5ee39dd3536a75e81824e4972ce230f60a
+  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
+  reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
+  require-hooks (0.5.1) sha256=49a6b14518b91c5b8006d0644ef257af0ca033df23625bd4e314a8c5282191d9
+  rexml (3.4.8) sha256=bea035564803d2b68ec88d389c0adfc04f425ce1367b10e50b6eda70622ad5ee
+  rubocop (1.91.0) sha256=9c82b7bf391c5d7e3798c5b9996e22a1fe3bd7468e351dfdeb96140c058296d0
+  rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
+  rubocop-performance (1.26.1) sha256=cd19b936ff196df85829d264b522fd4f98b6c89ad271fa52744a8c11b8f71834
+  rubocop-sorbet (0.9.0) sha256=39f38e5b6c57860d89a0cda358a0d4457d88a6017ebc4797fc11c3256a0a1d4d
+  ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
+  rubydex (0.4.4-aarch64-linux) sha256=3638b08b7d683f264eb3215e86974c0f2458c7d63e4aab0c772d625e9e0392ea
+  rubydex (0.4.4-arm64-darwin) sha256=e593b7a2b820e3d91ba3d6b7371916efe7c742b75d44f6eaa39cd04546211c09
+  rubydex (0.4.4-x86_64-darwin) sha256=596c0820bc12c475321550dbb3320d8fe7f08f2f068565884ba3a02ca39acb50
+  rubydex (0.4.4-x86_64-linux) sha256=6c9144ac21ec4455850bc3b087f0bdce350af9358429675610c9d61fb8bfccfd
+  sorbet (0.6.13766) sha256=6b7bb04006f317559682297de8e5518d50118f200c35b7d38173afbf59046c03
+  sorbet-result (1.5.0)
+  sorbet-runtime (0.6.13766) sha256=47ba1f1eb67431d3b427788a4bcf0a5cb3c71afbd5d5e7f6b6ed5ba7ab0e7ec9
+  sorbet-static (0.6.13766-aarch64-linux) sha256=cd354a2a0f35e17f4f95d3ff222946fb4679a3c832b7b33e1af43c3c268207bc
+  sorbet-static (0.6.13766-universal-darwin) sha256=1c23b1e20185a31fd916cfd11082b60f1076474b60e660be5326a40e18337153
+  sorbet-static (0.6.13766-x86_64-linux) sha256=4f039a202f6ebd914e8286ed8123f7dd02e70ba6ec320414814828ab0723ed47
+  sorbet-static-and-runtime (0.6.13766) sha256=ed7672fc38685b7a98abbcb37c0ae503c5b57712363de376e3d58f656ba44158
+  spoom (1.8.14) sha256=7527a38ec7ea908f1bf98ec261130084d68e17c086775ddd17976f44db2d0953
+  standard (1.57.0) sha256=4a65ea92421fbaf77fb54da91e16093cf79b335b8f62c35aaa3dd714c8592858
+  standard-custom (1.0.2) sha256=424adc84179a074f1a2a309bb9cf7cd6bfdb2b6541f20c6bf9436c0ba22a652b
+  standard-performance (1.9.0) sha256=49483d31be448292951d80e5e67cdcb576c2502103c7b40aec6f1b6e9c88e3f2
+  standard-sorbet (0.0.3) sha256=efbe307e48e47b142a83284342981cc33a3a551cfcb15d44724d0cbab0428829
+  tapioca (0.20.0) sha256=b375ed7bf51d2c86c09543eafedd0de85513634187c0f7a062615af8bb9347a0
+  thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+  tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
+  unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
+  unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
 
 BUNDLED WITH
-   2.4.19
+  4.1.2

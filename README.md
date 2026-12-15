@@ -12,7 +12,7 @@ If bundler is not being used to manage dependencies, install the gem by executin
 
     $ gem install sorbet-result
 
-`sorbet-result` requires Ruby 3.2 or newer (tested across Ruby 3.2, 3.3, and 3.4 with `sorbet-runtime` `~> 0.5.0`).
+`sorbet-result` requires Ruby 4.0 or newer (tested on Ruby 4.0 with `sorbet-runtime` `~> 0.6`).
 
 ## Usage
 
@@ -196,7 +196,7 @@ Our caller doesn't need to guess which errors to rescue from (or doesn't need to
 
 ## Development
 
-Development and quality tooling (Standard, Sorbet, Spoom, and Tapioca RBI generation) target Ruby 3.4.13 as pinned in `.ruby-version` and `mise.toml`, while the published gem retains Ruby 3.2 as its minimum supported consumer runtime.
+Development and quality tooling (Standard, Sorbet, Spoom, and Tapioca RBI generation) target Ruby 4.0.10 as pinned in `.ruby-version` and `mise.toml`, and the gem requires Ruby 4.0 or newer.
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to run Rubocop and the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 

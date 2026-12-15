@@ -13,20 +13,155 @@ module Parser::AST
   extend ::RuboCop::AST::ParserSource::LazyConstants
 end
 
+# @api public
+#
+# @!attribute [r] level
+#  @see LEVELS
+#  @return [Symbol] diagnostic level
+#
+# @!attribute [r] reason
+#  @see Parser::MESSAGES
+#  @return [Symbol] reason for error
+#
+# @!attribute [r] arguments
+#  @see Parser::MESSAGES
+#  @return [Symbol] extended arguments that describe the error
+#
+# @!attribute [r] message
+#  @return [String] error message
+#
+# @!attribute [r] location
+#  Main error-related source range.
+#  @return [Parser::Source::Range]
+#
+# @!attribute [r] highlights
+#  Supplementary error-related source ranges.
+#  @return [Array<Parser::Source::Range>]
+#
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:23
+class Parser::Diagnostic; end
+
 module Parser::Source
   extend ::RuboCop::AST::ParserSource::LazyConstants
 end
 
+# {Map} relates AST nodes to the source code they were parsed from.
+# More specifically, a {Map} or its subclass contains a set of ranges:
+#
+#  * `expression`: smallest range which includes all source corresponding
+#    to the node and all `expression` ranges of its children.
+#  * other ranges (`begin`, `end`, `operator`, ...): node-specific ranges
+#    pointing to various interesting tokens corresponding to the node.
+#
+# Note that the {Map::Heredoc} map is the only one whose `expression` does
+# not include other ranges. It only covers the heredoc marker (`<<HERE`),
+# not the here document itself.
+#
+# All ranges except `expression` are defined by {Map} subclasses.
+#
+# Ranges (except `expression`) can be `nil` if the corresponding token is
+# not present in source. For example, a hash may not have opening/closing
+# braces, and so would its source map.
+#
+#     p Parser::CurrentRuby.parse('[1 => 2]').children[0].loc
+#     # => <Parser::Source::Map::Collection:0x007f5492b547d8
+#     #  @end=nil, @begin=nil,
+#     #  @expression=#<Source::Range (string) 1...7>>
+#
+# The {file:doc/AST_FORMAT.md} document describes how ranges associated to source
+# code tokens. For example, the entry
+#
+#     (array (int 1) (int 2))
+#
+#     "[1, 2]"
+#      ^ begin
+#           ^ end
+#      ~~~~~~ expression
+#
+# means that if `node` is an {Parser::AST::Node} `(array (int 1) (int 2))`,
+# then `node.loc` responds to `begin`, `end` and `expression`, and
+# `node.loc.begin` returns a range pointing at the opening bracket, and so on.
+#
+# If you want to write code polymorphic by the source map (i.e. accepting
+# several subclasses of {Map}), use `respond_to?` instead of `is_a?` to
+# check whether the map features the range you need. Concrete {Map}
+# subclasses may not be preserved between versions, but their interfaces
+# will be kept compatible.
+#
+# You can visualize the source maps with `ruby-parse -E` command-line tool.
+#
+# @example
+#  require 'parser/current'
+#
+#  p Parser::CurrentRuby.parse('[1, 2]').loc
+#  # => #<Parser::Source::Map::Collection:0x007f14b80eccd8
+#  #  @end=#<Source::Range (string) 5...6>,
+#  #  @begin=#<Source::Range (string) 0...1>,
+#  #  @expression=#<Source::Range (string) 0...6>>
+#
+# @!attribute [r] node
+#  The node that is described by this map. Nodes and maps have 1:1 correspondence.
+#  @return [Parser::AST::Node]
+#
+# @!attribute [r] expression
+#  @return [Range]
+#
+# @api public
+#
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:23
+class Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:24
+class Parser::Source::Map::Collection < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:30
+class Parser::Source::Map::Condition < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:27
+class Parser::Source::Map::Constant < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:29
+class Parser::Source::Map::Keyword < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:25
+class Parser::Source::Map::Operator < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:28
+class Parser::Source::Map::Send < ::Parser::Source::Map; end
+
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:26
+class Parser::Source::Map::Variable < ::Parser::Source::Map; end
+
+# A range of characters in a particular source buffer.
+#
+# The range is always exclusive, i.e. a range with `begin_pos` of 3 and
+# `end_pos` of 5 will contain the following characters:
+#
+#     example
+#        ^^
+#
+# @!attribute [r] source_buffer
+#  @return [Parser::Source::Buffer]
+#
+# @!attribute [r] begin_pos
+#  @return [Integer] index of the first character in the range
+#
+# @!attribute [r] end_pos
+#  @return [Integer] index of the character after the last character in the range
+#
+# @api public
+#
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:22
 class Parser::Source::Range
   include ::RuboCop::AST::Ext::Range
 end
 
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#5
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:5
 module RuboCop; end
 
 # ...
 #
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:6
 module RuboCop::AST
   extend ::RuboCop::AST::RuboCopCompatibility
 end
@@ -35,20 +170,20 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `alias` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/alias_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/alias_node.rb:8
 class RuboCop::AST::AliasNode < ::RuboCop::AST::Node
   # Returns the new identifier as specified by the `alias`.
   #
   # @return [SymbolNode] the new identifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/alias_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/alias_node.rb:19
   def new_identifier; end
 
   # Returns the old identifier as specified by the `alias`.
   #
   # @return [SymbolNode] the old identifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/alias_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/alias_node.rb:12
   def old_identifier; end
 end
 
@@ -56,13 +191,13 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/and_asgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/and_asgn_node.rb:8
 class RuboCop::AST::AndAsgnNode < ::RuboCop::AST::OpAsgnNode
   # The operator being used for assignment as a symbol.
   #
   # @return [Symbol] the assignment operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/and_asgn_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/and_asgn_node.rb:12
   def operator; end
 end
 
@@ -70,7 +205,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `and` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/and_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/and_node.rb:8
 class RuboCop::AST::AndNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BinaryOperatorNode
   include ::RuboCop::AST::PredicateOperatorNode
@@ -80,7 +215,7 @@ class RuboCop::AST::AndNode < ::RuboCop::AST::Node
   #
   # @return [String] the alternate of the `and` operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/and_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/and_node.rb:16
   def alternate_operator; end
 
   # Returns the inverse keyword of the `and` node as a string.
@@ -88,7 +223,7 @@ class RuboCop::AST::AndNode < ::RuboCop::AST::Node
   #
   # @return [String] the inverse of the `and` operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/and_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/and_node.rb:24
   def inverse_operator; end
 end
 
@@ -97,27 +232,27 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all `arg` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/arg_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/arg_node.rb:9
 class RuboCop::AST::ArgNode < ::RuboCop::AST::Node
   # Checks whether the argument has a default value
   #
   # @return [Boolean] whether the argument has a default value
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/arg_node.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/arg_node.rb:29
   def default?; end
 
   # Returns the default value of the argument, if any.
   #
   # @return [Node, nil] the default value of the argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/arg_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/arg_node.rb:20
   def default_value; end
 
   # Returns the name of an argument.
   #
   # @return [Symbol, nil] the name of the argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/arg_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/arg_node.rb:13
   def name; end
 end
 
@@ -125,7 +260,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `args` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/args_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/args_node.rb:8
 class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::CollectionNode
 
@@ -136,7 +271,7 @@ class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] array of argument nodes.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/args_node.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/args_node.rb:34
   def argument_list; end
 
   # It returns true if arguments are empty and delimiters do not exist.
@@ -153,9 +288,7 @@ class RuboCop::AST::ArgsNode < ::RuboCop::AST::Node
   #   -> () {}
   #   -> a {}
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/args_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/args_node.rb:24
   def empty_and_without_delimiters?; end
 end
 
@@ -163,16 +296,15 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `array` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:8
 class RuboCop::AST::ArrayNode < ::RuboCop::AST::Node
   # Checks whether the `array` literal is delimited by either percent or
   # square brackets
   #
+  # @return [Boolean] whether the array is enclosed in percent or square
   # brackets
   #
-  # @return [Boolean] whether the array is enclosed in percent or square
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#64
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:64
   def bracketed?; end
 
   # Calls the given block for each `value` node in the `array` literal.
@@ -181,112 +313,109 @@ class RuboCop::AST::ArrayNode < ::RuboCop::AST::Node
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:25
   def each_value(&block); end
 
   # Checks whether the `array` literal is delimited by percent brackets.
   #
   # @overload percent_literal?
-  # @overload percent_literal?
+  #   Check for any percent literal.
+  #
+  # @overload percent_literal?(type)
+  #   Check for percent literal of type `type`.
+  #
+  #   @param type [Symbol] an optional percent literal type
+  #
   # @return [Boolean] whether the array is enclosed in percent brackets
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:51
   def percent_literal?(type = T.unsafe(nil)); end
 
   # Checks whether the `array` literal is delimited by square brackets.
   #
   # @return [Boolean] whether the array is enclosed in square brackets
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#36
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:36
   def square_brackets?; end
 
   # Returns an array of all value nodes in the `array` literal.
   #
   # @return [Array<Node>] an array of value nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:18
   def values; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/array_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/array_node.rb:9
 RuboCop::AST::ArrayNode::PERCENT_LITERAL_TYPES = T.let(T.unsafe(nil), Hash)
 
 # A node extension for `lvasgn`, `ivasgn`, `cvasgn`, and `gvasgn` nodes.
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/asgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/asgn_node.rb:8
 class RuboCop::AST::AsgnNode < ::RuboCop::AST::Node
   # The expression being assigned to the variable.
   #
   # @return [Node] the expression being assigned.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/asgn_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/asgn_node.rb:20
   def expression; end
 
-  # The name of the variable being assigned as a symbol.
-  #
-  # @return [Symbol] the name of the variable being assigned
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/asgn_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/asgn_node.rb:15
   def lhs; end
 
   # The name of the variable being assigned as a symbol.
   #
   # @return [Symbol] the name of the variable being assigned
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/asgn_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/asgn_node.rb:12
   def name; end
 
-  # The expression being assigned to the variable.
-  #
-  # @return [Node] the expression being assigned.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/asgn_node.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/asgn_node.rb:23
   def rhs; end
 end
 
 # Common functionality for primitive literal nodes: `sym`, `str`,
 # `int`, `float`, `rational`, `complex`...
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/basic_literal_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/basic_literal_node.rb:7
 module RuboCop::AST::BasicLiteralNode
   # Returns the value of the literal.
   #
   # @return [mixed] the value of the literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/basic_literal_node.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/basic_literal_node.rb:11
   def value; end
 end
 
 # Common functionality for nodes that are binary operations:
 # `or`, `and` ...
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/binary_operator_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/binary_operator_node.rb:7
 module RuboCop::AST::BinaryOperatorNode
   # Returns all of the conditions, including nested conditions,
   # of the binary operation.
   #
+  # @return [Array<Node>] the left and right hand side of the binary
   # operation and the let and right hand side of any nested binary
   # operators
   #
-  # @return [Array<Node>] the left and right hand side of the binary
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/binary_operator_node.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/binary_operator_node.rb:28
   def conditions; end
 
   # Returns the left hand side node of the binary operation.
   #
   # @return [Node] the left hand side of the binary operation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/binary_operator_node.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/binary_operator_node.rb:11
   def lhs; end
 
   # Returns the right hand side node of the binary operation.
   #
   # @return [Node] the right hand side of the binary operation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/binary_operator_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/binary_operator_node.rb:18
   def rhs; end
 end
 
@@ -297,7 +426,7 @@ end
 # A `block` node is essentially a method send with a block. Parser nests
 # the `send` node inside the `block` node.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:11
 class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::MethodIdentifierPredicates
 
@@ -306,7 +435,7 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#62
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:62
   def argument_list; end
 
   # The arguments of this block.
@@ -316,81 +445,81 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:50
   def arguments; end
 
   # Checks whether this block takes any arguments.
   #
   # @return [Boolean] whether this `block` node takes any arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#89
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:89
   def arguments?; end
 
   # The body of this block.
   #
   # @return [Node, nil] the body of the `block` node or `nil`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:75
   def body; end
 
   # Checks whether the `block` literal is delimited by curly braces.
   #
   # @return [Boolean] whether the `block` literal is enclosed in braces
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#96
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:96
   def braces?; end
 
   # The closing delimiter for this `block` literal.
   #
   # @return [String] the closing delimiter for the `block` literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#124
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:124
   def closing_delimiter; end
 
   # The delimiters for this `block` literal.
   #
   # @return [Array<String>] the delimiters for the `block` literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#110
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:110
   def delimiters; end
 
   # A shorthand for getting the first argument of this block.
   # Equivalent to `arguments.first`.
   #
   # @return [Node, nil] the first argument of this block,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:31
   def first_argument; end
 
   # Checks whether the `block` literal is delimited by `do`-`end` keywords.
   #
   # @return [Boolean] whether the `block` literal is enclosed in `do`-`end`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#103
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:103
   def keywords?; end
 
   # Checks whether this `block` literal belongs to a lambda.
   #
   # @return [Boolean] whether the `block` literal belongs to a lambda
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#147
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:147
   def lambda?; end
 
   # A shorthand for getting the last argument of this block.
   # Equivalent to `arguments.last`.
   #
   # @return [Node, nil] the last argument of this block,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:40
   def last_argument; end
 
   # The name of the dispatched method as a symbol.
   #
   # @return [Symbol] the name of the dispatched method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:82
   def method_name; end
 
   # Checks whether this is a multiline block. This is overridden here
@@ -398,21 +527,21 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `block` literal is on a several lines
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#140
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:140
   def multiline?; end
 
   # The opening delimiter for this `block` literal.
   #
   # @return [String] the opening delimiter for the `block` literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#117
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:117
   def opening_delimiter; end
 
   # The `send` node associated with this block.
   #
   # @return [SendNode] the `send` node associated with the `block` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:22
   def send_node; end
 
   # Checks whether this is a single line block. This is overridden here
@@ -420,33 +549,33 @@ class RuboCop::AST::BlockNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `block` literal is on a single line
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#132
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:132
   def single_line?; end
 
   # Checks whether this node body is a void context.
   #
   # @return [Boolean] whether the `block` node body is a void context
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#154
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:154
   def void_context?; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#160
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:160
   def numbered_arguments; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#14
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:14
 RuboCop::AST::BlockNode::IT_BLOCK_ARGUMENT = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node/block_node.rb#16
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/block_node.rb:16
 RuboCop::AST::BlockNode::VOID_CONTEXT_METHODS = T.let(T.unsafe(nil), Array)
 
 # A node extension for `break` nodes. This will be used in place of a
 # plain node when the builder constructs the AST, making its methods
 # available to all `break` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/break_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/break_node.rb:8
 class RuboCop::AST::BreakNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::WrappedArguments
@@ -464,58 +593,49 @@ end
 #   parser = Parser::Ruby25.new(builder)
 #   root_node = parser.parse(buffer)
 #
-# source://rubocop-ast//lib/rubocop/ast/builder.rb#18
+# pkg:gem/rubocop-ast#lib/rubocop/ast/builder.rb:18
 class RuboCop::AST::Builder < ::Parser::Builders::Default
   include ::RuboCop::AST::BuilderExtensions
 end
 
 # Common functionality between the parser and prism builder
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:7
 module RuboCop::AST::BuilderExtensions
   # Generates {Node} from the given information.
   #
-  # @api private
   # @return [Node] the generated node
   #
-  # source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#101
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:101
   def n(type, children, source_map); end
 
   # Overwrite the base method to allow strings with invalid encoding
   # More details here https://github.com/whitequark/parser/issues/283
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#107
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:107
   def string_value(token); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#113
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:113
   def node_klass(type); end
 
   class << self
-    # @api private
-    # @private
-    #
-    # source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#8
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:8
     def included(base); end
   end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/builder_extensions.rb#14
+# pkg:gem/rubocop-ast#lib/rubocop/ast/builder_extensions.rb:14
 RuboCop::AST::BuilderExtensions::NODE_MAP = T.let(T.unsafe(nil), Hash)
 
 # A parser builder, based on the one provided by prism,
 # which is capable of emitting AST for more recent Rubies.
 #
-# source://rubocop-ast//lib/rubocop/ast/builder_prism.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/builder_prism.rb:7
 class RuboCop::AST::BuilderPrism < ::Prism::Translation::Parser::Builder
   include ::RuboCop::AST::BuilderExtensions
 end
@@ -524,29 +644,28 @@ end
 # a plain node when the builder constructs the AST, making its methods
 # available to all `case_match` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:8
 class RuboCop::AST::CaseMatchNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConditionalNode
 
   # Returns an array of all the when branches in the `case` statement.
   #
+  # @return [Array<Node, nil>] an array of the bodies of the `in` branches
   # and the `else` (if any). Note that these bodies could be nil.
   #
-  # @return [Array<Node, nil>] an array of the bodies of the `in` branches
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#38
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:38
   def branches; end
 
   # @deprecated Use `in_pattern_branches.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:19
   def each_in_pattern(&block); end
 
   # Checks whether this case statement has an `else` branch.
   #
   # @return [Boolean] whether the `case` statement has an `else` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#59
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:59
   def else?; end
 
   # Returns the else branch of the `case` statement, if any.
@@ -555,21 +674,21 @@ class RuboCop::AST::CaseMatchNode < ::RuboCop::AST::Node
   # @return [EmptyElse] the empty else branch node of the `case` statement
   # @return [nil] if the case statement does not have an else branch.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:52
   def else_branch; end
 
   # Returns an array of all the `in` pattern branches in the `case` statement.
   #
   # @return [Array<InPatternNode>] an array of `in_pattern` nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:30
   def in_pattern_branches; end
 
   # Returns the keyword of the `case` statement as a string.
   #
   # @return [String] the keyword of the `case` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_match_node.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_match_node.rb:14
   def keyword; end
 end
 
@@ -577,29 +696,28 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `case` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:8
 class RuboCop::AST::CaseNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConditionalNode
 
   # Returns an array of all the when branches in the `case` statement.
   #
+  # @return [Array<Node, nil>] an array of the bodies of the when branches
   # and the else (if any). Note that these bodies could be nil.
   #
-  # @return [Array<Node, nil>] an array of the bodies of the when branches
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#38
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:38
   def branches; end
 
   # @deprecated Use `when_branches.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:19
   def each_when(&block); end
 
   # Checks whether this case statement has an `else` branch.
   #
   # @return [Boolean] whether the `case` statement has an `else` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#55
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:55
   def else?; end
 
   # Returns the else branch of the `case` statement, if any.
@@ -607,21 +725,21 @@ class RuboCop::AST::CaseNode < ::RuboCop::AST::Node
   # @return [Node] the else branch node of the `case` statement
   # @return [nil] if the case statement does not have an else branch.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:48
   def else_branch; end
 
   # Returns the keyword of the `case` statement as a string.
   #
   # @return [String] the keyword of the `case` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:14
   def keyword; end
 
   # Returns an array of all the when branches in the `case` statement.
   #
   # @return [Array<WhenNode>] an array of `when` nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/case_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/case_node.rb:30
   def when_branches; end
 end
 
@@ -629,7 +747,7 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/casgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/casgn_node.rb:8
 class RuboCop::AST::CasgnNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConstantNode
 
@@ -637,20 +755,16 @@ class RuboCop::AST::CasgnNode < ::RuboCop::AST::Node
   #
   # @return [Node] the expression being assigned.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/casgn_node.rb#17
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/casgn_node.rb:17
   def expression; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/casgn_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/casgn_node.rb:12
   def lhs; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/casgn_node.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/casgn_node.rb:11
   def name; end
 
-  # The expression being assigned to the variable.
-  #
-  # @return [Node] the expression being assigned.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/casgn_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/casgn_node.rb:20
   def rhs; end
 end
 
@@ -658,453 +772,453 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `class` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/class_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/class_node.rb:8
 class RuboCop::AST::ClassNode < ::RuboCop::AST::Node
   # The body of this `class` node.
   #
   # @return [Node, nil] the body of the class
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/class_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/class_node.rb:26
   def body; end
 
   # The identifier for this `class` node.
   #
   # @return [Node] the identifier of the class
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/class_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/class_node.rb:12
   def identifier; end
 
   # The parent class for this `class` node.
   #
   # @return [Node, nil] the parent class of the class
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/class_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/class_node.rb:19
   def parent_class; end
 end
 
 # A mixin that helps give collection nodes array polymorphism.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:6
 module RuboCop::AST::CollectionNode
   extend ::RuboCop::SimpleForwardable
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def &(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def &(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def *(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def *(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def +(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def +(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def -(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def -(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def <<(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def <<(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def [](*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def [](*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def []=(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def []=(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def all?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def all?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def any?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def any?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def append(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def append(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def assoc(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def assoc(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def at(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def at(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def bsearch(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def bsearch(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def bsearch_index(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def bsearch_index(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def chain(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def chain(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def chunk(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def chunk(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def chunk_while(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def chunk_while(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def clear(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def clear(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def collect(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def collect(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def collect!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def collect!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def collect_concat(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def collect_concat(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def combination(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def combination(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def compact(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def compact(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def compact!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def compact!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def concat(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def concat(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def count(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def count(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def cycle(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def cycle(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def deconstruct(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def deconstruct(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def delete(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def delete(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def delete_at(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def delete_at(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def delete_if(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def delete_if(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def detect(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def detect(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def difference(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def difference(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def dig(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def dig(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def drop(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def drop(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def drop_while(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def drop_while(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_cons(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_cons(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_entry(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_entry(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_index(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_index(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_slice(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_slice(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_with_index(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_with_index(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def each_with_object(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def each_with_object(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def empty?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def empty?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def entries(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def entries(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def fetch(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def fetch(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def fetch_values(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def fetch_values(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def fill(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def fill(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def filter(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def filter(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def filter!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def filter!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def filter_map(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def filter_map(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def find(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def find(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def find_all(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def find_all(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def find_index(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def find_index(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def first(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def first(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def flat_map(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def flat_map(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def flatten(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def flatten(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def flatten!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def flatten!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def grep(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def grep(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def grep_v(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def grep_v(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def group_by(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def group_by(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def include?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def include?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def index(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def index(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def inject(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def inject(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def insert(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def insert(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def intersect?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def intersect?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def intersection(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def intersection(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def join(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def join(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def keep_if(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def keep_if(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def last(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def last(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def lazy(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def lazy(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def length(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def length(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def map(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def map(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def map!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def map!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def max(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def max(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def max_by(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def max_by(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def member?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def member?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def min(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def min(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def min_by(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def min_by(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def minmax(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def minmax(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def minmax_by(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def minmax_by(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def none?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def none?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def one?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def one?(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def pack(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def pack(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def partition(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def partition(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def permutation(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def permutation(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def place(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def pop(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def pop(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def prepend(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def prepend(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def product(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def product(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def push(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def push(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def rassoc(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def rassoc(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reduce(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reduce(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reject(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reject(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reject!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reject!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def repeated_combination(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def repeated_combination(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def repeated_permutation(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def repeated_permutation(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def replace(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def replace(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reverse(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reverse(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reverse!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reverse!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def reverse_each(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def reverse_each(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def rfind(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def rindex(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def rindex(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def rotate(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def rotate(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def rotate!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def rotate!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sample(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sample(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def select(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def select(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def select!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def select!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def shelljoin(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def shelljoin(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def shift(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def shift(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def shuffle(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def shuffle(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def shuffle!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def shuffle!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def size(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def size(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def slice(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def slice(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def slice!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def slice!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def slice_after(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def slice_after(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def slice_before(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def slice_before(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def slice_when(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def slice_when(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sort(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sort(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sort!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sort!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sort_by(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sort_by(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sort_by!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sort_by!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def sum(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def sum(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def take(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def take(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def take_while(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def take_while(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def tally(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def tally(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def to_ary(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def to_ary(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def to_h(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def to_h(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def to_set(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def to_set(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def transpose(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def transpose(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def union(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def union(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def uniq(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def uniq(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def uniq!(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def uniq!(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def unshift(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def unshift(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def values_at(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def values_at(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def zip(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def zip(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#13
-  def |(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:13
+  def |(*, **, &); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/collection_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/collection_node.rb:9
 RuboCop::AST::CollectionNode::ARRAY_METHODS = T.let(T.unsafe(nil), Array)
 
 # A node extension for `complex` nodes. This will be used in place of a plain
 # node when the builder constructs the AST, making its methods available to
 # all `complex` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/complex_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/complex_node.rb:8
 class RuboCop::AST::ComplexNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
   include ::RuboCop::AST::NumericNode
@@ -1115,16 +1229,17 @@ end
 # This currently doesn't include `when` nodes, because they have multiple
 # conditions, and need to be checked for that.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/conditional_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/conditional_node.rb:9
 module RuboCop::AST::ConditionalNode
   # Returns the body associated with the condition. This works together with
   # each node's custom destructuring method to select the correct part of
   # the node.
   #
   # @note For `if` nodes, this is the truthy branch.
+  #
   # @return [Node, nil] the body of the node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/conditional_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/conditional_node.rb:40
   def body; end
 
   # Returns the condition of the node. The condition is the first child
@@ -1132,7 +1247,7 @@ module RuboCop::AST::ConditionalNode
   #
   # @return [Node, nil] the condition of the node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/conditional_node.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/conditional_node.rb:29
   def condition; end
 
   # Checks whether the condition of the node is written on more than
@@ -1140,20 +1255,20 @@ module RuboCop::AST::ConditionalNode
   #
   # @return [Boolean] whether the condition is on more than one line
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/conditional_node.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/conditional_node.rb:21
   def multiline_condition?; end
 
   # Checks whether the condition of the node is written on a single line.
   #
   # @return [Boolean] whether the condition is on a single line
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/conditional_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/conditional_node.rb:13
   def single_line_condition?; end
 end
 
 # A node extension for `const` nodes.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/const_node.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/const_node.rb:6
 class RuboCop::AST::ConstNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConstantNode
 end
@@ -1161,18 +1276,14 @@ end
 # Common functionality for nodes that deal with constants:
 # `const`, `casgn`.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:7
 module RuboCop::AST::ConstantNode
   # @return [Boolean] if the constant starts with `::` (aka s(:cbase))
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:27
   def absolute?; end
 
-  # @return [Boolean] if the constant is a Module / Class, according to the standard convention.
-  #   Note: some classes might have uppercase in which case this method
-  #   returns false
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:24
   def class_name?; end
 
   # Yield nodes for the namespace
@@ -1182,29 +1293,29 @@ module RuboCop::AST::ConstantNode
   #      s(:const, :Foo), then
   #      s(:const, s(:const, :Foo), :Bar)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#44
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:44
   def each_path(&block); end
 
   # @return [Boolean] if the constant is a Module / Class, according to the standard convention.
-  #   Note: some classes might have uppercase in which case this method
-  #   returns false
+  #                   Note: some classes might have uppercase in which case this method
+  #                         returns false
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:21
   def module_name?; end
 
   # @return [Node, nil] the node associated with the scope (e.g. cbase, const, ...)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:9
   def namespace; end
 
   # @return [Boolean] if the constant does not start with `::` (aka s(:cbase))
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:34
   def relative?; end
 
   # @return [Symbol] the demodulized name of the constant: "::Foo::Bar" => :Bar
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/constant_node.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/constant_node.rb:14
   def short_name; end
 end
 
@@ -1212,11 +1323,9 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `csend` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/csend_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/csend_node.rb:8
 class RuboCop::AST::CsendNode < ::RuboCop::AST::SendNode
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/csend_node.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/csend_node.rb:9
   def send_type?; end
 end
 
@@ -1224,7 +1333,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `def` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:8
 class RuboCop::AST::DefNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::MethodIdentifierPredicates
@@ -1233,53 +1342,55 @@ class RuboCop::AST::DefNode < ::RuboCop::AST::Node
   # as per the feature added in Ruby 2.7.
   #
   # @note This is written in a way that may support lead arguments
-  #   which are rumored to be added in a later version of Ruby.
+  #       which are rumored to be added in a later version of Ruby.
+  #
   # @return [Boolean] whether the `def` node uses argument forwarding
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:26
   def argument_forwarding?; end
 
   # An array containing the arguments of the method definition.
   #
   # @return [Array<Node>] the arguments of the method definition
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:40
   def arguments; end
 
   # The body of the method definition.
   #
   # @note this can be either a `begin` node, if the method body contains
-  #   multiple expressions, or any other node, if it contains a single
-  #   expression.
+  #       multiple expressions, or any other node, if it contains a single
+  #       expression.
+  #
   # @return [Node] the body of the method definition
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:51
   def body; end
 
   # @return [Boolean] if the definition is without an `end` or not.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#63
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:63
   def endless?; end
 
   # The name of the defined method as a symbol.
   #
   # @return [Symbol] the name of the defined method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:33
   def method_name; end
 
   # The receiver of the method definition, if any.
   #
   # @return [Node, nil] the receiver of the method definition, or `nil`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:58
   def receiver; end
 
   # Checks whether this node body is a void context.
   #
   # @return [Boolean] whether the `def` node body is a void context
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/def_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/def_node.rb:15
   def void_context?; end
 end
 
@@ -1287,34 +1398,37 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `send` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/defined_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/defined_node.rb:8
 class RuboCop::AST::DefinedNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::MethodIdentifierPredicates
   include ::RuboCop::AST::MethodDispatchNode
 
-  # source://rubocop-ast//lib/rubocop/ast/node/defined_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/defined_node.rb:16
   def arguments; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/defined_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/defined_node.rb:12
   def node_parts; end
 end
 
 # Common functionality for primitive literal nodes: `sym`, `str`,
 # `int`, `float`, ...
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:7
 module RuboCop::AST::Descendence
   # Checks whether any descendant node matches. The types and the optional
   # block are interpreted the same way as for `each_descendant`.
   #
   # @overload any_descendant?
-  # @overload any_descendant?
+  #   Checks whether there is any descendant node.
+  # @overload any_descendant?(type, ...)
+  #   Checks whether there is any descendant node matching any of the types.
+  #   @param [Symbol] type a node type
+  # @yieldparam [Node] node descendant nodes matching the types, if a block is given
   # @return [Boolean] whether any (matching) descendant node was found
   #   (for which the block returned a truthy value, if given)
-  # @yieldparam node [Node] descendant nodes matching the types, if a block is given
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#87
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:87
   def any_descendant?(*types); end
 
   # Returns an array of child nodes.
@@ -1322,7 +1436,7 @@ module RuboCop::AST::Descendence
   #
   # @return [Array<Node>] an array of child nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#38
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:38
   def child_nodes; end
 
   # Returns an array of descendant nodes.
@@ -1330,7 +1444,7 @@ module RuboCop::AST::Descendence
   #
   # @return [Array<Node>] an array of descendant nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#72
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:72
   def descendants; end
 
   # Calls the given block for each child node.
@@ -1340,25 +1454,34 @@ module RuboCop::AST::Descendence
   # which yields all children including non-node elements.
   #
   # @overload each_child_node
-  # @overload each_child_node
+  #   Yield all nodes.
+  # @overload each_child_node(type, ...)
+  #   Yield only nodes matching any of the types.
+  #   @param [Symbol] type a node type
+  # @yieldparam [Node] node each child node
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
-  # @yieldparam node [Node] each child node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:22
   def each_child_node(*types); end
 
   # Calls the given block for each descendant node with depth first order.
   # If no block is given, an `Enumerator` is returned.
   #
   # @overload each_descendant
-  # @overload each_descendant
-  # @overload each_descendant
+  #   Yield all nodes.
+  # @overload each_descendant(type)
+  #   Yield only nodes matching the type.
+  #   @param [Symbol] type a node type
+  # @overload each_descendant(type_a, type_b, ...)
+  #   Yield only nodes matching any of the types.
+  #   @param [Symbol] type_a a node type
+  #   @param [Symbol] type_b a node type
+  # @yieldparam [Node] node each descendant node
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
-  # @yieldparam node [Node] each descendant node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:60
   def each_descendant(*types, &block); end
 
   # Calls the given block for the receiver and each descendant node in
@@ -1369,24 +1492,30 @@ module RuboCop::AST::Descendence
   # of a tree and want to iterate over all nodes in the tree.
   #
   # @overload each_node
-  # @overload each_node
-  # @overload each_node
+  #   Yield all nodes.
+  # @overload each_node(type)
+  #   Yield only nodes matching the type.
+  #   @param [Symbol] type a node type
+  # @overload each_node(type_a, type_b, ...)
+  #   Yield only nodes matching any of the types.
+  #   @param [Symbol] type_a a node type
+  #   @param [Symbol] type_b a node type
+  # @yieldparam [Node] node each node
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
-  # @yieldparam node [Node] each node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#120
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:120
   def each_node(*types, &block); end
 
   protected
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#140
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:140
   def visit_all_descendants(&block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#132
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:132
   def visit_descendants(types, &block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/descendence.rb#149
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/descendence.rb:149
   def visit_descendants_of_types(types, &block); end
 end
 
@@ -1394,9 +1523,9 @@ end
 # in place of a plain node when the builder constructs the AST, making
 # its methods available to all `dstr` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/dstr_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/dstr_node.rb:8
 class RuboCop::AST::DstrNode < ::RuboCop::AST::StrNode
-  # source://rubocop-ast//lib/rubocop/ast/node/dstr_node.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/dstr_node.rb:9
   def value; end
 end
 
@@ -1404,28 +1533,28 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `ensure` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:8
 class RuboCop::AST::EnsureNode < ::RuboCop::AST::Node
   # Returns the body of the `ensure` clause.
   #
-  # @deprecated Use `EnsureNode#branch`
   # @return [Node, nil] The body of the `ensure`.
+  # @deprecated Use `EnsureNode#branch`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:16
   def body; end
 
   # Returns an the ensure branch in the exception handling statement.
   #
   # @return [Node, nil] the body of the ensure branch.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:33
   def branch; end
 
   # Returns the `rescue` node of the `ensure`, if present.
   #
   # @return [Node, nil] The `rescue` node.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:40
   def rescue_node; end
 
   # Checks whether this node body is a void context.
@@ -1433,26 +1562,27 @@ class RuboCop::AST::EnsureNode < ::RuboCop::AST::Node
   #
   # @return [true] whether the `ensure` node body is a void context
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:48
   def void_context?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/ensure_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/ensure_node.rb:9
 RuboCop::AST::EnsureNode::DEPRECATION_WARNING_LOCATION_CACHE = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/ext/range.rb#5
+# pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:5
 module RuboCop::AST::Ext; end
 
 # Extensions to Parser::AST::Range
 #
-# source://rubocop-ast//lib/rubocop/ast/ext/range.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:7
 module RuboCop::AST::Ext::Range
   # @return [Boolean] whether this range begins its line, i.e. is preceded
   #   only by whitespace
   #
-  # source://rubocop-ast//lib/rubocop/ast/ext/range.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:47
   def begins_its_line?; end
 
+  # @return [Range] the range of line numbers for the node
   # If `exclude_end` is `true`, then the range will be exclusive.
   #
   # Assume that `node` corresponds to the following array literal:
@@ -1465,32 +1595,31 @@ module RuboCop::AST::Ext::Range
   #   node.loc.begin.line_span                       # => 1..1
   #   node.source_range.line_span(exclude_end: true) # => 1...4
   #
-  # @return [Range] the range of line numbers for the node
-  #
-  # source://rubocop-ast//lib/rubocop/ast/ext/range.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:20
   def line_span(exclude_end: T.unsafe(nil)); end
 
-  # @param other [Parser::Source::Range, RuboCop::AST::Node, RuboCop::AST::Token, Parser::Source::Comment]
+  # @param [Parser::Source::Range, RuboCop::AST::Node, RuboCop::AST::Token,
+  #   Parser::Source::Comment] other
   # @return [Boolean] whether this range starts on the same line as `other`
   #
-  # source://rubocop-ast//lib/rubocop/ast/ext/range.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:27
   def same_line?(other); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/ext/range.rb#40
+# pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:40
 RuboCop::AST::Ext::Range::LINE_BEGINS_REGEX_CACHE = T.let(T.unsafe(nil), Hash)
 
 # Arbitrarily chosen value, should be enough to cover
 # the most nested source code in real world projects.
 #
-# source://rubocop-ast//lib/rubocop/ast/ext/range.rb#39
+# pkg:gem/rubocop-ast#lib/rubocop/ast/ext/range.rb:39
 RuboCop::AST::Ext::Range::MAX_LINE_BEGINS_REGEX_INDEX = T.let(T.unsafe(nil), Integer)
 
 # A node extension for `float` nodes. This will be used in place of a plain
 # node when the builder constructs the AST, making its methods available to
 # all `float` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/float_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/float_node.rb:8
 class RuboCop::AST::FloatNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
   include ::RuboCop::AST::NumericNode
@@ -1500,41 +1629,41 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `for` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:8
 class RuboCop::AST::ForNode < ::RuboCop::AST::Node
   # Returns the body of the `for` loop.
   #
   # @return [Node, nil] The body of the `for` loop.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:48
   def body; end
 
   # Returns the collection the `for` loop is iterating over.
   #
   # @return [Node] The collection the `for` loop is iterating over
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#41
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:41
   def collection; end
 
   # Checks whether the `for` node has a `do` keyword.
   #
   # @return [Boolean] whether the `for` node has a `do` keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:19
   def do?; end
 
   # Returns the keyword of the `for` statement as a string.
   #
   # @return [String] the keyword of the `for` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:12
   def keyword; end
 
   # Returns the iteration variable of the `for` loop.
   #
   # @return [Node] The iteration variable of the `for` loop
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:34
   def variable; end
 
   # Checks whether this node body is a void context.
@@ -1542,7 +1671,7 @@ class RuboCop::AST::ForNode < ::RuboCop::AST::Node
   #
   # @return [true] whether the `for` node body is a void context
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/for_node.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/for_node.rb:27
   def void_context?; end
 end
 
@@ -1565,117 +1694,112 @@ end
 # The main RuboCop runs in legacy mode; this node is only used
 # if user `AST::Builder.modernize` or `AST::Builder.emit_lambda=true`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/forward_args_node.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/forward_args_node.rb:23
 class RuboCop::AST::ForwardArgsNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::CollectionNode
 
   # Node wraps itself in an array to be compatible with other
   # enumerable argument types.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/forward_args_node.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/forward_args_node.rb:28
   def to_a; end
 end
 
 # Common functionality for nodes that can be used as hash elements:
 # `pair`, `kwsplat`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:7
 module RuboCop::AST::HashElementNode
   # Returns the delta between this element's delimiter and the argument's.
   #
   # @note Pairs with different delimiter styles return a delta of 0
+  #
   # @return [Integer] the delta between the two delimiters
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#61
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:61
   def delimiter_delta(other); end
 
   # Returns the key of this `hash` element.
   #
   # @note For keyword splats, this returns the whole node
+  #
   # @return [Node] the key of the hash element
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:13
   def key; end
 
   # Returns the delta between this pair's key and the argument pair's.
   #
   # @note Keys on the same line always return a delta of 0
   # @note Keyword splats always return a delta of 0 for right alignment
-  # @param alignment [Symbol] whether to check the left or right side
+  #
+  # @param [Symbol] alignment whether to check the left or right side
   # @return [Integer] the delta between the two keys
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:43
   def key_delta(other, alignment = T.unsafe(nil)); end
 
   # Checks whether this `hash` element is on the same line as `other`.
   #
   # @note A multiline element is considered to be on the same line if it
-  #   shares any of its lines with `other`
+  #       shares any of its lines with `other`
+  #
   # @return [Boolean] whether this element is on the same line as `other`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:32
   def same_line?(other); end
 
   # Returns the value of this `hash` element.
   #
   # @note For keyword splats, this returns the whole node
+  #
   # @return [Node] the value of the hash element
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:22
   def value; end
 
   # Returns the delta between this element's value and the argument's.
   #
   # @note Keyword splats always return a delta of 0
+  #
   # @return [Integer] the delta between the two values
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:52
   def value_delta(other); end
 end
 
 # A helper class for comparing the positions of different parts of a
 # `pair` node.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#67
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:67
 class RuboCop::AST::HashElementNode::HashElementDelta
-  # @raise [ArgumentError]
-  # @return [HashElementDelta] a new instance of HashElementDelta
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#68
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:68
   def initialize(first, second); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#89
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:89
   def delimiter_delta; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:75
   def key_delta(alignment = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:82
   def value_delta; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#107
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:107
   def delta(first, second, alignment = T.unsafe(nil)); end
 
-  # Returns the value of attribute first.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:98
   def first; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#118
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:118
   def keyword_splat?; end
 
-  # Returns the value of attribute second.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:98
   def second; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/hash_element_node.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/hash_element_node.rb:100
   def valid_argument_types?; end
 end
 
@@ -1683,98 +1807,104 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `hash` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:8
 class RuboCop::AST::HashNode < ::RuboCop::AST::Node
   # Checks whether the `hash` literal is delimited by curly braces.
   #
   # @return [Boolean] whether the `hash` literal is enclosed in braces
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#117
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:117
   def braces?; end
 
   # Calls the given block for each `key` node in the `hash` literal.
   # If no block is given, an `Enumerator` is returned.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#59
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:59
   def each_key; end
 
   # Calls the given block for each `pair` node in the `hash` literal.
   # If no block is given, an `Enumerator` is returned.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:33
   def each_pair; end
 
   # Calls the given block for each `value` node in the `hash` literal.
   # If no block is given, an `Enumerator` is returned.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#83
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:83
   def each_value; end
 
   # Checks whether the `hash` node contains any `pair`- or `kwsplat` nodes.
   #
   # @return[Boolean] whether the `hash` is empty
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:22
   def empty?; end
 
   # Returns an array of all the keys in the `hash` literal.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [Array<Node>] an array of keys in the `hash` literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:48
   def keys; end
 
   # Checks whether this `hash` uses a mix of hash rocket and colon
   # delimiters for its pairs.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [Boolean] whether the `hash` uses mixed delimiters
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#110
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:110
   def mixed_delimiters?; end
 
   # Returns an array of all the key value pairs in the `hash` literal.
   #
+  # @note this may be different from children as `kwsplat` nodes are
   # ignored.
   #
-  # @note this may be different from children as `kwsplat` nodes are
   # @return [Array<PairNode>] an array of `pair` nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:15
   def pairs; end
 
   # Checks whether any of the key value pairs in the `hash` literal are on
   # the same line.
   #
   # @note A multiline `pair` is considered to be on the same line if it
-  #   shares any of its lines with another `pair`
+  #       shares any of its lines with another `pair`
+  #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [Boolean] whether any `pair` nodes are on the same line
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:100
   def pairs_on_same_line?; end
 
   # Returns an array of all the values in the `hash` literal.
   #
   # @note `kwsplat` nodes are ignored.
+  #
   # @return [Array<Node>] an array of values in the `hash` literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/hash_node.rb#72
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/hash_node.rb:72
   def values; end
 end
 
@@ -1782,7 +1912,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `if` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:8
 class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConditionalNode
   include ::RuboCop::AST::ModifierNode
@@ -1791,31 +1921,33 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] an array of branch nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#150
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:150
   def branches; end
 
   # @deprecated Use `branches.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#167
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:167
   def each_branch(&block); end
 
   # Checks whether the `if` node has an `else` clause.
   #
   # @note This returns `true` for nodes containing an `elsif` clause.
-  #   This is legacy behavior, and many cops rely on it.
+  #       This is legacy behavior, and many cops rely on it.
+  #
   # @return [Boolean] whether the node has an `else` clause
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:51
   def else?; end
 
   # Returns the branch of the `if` node that gets evaluated when its
   # condition is falsey.
   #
   # @note This is normalized for `unless` nodes.
+  #
   # @return [Node] the falsey branch node of the `if` node
   # @return [nil] when there is no else branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#135
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:135
   def else_branch; end
 
   # Checks whether the `if` is an `elsif`. Parser handles these by nesting
@@ -1823,7 +1955,7 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the node is an `elsif`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#41
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:41
   def elsif?; end
 
   # Checks whether the `if` node has at least one `elsif` branch. Returns
@@ -1831,7 +1963,7 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `if` node has at least one `elsif` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#113
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:113
   def elsif_conditional?; end
 
   # Checks whether this node is an `if` statement. (This is not true of
@@ -1839,17 +1971,18 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the node is an `if` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:16
   def if?; end
 
   # Returns the branch of the `if` node that gets evaluated when its
   # condition is truthy.
   #
   # @note This is normalized for `unless` nodes.
+  #
   # @return [Node] the truthy branch node of the `if` node
   # @return [nil] if the truthy branch is empty
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#124
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:124
   def if_branch; end
 
   # Returns the inverse keyword of the `if` node as a string. Returns `if`
@@ -1858,7 +1991,7 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [String] the inverse keyword of the `if` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:75
   def inverse_keyword; end
 
   # Returns the keyword of the `if` statement as a string. Returns an empty
@@ -1866,7 +1999,7 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [String] the keyword of the `if` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#66
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:66
   def keyword; end
 
   # Checks whether the `if` node is in a modifier form, i.e. a condition
@@ -1875,16 +2008,17 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `if` node is a modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#89
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:89
   def modifier_form?; end
 
   # Checks whether the `if` node has nested `if` nodes in any of its
   # branches.
   #
   # @note This performs a shallow search.
+  #
   # @return [Boolean] whether the `if` node contains nested conditionals
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#99
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:99
   def nested_conditional?; end
 
   # Custom destructuring method. This is used to normalize the branches
@@ -1892,21 +2026,21 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] the different parts of the `if` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#143
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:143
   def node_parts; end
 
   # Checks whether the `if` node is a ternary operator.
   #
   # @return [Boolean] whether the `if` node is a ternary operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:58
   def ternary?; end
 
   # Checks whether the `if` node has an `then` clause.
   #
   # @return [Boolean] whether the node has an `then` clause
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:33
   def then?; end
 
   # Checks whether this node is an `unless` statement. (This is not true
@@ -1914,7 +2048,7 @@ class RuboCop::AST::IfNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the node is an `unless` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/if_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/if_node.rb:24
   def unless?; end
 end
 
@@ -1922,34 +2056,34 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `in` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/in_pattern_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/in_pattern_node.rb:8
 class RuboCop::AST::InPatternNode < ::RuboCop::AST::Node
   # Returns the body of the `in` node.
   #
   # @return [Node, nil] the body of the `in` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/in_pattern_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/in_pattern_node.rb:33
   def body; end
 
   # Returns the index of the `in` branch within the `case` statement.
   #
   # @return [Integer] the index of the `in` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/in_pattern_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/in_pattern_node.rb:19
   def branch_index; end
 
   # Returns a node of the pattern in the `in` branch.
   #
   # @return [Node] a pattern node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/in_pattern_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/in_pattern_node.rb:12
   def pattern; end
 
   # Checks whether the `in` node has a `then` keyword.
   #
   # @return [Boolean] whether the `in` node has a `then` keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/in_pattern_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/in_pattern_node.rb:26
   def then?; end
 end
 
@@ -1968,7 +2102,7 @@ end
 # The main RuboCop runs in legacy mode; this node is only used
 # if user `AST::Builder.modernize` or `AST::Builder.emit_index=true`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/index_node.rb#19
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/index_node.rb:19
 class RuboCop::AST::IndexNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::RestArguments
@@ -1977,21 +2111,17 @@ class RuboCop::AST::IndexNode < ::RuboCop::AST::Node
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/index_node.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/index_node.rb:29
   def assignment_method?; end
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/index_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/index_node.rb:24
   def attribute_accessor?; end
 
   # For similarity with legacy mode
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/index_node.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/index_node.rb:34
   def method_name; end
 
   private
@@ -2000,7 +2130,7 @@ class RuboCop::AST::IndexNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] the arguments of the dispatched method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/index_node.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/index_node.rb:43
   def first_argument_index; end
 end
 
@@ -2021,7 +2151,7 @@ end
 # The main RuboCop runs in legacy mode; this node is only used
 # if user `AST::Builder.modernize` or `AST::Builder.emit_index=true`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/indexasgn_node.rb#21
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/indexasgn_node.rb:21
 class RuboCop::AST::IndexasgnNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::RestArguments
@@ -2030,21 +2160,17 @@ class RuboCop::AST::IndexasgnNode < ::RuboCop::AST::Node
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/indexasgn_node.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/indexasgn_node.rb:31
   def assignment_method?; end
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/indexasgn_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/indexasgn_node.rb:26
   def attribute_accessor?; end
 
   # For similarity with legacy mode
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/indexasgn_node.rb#36
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/indexasgn_node.rb:36
   def method_name; end
 
   private
@@ -2053,7 +2179,7 @@ class RuboCop::AST::IndexasgnNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] the arguments of the dispatched method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/indexasgn_node.rb#45
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/indexasgn_node.rb:45
   def first_argument_index; end
 end
 
@@ -2061,7 +2187,7 @@ end
 # node when the builder constructs the AST, making its methods available to
 # all `int` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/int_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/int_node.rb:8
 class RuboCop::AST::IntNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
   include ::RuboCop::AST::NumericNode
@@ -2071,28 +2197,28 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `kwbegin` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/keyword_begin_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_begin_node.rb:8
 class RuboCop::AST::KeywordBeginNode < ::RuboCop::AST::Node
   # Returns the body of the `kwbegin` block. Returns `self` if the `kwbegin` contains
   # multiple nodes.
   #
   # @return [Node, nil] The body of the `kwbegin`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_begin_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_begin_node.rb:13
   def body; end
 
   # Returns the `rescue` node of the `kwbegin` block, if one is present.
   #
   # @return [Node, nil] The `rescue` node within `kwbegin`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_begin_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_begin_node.rb:30
   def ensure_node; end
 
   # Returns the `rescue` node of the `kwbegin` block, if one is present.
   #
   # @return [Node, nil] The `rescue` node within `kwbegin`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_begin_node.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_begin_node.rb:37
   def rescue_node; end
 end
 
@@ -2100,7 +2226,7 @@ end
 # place of a plain node when the builder constructs the AST, making its methods available to
 # all `kwsplat` and `forwarded_kwrestarg` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:8
 class RuboCop::AST::KeywordSplatNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::HashElementNode
 
@@ -2109,7 +2235,7 @@ class RuboCop::AST::KeywordSplatNode < ::RuboCop::AST::Node
   #
   # @return [false]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:26
   def colon?; end
 
   # This is used for duck typing with `pair` nodes which also appear as
@@ -2117,14 +2243,14 @@ class RuboCop::AST::KeywordSplatNode < ::RuboCop::AST::Node
   #
   # @return [false]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:18
   def hash_rocket?; end
 
   # This provides `forwarded_kwrestarg` node to return true to be compatible with `kwsplat` node.
   #
   # @return [true]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:48
   def kwsplat_type?; end
 
   # Custom destructuring method. This is used to normalize the branches
@@ -2132,18 +2258,18 @@ class RuboCop::AST::KeywordSplatNode < ::RuboCop::AST::Node
   #
   # @return [Array<KeywordSplatNode>] the different parts of the `kwsplat`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#41
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:41
   def node_parts; end
 
   # Returns the operator for the `kwsplat` as a string.
   #
   # @return [String] the double splat operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:33
   def operator; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/keyword_splat_node.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/keyword_splat_node.rb:11
 RuboCop::AST::KeywordSplatNode::DOUBLE_SPLAT = T.let(T.unsafe(nil), String)
 
 # Used for modern support only:
@@ -2165,7 +2291,7 @@ RuboCop::AST::KeywordSplatNode::DOUBLE_SPLAT = T.let(T.unsafe(nil), String)
 # The main RuboCop runs in legacy mode; this node is only used
 # if user `AST::Builder.modernize` or `AST::Builder.emit_lambda=true`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:23
 class RuboCop::AST::LambdaNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::RestArguments
@@ -2174,47 +2300,39 @@ class RuboCop::AST::LambdaNode < ::RuboCop::AST::Node
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:43
   def assignment_method?; end
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#38
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:38
   def attribute_accessor?; end
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:28
   def lambda?; end
 
   # For similarity with legacy mode
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:33
   def lambda_literal?; end
 
   # For similarity with legacy mode
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#53
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:53
   def method_name; end
 
   # For similarity with legacy mode
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:48
   def receiver; end
 
   private
 
   # For similarity with legacy mode
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/lambda_node.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/lambda_node.rb:60
   def first_argument_index; end
 end
 
@@ -2222,11 +2340,11 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:8
 class RuboCop::AST::MasgnNode < ::RuboCop::AST::Node
   # @return [Array<Node>] the assignment nodes of the multiple assignment
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:16
   def assignments; end
 
   # The RHS (right hand side) of the multiple assignment. This returns
@@ -2238,29 +2356,20 @@ class RuboCop::AST::MasgnNode < ::RuboCop::AST::Node
   #
   # @return [Node] the right hand side of a multiple assignment.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#39
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:39
   def expression; end
 
   # @return [MlhsNode] the `mlhs` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:10
   def lhs; end
 
   # @return [Array<Symbol>] names of all the variables being assigned
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:21
   def names; end
 
-  # The RHS (right hand side) of the multiple assignment. This returns
-  # the nodes as parsed: either a single node if the RHS has a single value,
-  # or an `array` node containing multiple nodes.
-  #
-  # NOTE: Due to how parsing works, `expression` will return the same for
-  # `a, b = x, y` and `a, b = [x, y]`.
-  #
-  # @return [Node] the right hand side of a multiple assignment.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#42
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:42
   def rhs; end
 
   # In contrast to `expression`, `values` always returns a Ruby array
@@ -2272,14 +2381,12 @@ class RuboCop::AST::MasgnNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] individual values being assigned on the RHS of the multiple assignment
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:52
   def values; end
 
   private
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/masgn_node.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/masgn_node.rb:58
   def multiple_rhs?; end
 end
 
@@ -2287,7 +2394,7 @@ end
 # `send`, `csend`, `super`, `zsuper`, `yield`, `defined?`,
 # and (modern only): `index`, `indexasgn`, `lambda`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:8
 module RuboCop::AST::MethodDispatchNode
   include ::RuboCop::AST::MethodIdentifierPredicates
   extend ::RuboCop::AST::NodePattern::Macros
@@ -2296,37 +2403,33 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the dispatched method is an access modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#64
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:64
   def access_modifier?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#283
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:283
   def adjacent_def_modifier?(param0 = T.unsafe(nil)); end
 
   # Checks whether this node is an arithmetic operation
   #
   # @return [Boolean] whether the dispatched method is an arithmetic
-  #   operation
+  #                   operation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#186
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:186
   def arithmetic_operation?; end
 
-  # Checks whether the dispatched method is a setter method.
-  #
-  # @return [Boolean] whether the dispatched method is a setter
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#121
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:121
   def assignment?; end
 
   # Checks whether the dispatched method is a bare access modifier that
   # affects all methods defined after the macro.
   #
   # @return [Boolean] whether the dispatched method is a bare
-  #   access modifier
+  #                   access modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#73
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:73
   def bare_access_modifier?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#288
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:288
   def bare_access_modifier_declaration?(param0 = T.unsafe(nil)); end
 
   # Checks whether this is a binary operation.
@@ -2334,33 +2437,34 @@ module RuboCop::AST::MethodDispatchNode
   # @example
   #
   #   foo + bar
+  #
   # @return [Boolean] whether this method is a binary operation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#258
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:258
   def binary_operation?; end
 
   # Whether this method dispatch has an explicit block.
   #
   # @return [Boolean] whether the dispatched method has a block
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#178
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:178
   def block_literal?; end
 
   # The `block`, `numblock`, or `itblock` node associated with this method dispatch, if any.
   #
   # @return [BlockNode, nil] the `block`, `numblock`, or `itblock` node associated with this
-  #   method call or `nil`
+  #                          method call or `nil`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#46
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:46
   def block_node; end
 
   # Checks whether the name of the dispatched method matches the argument
   # and has an implicit receiver.
   #
-  # @param name [Symbol, String] the method name to check for
+  # @param [Symbol, String] name the method name to check for
   # @return [Boolean] whether the method name matches the argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:100
   def command?(name); end
 
   # Checks whether this is a command call: one that has arguments and no
@@ -2371,40 +2475,40 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this is a command call
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#111
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:111
   def command_call?; end
 
   # Checks whether the *explicit* receiver of this method dispatch is a
   # `const` node.
   #
   # @return [Boolean] whether the receiver of this method dispatch
-  #   is a `const` node
+  #                   is a `const` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#163
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:163
   def const_receiver?; end
 
   # Checks if this node is part of a chain of `def` or `defs` modifiers.
   #
-  # or `nil` if it isn't a def modifier
-  #
   # @example
   #
   #   private def foo; end
-  # @return [Node | nil] returns the `def|defs` node this is a modifier for,
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#210
+  # @return [Node | nil] returns the `def|defs` node this is a modifier for,
+  # or `nil` if it isn't a def modifier
+  #
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:210
   def def_modifier(node = T.unsafe(nil)); end
 
   # Checks if this node is part of a chain of `def` or `defs` modifiers.
   #
-  # See also `def_modifier` that returns the node or `nil`
-  #
   # @example
   #
   #   private def foo; end
-  # @return [Boolean] whether the `def|defs` node is a modifier or not.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#198
+  # @return whether the `def|defs` node is a modifier or not.
+  # See also `def_modifier` that returns the node or `nil`
+  #
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:198
   def def_modifier?(node = T.unsafe(nil)); end
 
   # Checks whether the dispatched method uses a dot to connect the
@@ -2415,7 +2519,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#130
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:130
   def dot?; end
 
   # Checks whether the dispatched method uses a double colon to connect the
@@ -2423,7 +2527,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#138
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:138
   def double_colon?; end
 
   # Checks whether the method dispatch is the implicit form of `#call`,
@@ -2431,10 +2535,10 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method is the implicit form of `#call`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#171
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:171
   def implicit_call?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#267
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:267
   def in_macro_scope?(param0 = T.unsafe(nil)); end
 
   # Checks whether this is a lambda. Some versions of parser parses
@@ -2442,7 +2546,7 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether this method is a lambda
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#223
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:223
   def lambda?; end
 
   # Checks whether this is a lambda literal (stabby lambda.)
@@ -2450,9 +2554,10 @@ module RuboCop::AST::MethodDispatchNode
   # @example
   #
   #   -> (foo) { bar }
+  #
   # @return [Boolean] whether this method is a lambda literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#234
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:234
   def lambda_literal?; end
 
   # Checks whether the dispatched method is a macro method. A macro method
@@ -2460,35 +2565,36 @@ module RuboCop::AST::MethodDispatchNode
   # has an implicit receiver.
   #
   # @note This does not include DSLs that use nested blocks, like RSpec
+  #
   # @return [Boolean] whether the dispatched method is a macro method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#57
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:57
   def macro?; end
 
   # The name of the dispatched method as a symbol.
   #
   # @return [Symbol] the name of the dispatched method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:27
   def method_name; end
 
   # Checks whether the dispatched method is a non-bare access modifier that
   # affects only the method it receives.
   #
   # @return [Boolean] whether the dispatched method is a non-bare
-  #   access modifier
+  #                   access modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:82
   def non_bare_access_modifier?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#293
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:293
   def non_bare_access_modifier_declaration?(param0 = T.unsafe(nil)); end
 
   # The receiving node of the method dispatch.
   #
   # @return [Node, nil] the receiver of the dispatched method or `nil`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:20
   def receiver; end
 
   # Checks whether the dispatched method uses a safe navigation operator to
@@ -2496,14 +2602,14 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the method was called with a connecting dot
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#146
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:146
   def safe_navigation?; end
 
   # The source range for the method name or keyword that dispatches this call.
   #
   # @return [Parser::Source::Range] the source range for the method name or keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:34
   def selector; end
 
   # Checks whether the *explicit* receiver of this method dispatch is
@@ -2511,23 +2617,23 @@ module RuboCop::AST::MethodDispatchNode
   #
   # @return [Boolean] whether the receiver of this method dispatch is `self`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#154
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:154
   def self_receiver?; end
 
   # Checks whether the dispatched method is a setter method.
   #
   # @return [Boolean] whether the dispatched method is a setter
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#118
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:118
   def setter_method?; end
 
   # Checks whether the dispatched method is a bare `private` or `protected`
   # access modifier that affects all methods defined after the macro.
   #
   # @return [Boolean] whether the dispatched method is a bare
-  #   `private` or `protected` access modifier
+  #                    `private` or `protected` access modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#91
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:91
   def special_modifier?; end
 
   # Checks whether this is a unary operation.
@@ -2535,16 +2641,17 @@ module RuboCop::AST::MethodDispatchNode
   # @example
   #
   #   -foo
+  #
   # @return [Boolean] whether this method is a unary operation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#245
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:245
   def unary_operation?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:12
 RuboCop::AST::MethodDispatchNode::ARITHMETIC_OPERATORS = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_dispatch_node.rb#14
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_dispatch_node.rb:14
 RuboCop::AST::MethodDispatchNode::SPECIAL_MODIFIERS = T.let(T.unsafe(nil), Array)
 
 # Common predicates for nodes that reference method identifiers:
@@ -2552,20 +2659,20 @@ RuboCop::AST::MethodDispatchNode::SPECIAL_MODIFIERS = T.let(T.unsafe(nil), Array
 #
 # @note this mixin expects `#method_name` and `#receiver` to be implemented
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:9
 module RuboCop::AST::MethodIdentifierPredicates
   # Checks whether the method is an assignment method.
   #
   # @return [Boolean] whether the method is an assignment
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#142
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:142
   def assignment_method?; end
 
   # Checks whether the method is a bang method.
   #
   # @return [Boolean] whether the method is a bang method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#171
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:171
   def bang_method?; end
 
   # Checks whether the method is a camel case method,
@@ -2573,164 +2680,164 @@ module RuboCop::AST::MethodIdentifierPredicates
   #
   # @return [Boolean] whether the method is a camel case method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#179
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:179
   def camel_case_method?; end
 
   # Checks whether the method is a comparison method.
   #
   # @return [Boolean] whether the method is a comparison
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#135
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:135
   def comparison_method?; end
 
   # Checks whether the *explicit* receiver of node is a `const` node.
   #
   # @return [Boolean] whether the receiver of this node is a `const` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#193
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:193
   def const_receiver?; end
 
   # Checks whether the method is an Enumerable method.
   #
   # @return [Boolean] whether the method is an Enumerable method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#157
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:157
   def enumerable_method?; end
 
   # Checks whether the method is an enumerator method.
   #
   # @return [Boolean] whether the method is an enumerator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#149
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:149
   def enumerator_method?; end
 
   # Checks whether the method name matches the argument.
   #
-  # @param name [Symbol, String] the method name to check for
+  # @param [Symbol, String] name the method name to check for
   # @return [Boolean] whether the method name matches the argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:79
   def method?(name); end
 
   # Checks whether this is a negation method, i.e. `!` or keyword `not`.
   #
   # @return [Boolean] whether this method is a negation method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#200
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:200
   def negation_method?; end
 
   # Checks whether the method is a nonmutating Array method.
   #
   # @return [Boolean] whether the method is a nonmutating Array method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#114
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:114
   def nonmutating_array_method?; end
 
   # Checks whether the method is a nonmutating binary operator method.
   #
   # @return [Boolean] whether the method is a nonmutating binary operator method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#93
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:93
   def nonmutating_binary_operator_method?; end
 
   # Checks whether the method is a nonmutating Hash method.
   #
   # @return [Boolean] whether the method is a nonmutating Hash method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#121
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:121
   def nonmutating_hash_method?; end
 
   # Checks whether the method is a nonmutating operator method.
   #
   # @return [Boolean] whether the method is a nonmutating operator method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#107
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:107
   def nonmutating_operator_method?; end
 
   # Checks whether the method is a nonmutating String method.
   #
   # @return [Boolean] whether the method is a nonmutating String method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#128
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:128
   def nonmutating_string_method?; end
 
   # Checks whether the method is a nonmutating unary operator method.
   #
   # @return [Boolean] whether the method is a nonmutating unary operator method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:100
   def nonmutating_unary_operator_method?; end
 
   # Checks whether the method is an operator method.
   #
   # @return [Boolean] whether the method is an operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#86
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:86
   def operator_method?; end
 
   # Checks whether the method is a predicate method.
   #
   # @return [Boolean] whether the method is a predicate method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#164
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:164
   def predicate_method?; end
 
   # Checks whether this is a prefix bang method, e.g. `!foo`.
   #
   # @return [Boolean] whether this method is a prefix bang
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#214
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:214
   def prefix_bang?; end
 
   # Checks whether this is a prefix not method, e.g. `not foo`.
   #
   # @return [Boolean] whether this method is a prefix not
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#207
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:207
   def prefix_not?; end
 
   # Checks whether the *explicit* receiver of this node is `self`.
   #
   # @return [Boolean] whether the receiver of this node is `self`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#186
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:186
   def self_receiver?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#16
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:16
 RuboCop::AST::MethodIdentifierPredicates::ENUMERABLE_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:10
 RuboCop::AST::MethodIdentifierPredicates::ENUMERATOR_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#32
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:32
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_ARRAY_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#24
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:24
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_BINARY_OPERATOR_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#48
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:48
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_HASH_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#28
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:28
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_OPERATOR_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#59
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:59
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_STRING_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#26
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:26
 RuboCop::AST::MethodIdentifierPredicates::NONMUTATING_UNARY_OPERATOR_METHODS = T.let(T.unsafe(nil), Set)
 
 # http://phrogz.net/programmingruby/language.html#table_18.4
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/method_identifier_predicates.rb#20
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/method_identifier_predicates.rb:20
 RuboCop::AST::MethodIdentifierPredicates::OPERATOR_METHODS = T.let(T.unsafe(nil), Set)
 
 # A node extension for `mlhs` nodes.
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mlhs_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mlhs_node.rb:8
 class RuboCop::AST::MlhsNode < ::RuboCop::AST::Node
   # Returns all the assignment nodes on the left hand side (LHS) of a multiple assignment.
   # These are generally assignment nodes (`lvasgn`, `ivasgn`, `cvasgn`, `gvasgn`, `casgn`)
@@ -2739,21 +2846,21 @@ class RuboCop::AST::MlhsNode < ::RuboCop::AST::Node
   #
   # @return [Array<Node>] the assignment nodes of the multiple assignment LHS
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mlhs_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mlhs_node.rb:15
   def assignments; end
 end
 
 # Common functionality for nodes that can be used as modifiers:
 # `if`, `while`, `until`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/modifier_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/modifier_node.rb:7
 module RuboCop::AST::ModifierNode
   # Checks whether the node is in a modifier form, i.e. a condition
   # trailing behind an expression.
   #
   # @return [Boolean] whether the node is a modifier
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/modifier_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/modifier_node.rb:12
   def modifier_form?; end
 end
 
@@ -2761,20 +2868,20 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `module` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/module_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/module_node.rb:8
 class RuboCop::AST::ModuleNode < ::RuboCop::AST::Node
   # The body of this `module` node.
   #
   # @return [Node, nil] the body of the module
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/module_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/module_node.rb:19
   def body; end
 
   # The identifier for this `module` node.
   #
   # @return [Node] the identifier of the module
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/module_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/module_node.rb:12
   def identifier; end
 end
 
@@ -2782,7 +2889,7 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `next` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/next_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/next_node.rb:8
 class RuboCop::AST::NextNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::WrappedArguments
@@ -2804,28 +2911,27 @@ end
 #   # Find the first lvar node under the receiver node.
 #   lvar_node = node.each_descendant.find(&:lvar_type?)
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#21
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:21
 class RuboCop::AST::Node < ::Parser::AST::Node
   include ::RuboCop::AST::Sexp
   include ::RuboCop::AST::Descendence
   extend ::RuboCop::AST::NodePattern::Macros
 
-  # @return [Node] a new instance of Node
   # @see https://www.rubydoc.info/gems/ast/AST/Node:initialize
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#161
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:161
   def initialize(type, children = T.unsafe(nil), properties = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def __ENCODING___type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def __FILE___type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def __LINE___type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def alias_type?; end
 
   # Returns an array of ancestor nodes.
@@ -2833,250 +2939,218 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   #
   # @return [Array<Node>] an array of ancestor nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#333
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:333
   def ancestors; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def and_asgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def and_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#586
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:586
   def any_block_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#566
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:566
   def any_def_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#590
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:590
   def any_match_pattern_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#594
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:594
   def any_str_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#598
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:598
   def any_sym_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def arg_expr_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def arg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def args_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#560
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:560
   def argument?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#570
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:570
   def argument_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def array_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def array_pattern_with_tail_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def array_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#490
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:490
   def assignment?; end
 
-  # Some cops treat the shovel operator as a kind of assignment.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#440
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:440
   def assignment_or_similar?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def back_ref_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#494
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:494
   def basic_conditional?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#448
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:448
   def basic_literal?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def begin_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def block_pass_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def block_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def blockarg_expr_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def blockarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def blocknilarg_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#574
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:574
   def boolean_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def break_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#530
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:530
   def call_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def case_match_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def case_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def casgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def cbase_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#534
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:534
   def chained?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#646
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:646
   def class_constructor?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#664
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:664
   def class_definition?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def class_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#230
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:230
   def complete!; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#235
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:235
   def complete?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def complex_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#498
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:498
   def conditional?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#379
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:379
   def const_name; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def const_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def const_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def csend_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def cvar_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def cvasgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def def_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#399
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:399
   def defined_module; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#404
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:404
   def defined_module_name; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def defined_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def defs_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def dstr_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def dsym_type?; end
 
   # Calls the given block for each ancestor node from parent to root.
   # If no block is given, an `Enumerator` is returned.
   #
   # @overload each_ancestor
-  # @overload each_ancestor
-  # @overload each_ancestor
+  #   Yield all nodes.
+  # @overload each_ancestor(type)
+  #   Yield only nodes matching the type.
+  #   @param [Symbol] type a node type
+  # @overload each_ancestor(type_a, type_b, ...)
+  #   Yield only nodes matching any of the types.
+  #   @param [Symbol] type_a a node type
+  #   @param [Symbol] type_b a node type
+  # @yieldparam [Node] node each ancestor node
   # @return [self] if a block is given
   # @return [Enumerator] if no block is given
-  # @yieldparam node [Node] each ancestor node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#321
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:321
   def each_ancestor(*types, &block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def eflipflop_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def empty_else_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#434
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:434
   def empty_source?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def ensure_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#482
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:482
   def equals_asgn?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def erange_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def false_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#456
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:456
   def falsey_literal?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def find_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#347
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:347
   def first_line; end
 
   # Returns the receiver at the base of this node's call chain, e.g. the
@@ -3086,251 +3160,232 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   #
   # @return [Node, nil] the node at the base of this call chain
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#544
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:544
   def first_part_of_call_chain; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def float_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def for_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def forward_arg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def forward_args_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def forwarded_args_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def forwarded_kwrestarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def forwarded_restarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#643
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:643
   def global_const?(param0 = T.unsafe(nil), param1); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#602
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:602
   def guard_clause?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def gvar_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def gvasgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def hash_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def hash_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def ident_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def if_guard_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def if_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def iflipflop_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#464
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:464
   def immutable_literal?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def in_match_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def in_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def index_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def indexasgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def int_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def irange_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def itarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def itblock_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def ivar_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def ivasgn_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#511
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:511
   def keyword?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwargs_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwbegin_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwnilarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwoptarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwrestarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def kwsplat_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#637
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:637
   def lambda?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#640
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:640
   def lambda_or_proc?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def lambda_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#351
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:351
   def last_line; end
 
   # Use is discouraged, this is a potentially slow method and can lead
   # to even slower algorithms
-  #
   # @return [Node, nil] the left (aka previous) sibling
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#273
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:273
   def left_sibling; end
 
   # Use is discouraged, this is a potentially slow method and can lead
   # to even slower algorithms
-  #
   # @return [Array<Node>] the left (aka previous) siblings
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#283
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:283
   def left_siblings; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#355
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:355
   def line_count; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#444
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:444
   def literal?; end
 
   # Shortcut to safely check if a location is present
-  #
   # @return [Boolean]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#610
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:610
   def loc?(which_loc); end
 
   # Shortcut to safely test a particular location, even if
   # this location does not exist or is `nil`
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#618
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:618
   def loc_is?(which_loc, str); end
 
   # NOTE: `loop { }` is a normal method call and thus not a loop keyword.
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#507
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:507
   def loop_keyword?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def lvar_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def lvasgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def masgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_alt_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_as_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_current_line_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#625
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:625
   def match_guard_clause?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_nil_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_pattern_p_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_pattern_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_rest_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_var_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_with_lvasgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def match_with_trailing_comma_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def mlhs_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#671
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:671
   def module_definition?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def module_type?; end
 
   # Predicates
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#426
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:426
   def multiline?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#460
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:460
   def mutable_literal?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#809
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:809
   def new_class_or_module_block?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def next_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def nil_type?; end
 
   # Common destructuring method. This can be used to normalize
@@ -3340,98 +3395,90 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   #
   # @return [Array<Node>] the different parts of the node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#304
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:304
   def node_parts; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#361
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:361
   def nonempty_line_count; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def not_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def nth_ref_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def numargs_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def numblock_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#578
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:578
   def numeric_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def objc_kwarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def objc_restarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def objc_varargs_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def op_asgn_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#522
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:522
   def operator_keyword?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def optarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def or_asgn_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def or_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def pair_type?; end
 
   # Returns the parent node, or `nil` if the receiver is a root node.
   #
   # @return [Node, nil] the parent node or `nil`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#212
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:212
   def parent; end
 
   # @return [Boolean]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#221
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:221
   def parent?; end
 
   # Searching the AST
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#410
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:410
   def parent_module_name; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#526
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:526
   def parenthesized_call?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def pin_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#502
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:502
   def post_condition_loop?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def postexe_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def preexe_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#630
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:630
   def proc?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def procarg0_type?; end
 
   # Some expressions are evaluated for their value, some for their side
@@ -3442,105 +3489,89 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   # expressions which are equivalent in value.
   # So, is evaluation of this node free of side effects?
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#714
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:714
   def pure?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#582
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:582
   def range_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def rational_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#372
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:372
   def receiver(param0 = T.unsafe(nil)); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#144
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:144
   def recursive_basic_literal?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#144
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:144
   def recursive_literal?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def redo_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#478
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:478
   def reference?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def regexp_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def regopt_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def resbody_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def rescue_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def restarg_expr_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def restarg_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def retry_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def return_type?; end
 
   # Use is discouraged, this is a potentially slow method and can lead
   # to even slower algorithms
-  #
   # @return [Node, nil] the right (aka next) sibling
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#264
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:264
   def right_sibling; end
 
   # Use is discouraged, this is a potentially slow method and can lead
   # to even slower algorithms
-  #
   # @return [Array<Node>] the right (aka next) siblings
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#292
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:292
   def right_siblings; end
 
   # @return [Boolean]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#226
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:226
   def root?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def sclass_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def self_type?; end
 
   # Most nodes are of 'send' type, so this method is defined
   # separately to make this check as fast as possible.
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#205
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:205
   def send_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def shadowarg_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#486
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:486
   def shorthand_asgn?; end
 
   # Returns the index of the receiver node in its siblings. (Sibling index
@@ -3549,88 +3580,75 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   #
   # @return [Integer, nil] the index of the receiver node in its siblings
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#257
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:257
   def sibling_index; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#430
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:430
   def single_line?; end
 
   # NOTE: Some rare nodes may have no source, like `s(:args)` in `foo {}`
-  #
   # @return [String, nil]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#339
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:339
   def source; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#365
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:365
   def source_length; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#343
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:343
   def source_range; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#518
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:518
   def special_keyword?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def splat_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#377
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:377
   def str_content(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def str_type?; end
 
-  # @deprecated Use `:class_constructor?`
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#659
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:659
   def struct_constructor?(param0 = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def super_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def sym_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def true_type?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#452
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:452
   def truthy_literal?; end
 
   # Determine if the node is one of several node types in a single query
   # Allows specific single node types, as well as "grouped" types
   # (e.g. `:boolean` for `:true` or `:false`)
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#180
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:180
   def type?(*types); end
 
   # Non-splatting variant of `type?`, used by the traversal hot paths to
   # avoid allocating an array per visited node.
-  #
   # @api private
-  # @return [Boolean]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#187
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:187
   def type_in?(types); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def undef_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def unless_guard_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def until_post_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def until_type?; end
 
   # Override `AST::Node#updated` so that `AST::Processor` does not try to
@@ -3639,7 +3657,7 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   # identical subtrees. Rather, the entire AST must be copied any time any
   # part of it is changed.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#246
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:246
   def updated(type = T.unsafe(nil), children = T.unsafe(nil), properties = T.unsafe(nil)); end
 
   # Some expressions are evaluated for their value, some for their side
@@ -3650,191 +3668,178 @@ class RuboCop::AST::Node < ::Parser::AST::Node
   # So, does the return value of this node matter? If we changed it to
   # `(...; nil)`, might that affect anything?
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#684
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:684
   def value_used?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#474
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:474
   def variable?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def when_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def while_post_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def while_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def xstr_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def yield_type?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#196
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:196
   def zsuper_type?; end
 
   protected
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#216
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:216
   def parent=(node); end
 
   private
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#748
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:748
   def begin_value_used?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#759
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:759
   def case_if_value_used?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#390
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:390
   def defined_module0(param0 = T.unsafe(nil)); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#753
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:753
   def for_value_used?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#795
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:795
   def parent_module_name_for_block(ancestor); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#783
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:783
   def parent_module_name_for_sclass(sclass_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#770
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:770
   def parent_module_name_part(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#732
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:732
   def visit_ancestors(types); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node.rb#765
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:765
   def while_until_value_used?; end
 
   class << self
     private
 
-    # source://rubocop-ast//lib/rubocop/ast/node.rb#140
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:140
     def def_recursive_literal_predicate(kind); end
   end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#55
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:55
 RuboCop::AST::Node::ASSIGNMENTS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#58
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:58
 RuboCop::AST::Node::BASIC_CONDITIONALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#42
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:42
 RuboCop::AST::Node::BASIC_LITERALS = T.let(T.unsafe(nil), Set)
 
+# @api private
 # <=> isn't included here, because it doesn't return a boolean.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node.rb#28
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:28
 RuboCop::AST::Node::COMPARISON_OPERATORS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#39
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:39
 RuboCop::AST::Node::COMPOSITE_LITERALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#60
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:60
 RuboCop::AST::Node::CONDITIONALS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node.rb#91
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:91
 RuboCop::AST::Node::EMPTY_CHILDREN = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node.rb#92
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:92
 RuboCop::AST::Node::EMPTY_PROPERTIES = T.let(T.unsafe(nil), Hash)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#50
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:50
 RuboCop::AST::Node::EQUALS_ASSIGNMENTS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#35
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:35
 RuboCop::AST::Node::FALSEY_LITERALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#96
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:96
 RuboCop::AST::Node::GROUP_FOR_TYPE = T.let(T.unsafe(nil), Hash)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#47
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:47
 RuboCop::AST::Node::IMMUTABLE_LITERALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#70
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:70
 RuboCop::AST::Node::KEYWORDS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#37
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:37
 RuboCop::AST::Node::LITERALS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node.rb#87
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:87
 RuboCop::AST::Node::LITERAL_RECURSIVE_METHODS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node.rb#88
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:88
 RuboCop::AST::Node::LITERAL_RECURSIVE_TYPES = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#64
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:64
 RuboCop::AST::Node::LOOP_TYPES = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#44
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:44
 RuboCop::AST::Node::MUTABLE_LITERALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#76
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:76
 RuboCop::AST::Node::OPERATOR_KEYWORDS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#62
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:62
 RuboCop::AST::Node::POST_CONDITION_LOOP_TYPES = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#68
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:68
 RuboCop::AST::Node::REFERENCES = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#53
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:53
 RuboCop::AST::Node::SHORTHAND_ASSIGNMENTS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#78
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:78
 RuboCop::AST::Node::SPECIAL_KEYWORDS = T.let(T.unsafe(nil), Set)
 
 # The node types which could have a source matching `SPECIAL_KEYWORDS`:
@@ -3843,17 +3848,17 @@ RuboCop::AST::Node::SPECIAL_KEYWORDS = T.let(T.unsafe(nil), Set)
 # `str` and `sym` also cover word/symbol array elements, string parts
 # and hash labels spelling out one of these keywords.
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#84
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:84
 RuboCop::AST::Node::SPECIAL_KEYWORD_TYPES = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#31
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:31
 RuboCop::AST::Node::TRUTHY_LITERALS = T.let(T.unsafe(nil), Set)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node.rb#66
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node.rb:66
 RuboCop::AST::Node::VARIABLES = T.let(T.unsafe(nil), Set)
 
 # What the children of the nodes of one type are: how many there are, and
@@ -3874,136 +3879,91 @@ RuboCop::AST::Node::VARIABLES = T.let(T.unsafe(nil), Set)
 #
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_layout.rb#22
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:22
 class RuboCop::AST::NodeLayout
-  # @api private
-  # @return [NodeLayout] a new instance of NodeLayout
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#111
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:111
   def initialize(description); end
 
-  # @api private
   # @return [Range] how many children a node can have
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#109
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:109
   def arity; end
 
-  # @api private
   # @return [Boolean] whether a node can have these children
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#127
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:127
   def fit?(children, layout = T.unsafe(nil)); end
 
-  # @api private
   # @return [Array<Symbol, Class>] what the child at the index can be
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#117
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:117
   def kinds(index); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#139
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:139
   def parse(word); end
 
   class << self
-    # @api private
     # @return [Symbol, Class] `:node`, or the class of a child that is a value
     #
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#103
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:103
     def kind(child); end
 
-    # @api private
     # @return [NodeLayout, nil] the layout of the nodes of the given type
     #
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#98
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:98
     def of(type); end
   end
 end
 
 # One child, or a run of children, of the same kinds.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
 class RuboCop::AST::NodeLayout::Child < ::Struct
-  # Returns the value of attribute kinds
-  #
-  # @return [Object] the current value of kinds
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def kinds; end
 
-  # Sets the attribute kinds
-  #
-  # @param value [Object] the value to set the attribute kinds to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def kinds=(_); end
 
-  # Returns the value of attribute least
-  #
-  # @return [Object] the current value of least
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def least; end
 
-  # Sets the attribute least
-  #
-  # @param value [Object] the value to set the attribute least to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def least=(_); end
 
-  # Returns the value of attribute most
-  #
-  # @return [Object] the current value of most
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def most; end
 
-  # Sets the attribute most
-  #
-  # @param value [Object] the value to set the attribute most to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
   def most=(_); end
 
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
     def [](*_arg0); end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
     def inspect; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
     def keyword_init?; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
     def members; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_layout.rb#24
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:24
     def new(*_arg0); end
   end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_layout.rb#26
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:26
 RuboCop::AST::NodeLayout::DESCRIPTIONS = T.let(T.unsafe(nil), Hash)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_layout.rb#148
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:148
 RuboCop::AST::NodeLayout::LAYOUTS = T.let(T.unsafe(nil), Hash)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_layout.rb#93
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_layout.rb:93
 RuboCop::AST::NodeLayout::WORD = T.let(T.unsafe(nil), Regexp)
 
 # This class performs a pattern-matching operation on an AST node.
@@ -4025,102 +3985,86 @@ RuboCop::AST::NodeLayout::WORD = T.let(T.unsafe(nil), Regexp)
 # - With no block, but multiple captures: captures are returned as an array.
 # - With no block and no captures: #match returns `true`.
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#5
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:5
 class RuboCop::AST::NodePattern
   include ::RuboCop::AST::NodePattern::MethodDefiner
   extend ::RuboCop::SimpleForwardable
 
-  # @return [NodePattern] a new instance of NodePattern
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#134
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:134
   def initialize(str, compiler: T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#147
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:147
   def ==(other); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#164
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:164
   def as_json(_options = T.unsafe(nil)); end
 
-  # Returns the value of attribute ast.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#125
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:125
   def ast; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#132
-  def captures(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:132
+  def captures(*, **, &); end
 
   # The location to attribute methods defined from this pattern to, when
   # it can't be determined from the call stack (e.g. for lazily compiled
   # patterns). Used by `MethodDefiner`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#130
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:130
   def definition_location; end
 
   # The location to attribute methods defined from this pattern to, when
   # it can't be determined from the call stack (e.g. for lazily compiled
   # patterns). Used by `MethodDefiner`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#130
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:130
   def definition_location=(_arg0); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#168
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:168
   def encode_with(coder); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#150
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:150
   def eql?(other); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#176
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:176
   def freeze; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#172
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:172
   def init_with(coder); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#160
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:160
   def marshal_dump; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#156
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:156
   def marshal_load(pattern); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#142
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:142
   def match(*args, **rest, &block); end
 
-  # Returns the value of attribute match_code.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#125
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:125
   def match_code; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#132
-  def named_parameters(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:132
+  def named_parameters(*, **, &); end
 
-  # Returns the value of attribute pattern.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#125
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:125
   def pattern; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#132
-  def positional_parameters(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:132
+  def positional_parameters(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#152
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:152
   def to_s; end
 
   class << self
     # Yields its argument and any descendants, depth-first.
     #
-    # @yield [element]
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#111
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:111
     def descend(element, &block); end
 
-    # Returns the value of attribute lazy_compilation.
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#37
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:37
     def lazy_compilation; end
 
-    # Sets the attribute lazy_compilation
-    #
-    # @param value the value to set the attribute lazy_compilation to.
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#37
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:37
     def lazy_compilation=(_arg0); end
   end
 end
@@ -4130,40 +4074,38 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:10
 class RuboCop::AST::NodePattern::Builder
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#17
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:17
   def emit_atom(type, value); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:29
   def emit_call(type, selector, args = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:11
   def emit_capture(capture_token, node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:25
   def emit_list(type, _begin, children, _end); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#41
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:41
   def emit_subsequence(node_list); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:21
   def emit_unary_op(type, _operator = T.unsafe(nil), *children); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:34
   def emit_union(begin_t, pattern_lists, end_t); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#53
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:53
   def n(type, *args); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#49
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:49
   def optimizable_as_set?(children); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/builder.rb#57
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/builder.rb:57
   def union_children(pattern_lists); end
 end
 
@@ -4182,45 +4124,45 @@ end
 #
 # A pattern that has none of these is not necessarily right.
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#20
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:20
 class RuboCop::AST::NodePattern::Checker
   # @param pattern [String]
-  # @raise [NodePattern::Invalid] if the pattern can't be parsed
   # @return [Array<Problem>]
+  # @raise [NodePattern::Invalid] if the pattern can't be parsed
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:40
   def check(pattern); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#89
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:89
   def check_alternatives(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#72
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:72
   def check_predicate(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#68
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:68
   def check_sequence(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#64
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:64
   def check_type(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#83
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:83
   def node_classes; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:60
   def problem(node, message); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:79
   def receivers; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:48
   def visit(node); end
 
   class << self
     # @return [Boolean] whether a pattern can have this node type in it
     #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#33
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:33
     def type?(type); end
   end
 end
@@ -4228,55 +4170,37 @@ end
 # What is wrong, and the node of the pattern that it is about. The
 # range is relative to the pattern.
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
 class RuboCop::AST::NodePattern::Checker::Problem < ::Struct
-  # Returns the value of attribute message
-  #
-  # @return [Object] the current value of message
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
   def message; end
 
-  # Sets the attribute message
-  #
-  # @param value [Object] the value to set the attribute message to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
   def message=(_); end
 
-  # Returns the value of attribute node
-  #
-  # @return [Object] the current value of node
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
   def node; end
 
-  # Sets the attribute node
-  #
-  # @param value [Object] the value to set the attribute node to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
   def node=(_); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:24
   def range; end
 
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
     def [](*_arg0); end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
     def inspect; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
     def keyword_init?; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
     def members; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#23
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:23
     def new(*_arg0); end
   end
 end
@@ -4286,148 +4210,111 @@ end
 #
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:11
 class RuboCop::AST::NodePattern::Checker::SequenceCheck
-  # @api private
-  # @return [SequenceCheck] a new instance of SequenceCheck
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:21
   def initialize(node); end
 
-  # @api private
   # @return [Array<(NodePattern::Node, String)>] what is wrong, and with which node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:19
   def problems; end
 
   private
 
-  # @api private
   # @return [Range] how many children the terms match
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#71
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:71
   def arity; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#80
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:80
   def arity_problem(type, wanted); end
 
-  # @api private
   # @return [Array<Symbol>] the types that can have as many children as the terms match
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:60
   def check_arity(alternatives); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#97
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:97
   def check_children(types); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#85
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:85
   def count(range, noun = T.unsafe(nil)); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#130
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:130
   def describe(kind); end
 
-  # @api private
   # @return [Array<Array<Symbol>>, nil] the node types that each
   #   alternative of the head stands for, if the head is nothing but
   #   node types
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#42
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:42
   def head_types(head); end
 
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#120
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:120
   def kind?(term, kinds); end
 
-  # @api private
   # @return [Array<Symbol>] the types that a node type or a group stands for
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#54
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:54
   def members(type); end
 
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#49
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:49
   def node_type?(node); end
 
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#76
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:76
   def overlap?(range, other); end
 
-  # @api private
   # @return [Boolean] whether a term can match a child that is one of `kinds`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#111
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:111
   def possible?(term, kinds); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#35
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:35
   def problem(node, message); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#13
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:13
 RuboCop::AST::NodePattern::Checker::SequenceCheck::GROUPS = T.let(T.unsafe(nil), Hash)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker/sequence_check.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker/sequence_check.rb:12
 RuboCop::AST::NodePattern::Checker::SequenceCheck::LITERALS = T.let(T.unsafe(nil), Hash)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/checker.rb#29
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/checker.rb:29
 RuboCop::AST::NodePattern::Checker::VALUES = T.let(T.unsafe(nil), Array)
 
 # A NodePattern comment, simplified version of ::Parser::Source::Comment
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:7
 class RuboCop::AST::NodePattern::Comment
-  # @param range [Parser::Source::Range]
-  # @return [Comment] a new instance of Comment
+  # @param [Parser::Source::Range] range
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:14
   def initialize(range); end
 
   # Compares comments. Two comments are equal if they
   # correspond to the same source range.
   #
-  # @param other [Object]
+  # @param [Object] other
   # @return [Boolean]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:31
   def ==(other); end
 
   # @return [String] a human-readable representation of this comment
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#39
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:39
   def inspect; end
 
-  # Returns the value of attribute location.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:9
   def loc; end
 
-  # Returns the value of attribute location.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#8
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:8
   def location; end
 
   # @return [String]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/comment.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/comment.rb:20
   def text; end
 end
 
@@ -4437,79 +4324,69 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:11
 class RuboCop::AST::NodePattern::Compiler
   extend ::RuboCop::SimpleForwardable
 
-  # @return [Compiler] a new instance of Compiler
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:16
   def initialize; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#25
-  def bind(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:25
+  def bind(*, **, &); end
 
-  # Returns the value of attribute binding.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:14
   def binding; end
 
-  # Returns the value of attribute captures.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:14
   def captures; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:43
   def compile_as_atom(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:47
   def compile_as_node_pattern(node, **options); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:51
   def compile_sequence(sequence, var:); end
 
   # Enumerates `enum` while keeping track of state across
   # union branches (captures and unification).
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#39
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:39
   def each_union(enum, &block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:75
   def freeze; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:32
   def named_parameter(name); end
 
-  # Returns the value of attribute named_parameters.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:14
   def named_parameters; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#71
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:71
   def next_capture; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#55
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:55
   def parser; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:27
   def positional_parameter(number); end
 
-  # Returns the value of attribute positional_parameters.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:14
   def positional_parameters; end
 
   # Utilities
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#61
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:61
   def with_temp_variables(*names, &block); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:82
   def enforce_same_captures(enum); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler.rb#97
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler.rb:97
   def new_capture; end
 end
 
@@ -4519,307 +4396,224 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:12
 class RuboCop::AST::NodePattern::Compiler::AtomSubcompiler < ::RuboCop::AST::NodePattern::Compiler::Subcompiler
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:28
   def visit_const; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:32
   def visit_named_parameter; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:24
   def visit_number; end
 
   # Assumes other types are node patterns.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#46
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:46
   def visit_other_type; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#36
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:36
   def visit_positional_parameter; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:26
   def visit_regexp; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:40
   def visit_set; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:25
   def visit_string; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:21
   def visit_symbol; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/atom_subcompiler.rb:15
   def visit_unify; end
 end
 
 # Holds the list of bound variable names
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:8
 class RuboCop::AST::NodePattern::Compiler::Binding
-  # @return [Binding] a new instance of Binding
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:9
   def initialize; end
 
   # Yields the first time a given name is bound
   #
   # @return [String] bound variable name
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:16
   def bind(name); end
 
   # Returns currently bound variable names
-  #
   # @return [Array<String>] variable names that are currently bound
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:31
   def bound_variables; end
 
   # Yields for each branch of the given union, forbidding unification of
   # bindings which only appear in a subset of the union.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:37
   def union_bind(enum); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/binding.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/binding.rb:75
   def forbid(names); end
 end
 
 # Variant of the Compiler with tracing information for nodes
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:10
 class RuboCop::AST::NodePattern::Compiler::Debug < ::RuboCop::AST::NodePattern::Compiler
-  # @return [Debug] a new instance of Debug
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#117
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:117
   def initialize; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#130
-  def comments(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:130
+  def comments(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#122
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:122
   def named_parameters; end
 
-  # Returns the value of attribute node_ids.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:34
   def node_ids; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#126
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:126
   def parser; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#130
-  def tokens(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:130
+  def tokens(*, **, &); end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#37
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:37
 class RuboCop::AST::NodePattern::Compiler::Debug::Colorizer
-  # @api private
-  # @return [Colorizer] a new instance of Colorizer
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#97
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:97
   def initialize(pattern, compiler: T.unsafe(nil)); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#95
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:95
   def compiler; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#95
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:95
   def node_pattern; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#95
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:95
   def pattern; end
 
-  # @api private
   # @return [Node] the Ruby AST
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#104
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:104
   def test(ruby, trace: T.unsafe(nil)); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#112
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:112
   def ruby_ast(ruby); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#38
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:38
 RuboCop::AST::NodePattern::Compiler::Debug::Colorizer::COLOR_SCHEME = T.let(T.unsafe(nil), Hash)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#93
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:93
 RuboCop::AST::NodePattern::Compiler::Debug::Colorizer::Compiler = RuboCop::AST::NodePattern::Compiler::Debug
 
 # Result of a NodePattern run against a particular AST
 # Consider constructor is private
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
 class RuboCop::AST::NodePattern::Compiler::Debug::Colorizer::Result < ::Struct
-  # @api private
-  # @return [Hash] a map for {character_position => color}
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#57
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:57
   def color_map(color_scheme = T.unsafe(nil)); end
 
-  # @api private
-  # @return [String] a Rainbow colorized version of ruby
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#49
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:49
   def colorize(color_scheme = T.unsafe(nil)); end
 
-  # Returns the value of attribute colorizer
-  #
-  # @return [Object] the current value of colorizer
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def colorizer; end
 
-  # Sets the attribute colorizer
-  #
-  # @param value [Object] the value to set the attribute colorizer to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def colorizer=(_); end
 
-  # @api private
-  # @return [Hash] a map for {node => matched?}, depth-first
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#67
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:67
   def match_map; end
 
-  # @api private
-  # @return [Boolean] a value of `Trace#matched?` or `:not_visitable`
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:75
   def matched?(node); end
 
-  # Returns the value of attribute returned
-  #
-  # @return [Object] the current value of returned
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def returned; end
 
-  # Sets the attribute returned
-  #
-  # @param value [Object] the value to set the attribute returned to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def returned=(_); end
 
-  # Returns the value of attribute ruby_ast
-  #
-  # @return [Object] the current value of ruby_ast
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def ruby_ast; end
 
-  # Sets the attribute ruby_ast
-  #
-  # @param value [Object] the value to set the attribute ruby_ast to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def ruby_ast=(_); end
 
-  # Returns the value of attribute trace
-  #
-  # @return [Object] the current value of trace
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def trace; end
 
-  # Sets the attribute trace
-  #
-  # @param value [Object] the value to set the attribute trace to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
   def trace=(_); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#88
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:88
   def ast; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:82
   def color_map_for(node, color); end
 
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
     def [](*_arg0); end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
     def inspect; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
     def keyword_init?; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
     def members; end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:47
     def new(*_arg0); end
   end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#133
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:133
 module RuboCop::AST::NodePattern::Compiler::Debug::InstrumentationSubcompiler
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#134
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:134
   def do_compile; end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#144
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:144
   def node_id; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#140
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:140
   def tracer(kind); end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#150
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:150
 class RuboCop::AST::NodePattern::Compiler::Debug::NodePatternSubcompiler < ::RuboCop::AST::NodePattern::Compiler::NodePatternSubcompiler
   include ::RuboCop::AST::NodePattern::Compiler::Debug::InstrumentationSubcompiler
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#155
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:155
 class RuboCop::AST::NodePattern::Compiler::Debug::SequenceSubcompiler < ::RuboCop::AST::NodePattern::Compiler::SequenceSubcompiler
   include ::RuboCop::AST::NodePattern::Compiler::Debug::InstrumentationSubcompiler
 end
@@ -4827,24 +4621,20 @@ end
 # Compiled node pattern requires a named parameter `trace`,
 # which should be an instance of this class
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#13
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:13
 class RuboCop::AST::NodePattern::Compiler::Debug::Trace
-  # @return [Trace] a new instance of Trace
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:14
   def initialize; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:19
   def enter(node_id); end
 
   # return nil (not visited), false (not matched) or true (matched)
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:29
   def matched?(node_id); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/debug.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/debug.rb:24
   def success(node_id); end
 end
 
@@ -4855,89 +4645,83 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#13
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:13
 class RuboCop::AST::NodePattern::Compiler::NodePatternSubcompiler < ::RuboCop::AST::NodePattern::Compiler::Subcompiler
-  # @return [NodePatternSubcompiler] a new instance of NodePatternSubcompiler
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:16
   def initialize(compiler, var: T.unsafe(nil), access: T.unsafe(nil), seq_head: T.unsafe(nil)); end
 
-  # Returns the value of attribute access.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:14
   def access; end
 
-  # Returns the value of attribute seq_head.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#14
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:14
   def seq_head; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#118
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:118
   def access_element; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#122
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:122
   def access_node; end
 
   # @param [Array<Node>, nil]
   # @return [String, nil]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#112
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:112
   def compile_args(arg_list, first: T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#128
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:128
   def compile_guard_clause; end
 
   # Compiling helpers
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#106
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:106
   def compile_value_match(value); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#132
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:132
   def multiple_access(kind); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:30
   def visit_ascend; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:58
   def visit_capture; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:37
   def visit_descend; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#83
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:83
   def visit_function_call; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#73
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:73
   def visit_intersection; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:25
   def visit_negation; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#87
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:87
   def visit_node_type; end
 
   # Assumes other types are atoms.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#99
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:99
   def visit_other_type; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:79
   def visit_predicate; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#91
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:91
   def visit_sequence; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#49
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:49
   def visit_unify; end
 
   # Lists
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#64
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:64
   def visit_union; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb#45
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/node_pattern_subcompiler.rb:45
   def visit_wildcard; end
 end
 
@@ -4950,173 +4734,169 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#16
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:16
 class RuboCop::AST::NodePattern::Compiler::SequenceSubcompiler < ::RuboCop::AST::NodePattern::Compiler::Subcompiler
   # Calls `compile_sequence`; the actual `compile` method
   # will be used for the different terms of the sequence.
   # The only case of re-entrant call to `compile` is `visit_capture`
   #
-  # @return [SequenceSubcompiler] a new instance of SequenceSubcompiler
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:25
   def initialize(compiler, sequence:, var:); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:31
   def compile_sequence; end
 
   # @api private
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#255
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:255
   def in_sync; end
 
   protected
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#60
+  # Not meant to be called from outside
+  #
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:60
   def compile_terms(children = T.unsafe(nil), last_arity = T.unsafe(nil)); end
 
   # @api private
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#255
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:255
   def cur_index; end
 
   # yield `sync_code` iff not already in sync
   #
-  # @yield [code]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#76
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:76
   def sync; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:58
   def compile(node); end
 
   # Compilation helpers
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#193
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:193
   def compile_and_advance(term); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#156
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:156
   def compile_any_order_branches(matched_var); end
 
   # @return [Array<String>] Else code, and init code (if any)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#165
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:165
   def compile_any_order_else; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#208
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:208
   def compile_captured_repetition(child_code, child_captures); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#147
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:147
   def compile_case(when_branches, else_code); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#365
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:365
   def compile_child_nb_guard(arity_range); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#323
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:323
   def compile_cur_index; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#329
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:329
   def compile_index(cur = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#357
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:357
   def compile_loop(term); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#351
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:351
   def compile_loop_advance(to = T.unsafe(nil)); end
 
   # Assumes `@cur_index` is already updated
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#226
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:226
   def compile_matched(kind); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#308
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:308
   def compile_max_matched; end
 
   # @return [String] code that evaluates to `false` if the matched arity is too small
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#274
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:274
   def compile_min_check; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#289
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:289
   def compile_remaining; end
 
   # Generate initialization code for unification variables
-  #
   # @param newly_bound [Array<String>] variable names that were newly bound
   # @return [String] initialization code
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#423
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:423
   def compile_unify_init(newly_bound); end
 
   # @return [Hash] of {subcompiler => code}
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#377
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:377
   def compile_union_forks; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#317
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:317
   def empty_loop; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#242
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:242
   def handle_prev; end
 
   # Modifies in place `forks`
   # Syncs our state
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#404
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:404
   def merge_forks!(forks); end
 
   # Modifies in place `forks` to insure that `cur_{child|index}_var` are ok
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#388
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:388
   def preserve_union_start(forks); end
 
+  # @return [Array<Range>] total arities (as Ranges) of remaining children nodes
   # E.g. For sequence `(_  _? <_ _>)`, arities are: 1, 0..1, 2
   # and remaining arities are: 3..4, 2..3, 2..2, 0..0
   #
-  # @return [Array<Range>] total arities (as Ranges) of remaining children nodes
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#263
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:263
   def remaining_arities(children, last_arity); end
 
   # returns truthy iff `@cur_index` switched to relative from end mode (i.e. < 0)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#345
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:345
   def use_index_from_end; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#111
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:111
   def visit_any_order; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#178
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:178
   def visit_capture; end
 
   # Single node patterns are all handled here
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#85
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:85
   def visit_other_type; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#101
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:101
   def visit_repetition; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#187
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:187
   def visit_rest; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#132
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:132
   def visit_union; end
 
   # NOTE: assumes `@cur_index != :seq_head`. Node types using `within_loop` must
   # have `def in_sequence_head; :raise; end`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#337
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:337
   def within_loop; end
 end
 
 # Shift of 1 from standard Ruby indices
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#18
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:18
 RuboCop::AST::NodePattern::Compiler::SequenceSubcompiler::DELTA = T.let(T.unsafe(nil), Integer)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb#19
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/sequence_subcompiler.rb:19
 RuboCop::AST::NodePattern::Compiler::SequenceSubcompiler::POSITIVE = T.let(T.unsafe(nil), Proc)
 
 # Base class for subcompilers
@@ -5125,50 +4905,38 @@ RuboCop::AST::NodePattern::Compiler::SequenceSubcompiler::POSITIVE = T.let(T.uns
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:12
 class RuboCop::AST::NodePattern::Compiler::Subcompiler
-  # @return [Subcompiler] a new instance of Subcompiler
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:15
   def initialize(compiler); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:20
   def compile(node); end
 
-  # Returns the value of attribute compiler.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:13
   def compiler; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#34
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:34
   def do_compile; end
 
-  # Returns the value of attribute node.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:32
   def node; end
 
   class << self
-    # @private
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#47
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:47
     def inherited(base); end
 
-    # @private
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#42
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:42
     def method_added(method); end
 
-    # Returns the value of attribute registry.
-    #
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/compiler/subcompiler.rb#40
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/compiler/subcompiler.rb:40
     def registry; end
   end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#27
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:27
 class RuboCop::AST::NodePattern::Invalid < ::StandardError; end
 
 # Lexer class for `NodePattern`
@@ -5176,164 +4944,154 @@ class RuboCop::AST::NodePattern::Invalid < ::StandardError; end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#18
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:18
 class RuboCop::AST::NodePattern::Lexer < ::RuboCop::AST::NodePattern::LexerRex
-  # @return [Lexer] a new instance of Lexer
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:31
   def initialize(source); end
 
-  # Returns the value of attribute comments.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:29
   def comments; end
 
-  # Returns the value of attribute source_buffer.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:29
   def source_buffer; end
 
-  # Returns the value of attribute tokens.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:29
   def tokens; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:60
   def do_parse; end
 
   # @return [token]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:40
   def emit(type); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:48
   def emit_comment; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:52
   def emit_regexp; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#64
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:64
   def token(type, value); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#19
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:19
 RuboCop::AST::NodePattern::Lexer::Error = RuboCop::AST::NodePattern::LexerRex::ScanError
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rb#21
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rb:21
 RuboCop::AST::NodePattern::Lexer::REGEXP_OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # The generated lexer RuboCop::AST::NodePattern::LexerRex
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:23
 class RuboCop::AST::NodePattern::LexerRex
   # Yields on the current action.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#69
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:69
   def action; end
 
   # The file name / path
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:43
   def filename; end
 
   # The file name / path
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:43
   def filename=(_arg0); end
 
   # The current location in the parse.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#103
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:103
   def location; end
 
-  # The StringScanner for this lexer.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#55
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:55
   def match; end
 
   # The match groups for the current scan.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#60
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:60
   def matches; end
 
   # Lex the next token.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#112
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:112
   def next_token; end
 
   # Parse the given string.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#83
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:83
   def parse(str); end
 
   # Read in and parse the file at +path+.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#93
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:93
   def parse_file(path); end
 
   # The current scanner class. Must be overridden in subclasses.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#76
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:76
   def scanner_class; end
 
   # The StringScanner for this lexer.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:48
   def ss; end
 
   # The StringScanner for this lexer.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:48
   def ss=(_arg0); end
 
   # The current lexical state.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#53
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:53
   def state; end
 
   # The current lexical state.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#53
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:53
   def state=(_arg0); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#31
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:31
 RuboCop::AST::NodePattern::LexerRex::CALL = T.let(T.unsafe(nil), Regexp)
 
 # :stopdoc:
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#27
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:27
 RuboCop::AST::NodePattern::LexerRex::CONST_NAME = T.let(T.unsafe(nil), Regexp)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#29
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:29
 RuboCop::AST::NodePattern::LexerRex::IDENTIFIER = T.let(T.unsafe(nil), Regexp)
 
 # :startdoc:
 # :stopdoc:
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#36
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:36
 class RuboCop::AST::NodePattern::LexerRex::LexerError < ::StandardError; end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#30
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:30
 RuboCop::AST::NodePattern::LexerRex::NODE_TYPE = T.let(T.unsafe(nil), Regexp)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#33
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:33
 RuboCop::AST::NodePattern::LexerRex::REGEXP = T.let(T.unsafe(nil), Regexp)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#32
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:32
 RuboCop::AST::NodePattern::LexerRex::REGEXP_BODY = T.let(T.unsafe(nil), Regexp)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#28
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:28
 RuboCop::AST::NodePattern::LexerRex::SYMBOL_NAME = T.let(T.unsafe(nil), Regexp)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/lexer.rex.rb#37
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/lexer.rex.rb:37
 class RuboCop::AST::NodePattern::LexerRex::ScanError < ::RuboCop::AST::NodePattern::LexerRex::LexerError; end
 
 # Helpers for defining methods based on a pattern string
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#42
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:42
 module RuboCop::AST::NodePattern::Macros
   # Define a method which applies a pattern to an AST node
   #
@@ -5343,7 +5101,7 @@ module RuboCop::AST::NodePattern::Macros
   # If the node matches, and no block is provided, the new method will
   # return the captures, or `true` if there were none.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:50
   def def_node_matcher(method_name, pattern_str, **keyword_defaults); end
 
   # Define a method which recurses over the descendants of an AST node,
@@ -5353,7 +5111,7 @@ module RuboCop::AST::NodePattern::Macros
   # as soon as it finds a descendant which matches. Otherwise, it will
   # yield all descendants which match.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#65
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:65
   def def_node_search(method_name, pattern_str, **keyword_defaults); end
 
   private
@@ -5363,290 +5121,274 @@ module RuboCop::AST::NodePattern::Macros
   # instance method rather than a regular dispatch, so that overrides
   # calling `super` keep working.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#80
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:80
   def def_node_pattern_method_lazily(definer, method_name, pattern_str, keyword_defaults, location); end
 end
 
 # Functionality to turn `match_code` into methods/lambda
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:7
 module RuboCop::AST::NodePattern::MethodDefiner
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:37
   def as_lambda; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:27
   def compile_as_lambda; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#8
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:8
   def def_node_matcher(base, method_name, **defaults); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#21
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:21
   def def_node_search(base, method_name, **defaults); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#139
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:139
   def compile_init; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:50
   def def_helper(base, method_name, **defaults); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#114
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:114
   def emit_keyword_list(forwarding: T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#132
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:132
   def emit_lambda_code; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#125
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:125
   def emit_method_code; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#63
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:63
   def emit_node_search(method_name); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#74
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:74
   def emit_node_search_body(method_name, prelude:, on_match:); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#110
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:110
   def emit_param_list; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#119
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:119
   def emit_params(*first, forwarding: T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:100
   def emit_retval; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#89
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:89
   def emit_yield_capture(when_no_capture = T.unsafe(nil), yield_with: T.unsafe(nil)); end
 
   # This method minimizes the closure for our method
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/method_definer.rb#44
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/method_definer.rb:44
   def wrapping_block(method_name, **defaults); end
 end
 
 # Base class for AST Nodes of a `NodePattern`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:7
 class RuboCop::AST::NodePattern::Node < ::Parser::AST::Node
   include ::RuboCop::AST::Descendence
   extend ::RuboCop::SimpleForwardable
 
+  # @return [Integer, Range] An Integer for fixed length terms, otherwise a Range.
   # Note: `arity.end` may be `Float::INFINITY`
   #
-  # @return [Integer, Range] An Integer for fixed length terms, otherwise a Range.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:28
   def arity; end
 
   # @return [Range] arity as a Range
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#68
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:68
   def arity_range; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:22
   def capture?; end
 
   # @return [Node] most nodes have only one child
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:47
   def child; end
 
   # @return [Array<Node>]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#42
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:42
   def children_nodes; end
 
   # @return [Array<Node>, nil] replace node with result, or `nil` if no change requested.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:33
   def in_sequence_head; end
 
+  # @return [Boolean] returns true for nodes having a Ruby literal equivalent
   # that matches within a Set (e.g. `42`, `:sym` but not `/regexp/`)
   #
-  # @return [Boolean] returns true for nodes having a Ruby literal equivalent
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#63
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:63
   def matches_within_set?; end
 
   # @return [Integer] nb of captures that this node will emit
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:52
   def nb_captures; end
 
   # To be overridden by subclasses
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:18
   def rest?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#77
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:77
   def source_range; end
 
   # @return [Boolean] returns whether it matches a variable number of elements
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#57
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:57
   def variadic?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#73
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:73
   def with(type: T.unsafe(nil), children: T.unsafe(nil), location: T.unsafe(nil)); end
 end
 
 # Node class for `<int str ...>`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#179
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:179
 class RuboCop::AST::NodePattern::Node::AnyOrder < ::RuboCop::AST::NodePattern::Node
   include ::RuboCop::AST::NodePattern::Node::ForbidInSeqHead
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#197
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:197
   def arity; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:189
   def ends_with_rest?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#193
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:193
   def rest_node; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#185
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:185
   def term_nodes; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#182
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:182
 RuboCop::AST::NodePattern::Node::AnyOrder::ARITIES = T.let(T.unsafe(nil), Hash)
 
 # Node class for `$something`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#96
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:96
 class RuboCop::AST::NodePattern::Node::Capture < ::RuboCop::AST::NodePattern::Node
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#98
-  def arity(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:98
+  def arity(*, **, &); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:100
   def capture?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#108
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:108
   def in_sequence_head; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#104
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:104
   def nb_captures; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#98
-  def rest?(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:98
+  def rest?(*, **, &); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#85
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:85
 module RuboCop::AST::NodePattern::Node::ForbidInSeqHead
-  # @raise [NodePattern::Invalid]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#86
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:86
   def in_sequence_head; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#139
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:139
 RuboCop::AST::NodePattern::Node::FunctionCall = RuboCop::AST::NodePattern::Node::Predicate
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#81
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:81
 RuboCop::AST::NodePattern::Node::INT_TO_RANGE = T.let(T.unsafe(nil), Hash)
 
 # Registry
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#255
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:255
 RuboCop::AST::NodePattern::Node::MAP = T.let(T.unsafe(nil), Hash)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:11
 RuboCop::AST::NodePattern::Node::MATCHES_WITHIN_SET = T.let(T.unsafe(nil), Set)
 
 # Node class for `predicate?(:arg, :list)`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#130
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:130
 class RuboCop::AST::NodePattern::Node::Predicate < ::RuboCop::AST::NodePattern::Node
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#135
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:135
   def arg_list; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#131
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:131
   def method_name; end
 end
 
 # Node class for `int+`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#142
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:142
 class RuboCop::AST::NodePattern::Node::Repetition < ::RuboCop::AST::NodePattern::Node
   include ::RuboCop::AST::NodePattern::Node::ForbidInSeqHead
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#155
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:155
   def arity; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#145
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:145
   def operator; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#149
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:149
 RuboCop::AST::NodePattern::Node::Repetition::ARITIES = T.let(T.unsafe(nil), Hash)
 
 # Node class for `...`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#161
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:161
 class RuboCop::AST::NodePattern::Node::Rest < ::RuboCop::AST::NodePattern::Node
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#169
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:169
   def arity; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#173
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:173
   def in_sequence_head; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#165
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:165
   def rest?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#162
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:162
 RuboCop::AST::NodePattern::Node::Rest::ARITY = T.let(T.unsafe(nil), Range)
 
 # Node class for `(type first second ...)`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#117
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:117
 class RuboCop::AST::NodePattern::Node::Sequence < ::RuboCop::AST::NodePattern::Node
   include ::RuboCop::AST::NodePattern::Node::ForbidInSeqHead
 
-  # @return [Sequence] a new instance of Sequence
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#120
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:120
   def initialize(type, children = T.unsafe(nil), properties = T.unsafe(nil)); end
 end
 
 # A list (potentially empty) of nodes; part of a Union
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#205
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:205
 class RuboCop::AST::NodePattern::Node::Subsequence < ::RuboCop::AST::NodePattern::Node
   include ::RuboCop::AST::NodePattern::Node::ForbidInSeqHead
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#208
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:208
   def arity; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#213
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:213
   def in_sequence_head; end
 end
 
 # Node class for `{ ... }`
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#223
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:223
 class RuboCop::AST::NodePattern::Node::Union < ::RuboCop::AST::NodePattern::Node
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#224
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:224
   def arity; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#231
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:231
   def in_sequence_head; end
 
   # Each child in a union must contain the same number
   # of captures. Only one branch ends up capturing.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/node.rb#249
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/node.rb:249
   def nb_captures; end
 end
 
@@ -5656,671 +5398,652 @@ end
 # Doc on how this fits in the compiling process:
 #   /docs/modules/ROOT/pages/node_pattern.adoc
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:12
 class RuboCop::AST::NodePattern::Parser < ::Racc::Parser
   extend ::RuboCop::SimpleForwardable
 
-  # @return [Parser] a new instance of Parser
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:19
   def initialize(builder = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#335
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:335
   def _reduce_10(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#339
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:339
   def _reduce_11(val, _values); end
 
   # reduce 12 omitted
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#345
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:345
   def _reduce_13(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#349
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:349
   def _reduce_14(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#353
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:353
   def _reduce_15(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#357
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:357
   def _reduce_16(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#361
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:361
   def _reduce_17(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#365
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:365
   def _reduce_18(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#369
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:369
   def _reduce_19(val, _values); end
 
   # reduce 1 omitted
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#303
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:303
   def _reduce_2(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#373
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:373
   def _reduce_20(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#377
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:377
   def _reduce_21(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#381
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:381
   def _reduce_22(val, _values); end
 
   # reduce 24 omitted
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#389
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:389
   def _reduce_25(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#395
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:395
   def _reduce_26(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#307
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:307
   def _reduce_3(val, _values); end
 
   # reduce 32 omitted
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#415
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:415
   def _reduce_33(val, _values); end
 
   # reduce 36 omitted
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#425
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:425
   def _reduce_37(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#429
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:429
   def _reduce_38(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#433
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:433
   def _reduce_39(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#311
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:311
   def _reduce_4(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#437
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:437
   def _reduce_40(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#441
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:441
   def _reduce_41(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#445
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:445
   def _reduce_42(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#449
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:449
   def _reduce_43(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#453
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:453
   def _reduce_44(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#457
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:457
   def _reduce_45(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#461
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:461
   def _reduce_46(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#315
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:315
   def _reduce_5(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#319
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:319
   def _reduce_6(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#323
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:323
   def _reduce_7(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#327
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:327
   def _reduce_8(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#331
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:331
   def _reduce_9(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#465
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:465
   def _reduce_none(val, _values); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_atom(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_atom(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_call(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_call(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_capture(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_capture(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_list(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_list(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_unary_op(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_unary_op(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#46
-  def emit_union(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:46
+  def emit_union(*, **, &); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:40
   def inspect; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#48
-  def next_token(*_arg0, **_arg1, &_arg2); end
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:48
+  def next_token(*, **, &); end
 
   # (Similar API to `parser` gem)
   # Parses a source and returns the AST.
   #
-  # @param source_buffer [Parser::Source::Buffer, String] The source buffer to parse.
+  # @param [Parser::Source::Buffer, String] source_buffer The source buffer to parse.
   # @return [NodePattern::Node]
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#31
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:31
   def parse(source); end
 
   private
 
-  # @raise [NodePattern::Invalid]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:50
   def enforce_unary(node); end
 
   # Overrides Racc::Parser's method:
   #
-  # @raise [NodePattern::Invalid]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#59
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:59
   def on_error(token, val, _vstack); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#16
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:16
 RuboCop::AST::NodePattern::Parser::Builder = RuboCop::AST::NodePattern::Builder
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.rb#17
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.rb:17
 RuboCop::AST::NodePattern::Parser::Lexer = RuboCop::AST::NodePattern::Lexer
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#227
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:227
 RuboCop::AST::NodePattern::Parser::Racc_arg = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#295
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:295
 RuboCop::AST::NodePattern::Parser::Racc_debug_parser = T.let(T.unsafe(nil), FalseClass)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/parser.racc.rb#244
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/parser.racc.rb:244
 RuboCop::AST::NodePattern::Parser::Racc_token_to_s_table = T.let(T.unsafe(nil), Array)
 
 # Overrides Parser to use `WithMeta` variants and provide additional methods
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:8
 class RuboCop::AST::NodePattern::Parser::WithMeta < ::RuboCop::AST::NodePattern::Parser
-  # Returns the value of attribute comments.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:98
   def comments; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#100
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:100
   def do_parse; end
 
-  # Returns the value of attribute tokens.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:98
   def tokens; end
 end
 
 # Overrides Builder to emit nodes with locations
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#39
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:39
 class RuboCop::AST::NodePattern::Parser::WithMeta::Builder < ::RuboCop::AST::NodePattern::Builder
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:40
   def emit_atom(type, token); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#61
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:61
   def emit_call(type, selector_t, args = T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#55
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:55
   def emit_list(type, begin_t, children, end_t); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#49
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:49
   def emit_unary_op(type, operator_t = T.unsafe(nil), *children); end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#81
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:81
   def join_exprs(left_expr, right_expr); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:75
   def loc(token_or_range); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#71
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:71
   def n(type, children, source_map); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#85
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:85
   def source_map(token_or_range, begin_t: T.unsafe(nil), end_t: T.unsafe(nil), operator_t: T.unsafe(nil), selector_t: T.unsafe(nil)); end
 end
 
 # Overrides Lexer to token locations and comments
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:10
 class RuboCop::AST::NodePattern::Parser::WithMeta::Lexer < ::RuboCop::AST::NodePattern::Lexer
-  # @return [Lexer] a new instance of Lexer
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:13
   def initialize(str_or_buffer); end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:27
   def emit_comment; end
 
   # @return [::Parser::Source::Range] last match's position
   #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:33
   def pos; end
 
-  # Returns the value of attribute source_buffer.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:11
   def source_buffer; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node_pattern/with_meta.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/with_meta.rb:23
   def token(type, value); end
 end
 
 # Utility to assign a set of values to a constant
 #
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:7
 module RuboCop::AST::NodePattern::Sets
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#31
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:31
     def [](set); end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#15
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:15
     def name(set); end
 
-    # source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#22
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:22
     def uniq(name); end
   end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#14
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:14
 RuboCop::AST::NodePattern::Sets::MAX = T.let(T.unsafe(nil), Integer)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:8
 RuboCop::AST::NodePattern::Sets::REGISTRY = T.let(T.unsafe(nil), Hash)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_0_1 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_10_10 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_1_1 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ADD_DEPENDENCY_ADD_RUNTIME_DEPENDENCY_ADD_DEVELOPMENT_DEPENDENCY = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ANY_EMPTY_NONE_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ANY_NONE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ARRAY_HASH = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ATTR_READER_ATTR_WRITER_ATTR_ACCESSOR_ATTR = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_BRANCH_REF_TAG = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CAPTURE2_CAPTURE2E_CAPTURE3_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CIPHER_DIGEST = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CLASS_EVAL_INSTANCE_EVAL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CLASS_EVAL_MODULE_EVAL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CLASS_MODULE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CLASS_MODULE_STRUCT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_CLONE_DUP_FREEZE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_COUNT_LENGTH_SIZE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_COVER_INCLUDE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_DEFINE_METHOD_DEFINE_SINGLETON_METHOD = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_DEF_DELEGATORS_DEF_INSTANCE_DELEGATORS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_DEF_DELEGATOR_DEF_INSTANCE_DELEGATOR = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_EACH_WITH_INDEX_WITH_INDEX = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_EACH_WITH_OBJECT_WITH_OBJECT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ESCAPE_ENCODE_UNESCAPE_DECODE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_EXIST_EXISTS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FILETEST_FILE_DIR_SHELL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FILE_DIR = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FILE_FILETEST = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FILE_TEMPFILE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FILE_TEMPFILE_STRINGIO = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FIND_DETECT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FIRST_LAST__ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FIXNUM_BIGNUM = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_FORMAT_SPRINTF_PRINTF = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_GETHOSTBYADDR_GETHOSTBYNAME = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_GROUP_BY_TO_H_TALLY_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_GSUB_GSUB = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_INCLUDE_EXTEND_PREPEND = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_INSTANCE_EVAL_CLASS_EVAL_MODULE_EVAL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_INSTANCE_EXEC_CLASS_EXEC_MODULE_EXEC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_INTEGER_BIGDECIMAL_COMPLEX_RATIONAL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_KEYS_VALUES = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_KEY_HAS_KEY_FETCH_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_LAST_FIRST = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_LENGTH_SIZE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_LOAD_RESTORE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_MAP_COLLECT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_MAP_FILTER_MAP = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_MAX_BY_MIN_BY_MINMAX_BY = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_MEMBER_INCLUDE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_MODULE_FUNCTION_RUBY2_KEYWORDS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_NEW_ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_NEW_COMPILE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_NEW_OPEN = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_NIL_ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_PIPELINE_PIPELINE_R_PIPELINE_RW_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_PRIVATE_PROTECTED_PRIVATE_CLASS_METHOD = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_PRIVATE_PROTECTED_PUBLIC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_PUBLIC_CONSTANT_PRIVATE_CONSTANT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_PUBLIC_PROTECTED_PRIVATE_MODULE_FUNCTION = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_RAISE_FAIL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_RAISE_FAIL_THROW_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_READ_BINREAD = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_REDUCE_INJECT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_REJECT_REJECT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_REQUIRE_REQUIRE_RELATIVE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_REVERSE_REVERSE_EACH = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SELECT_FILTER_FIND_ALL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SELECT_SELECT_FILTER_FILTER = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SEND_PUBLIC_SEND___SEND__ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SET_SORTEDSET = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SILENCE_REDEFINITION_OF_METHOD_REDEFINE_METHOD = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SORT_BY_SORT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SPAWN_SYSTEM = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SPRINTF_FORMAT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SQUISH_SQUISH = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_STRUCT_CLASS = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_SUCC_PRED_NEXT = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_TO_ENUM_ENUM_FOR = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_TO_H_TO_HASH = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_TO_H_TO_HASH_MERGE_ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_TO_I_TO_F_TO_C_TO_R = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_TRUE_FALSE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_ZERO_POSITIVE_NEGATIVE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__AT_SLICE = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__DUP = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__EQUAL_EQL = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__FETCH = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__GLOB = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET__PUSH_APPEND = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___2 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___3 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___4 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___5 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___6 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___7 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___8 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET___METHOD_____CALLEE__ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____ = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____2 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____ETC = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____ETC_2 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____ETC_3 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET____ETC_4 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern/sets.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern/sets.rb:10
 RuboCop::AST::NodePattern::Sets::SET_____2 = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/node_pattern.rb#107
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node_pattern.rb:107
 RuboCop::AST::NodePattern::VAR = T.let(T.unsafe(nil), String)
 
 # Common functionality for primitive numeric nodes: `int`, `float`, `rational`, `complex`...
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/numeric_node.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/numeric_node.rb:6
 module RuboCop::AST::NumericNode
   # Checks whether this literal has a sign.
   #
   # @example
   #
   #   +42
+  #
   # @return [Boolean] whether this literal has a sign.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/numeric_node.rb#17
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/numeric_node.rb:17
   def sign?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/numeric_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/numeric_node.rb:7
 RuboCop::AST::NumericNode::SIGN_REGEX = T.let(T.unsafe(nil), Regexp)
 
 # A node extension for `op_asgn` nodes.
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:8
 class RuboCop::AST::OpAsgnNode < ::RuboCop::AST::Node
   # @return [AsgnNode] the assignment node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:10
   def assignment_node; end
 
   # The expression being assigned to the variable.
   #
   # @return [Node] the expression being assigned.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:32
   def expression; end
 
-  # @return [AsgnNode] the assignment node
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:13
   def lhs; end
 
   # The name of the variable being assigned as a symbol.
   #
   # @return [Symbol] the name of the variable being assigned
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:18
   def name; end
 
   # The operator being used for assignment as a symbol.
   #
   # @return [Symbol] the assignment operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:25
   def operator; end
 
-  # The expression being assigned to the variable.
-  #
-  # @return [Node] the expression being assigned.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/op_asgn_node.rb#35
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/op_asgn_node.rb:35
   def rhs; end
 end
 
@@ -6328,13 +6051,13 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/or_asgn_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/or_asgn_node.rb:8
 class RuboCop::AST::OrAsgnNode < ::RuboCop::AST::OpAsgnNode
   # The operator being used for assignment as a symbol.
   #
   # @return [Symbol] the assignment operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/or_asgn_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/or_asgn_node.rb:12
   def operator; end
 end
 
@@ -6342,7 +6065,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `or` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/or_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/or_node.rb:8
 class RuboCop::AST::OrNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BinaryOperatorNode
   include ::RuboCop::AST::PredicateOperatorNode
@@ -6352,7 +6075,7 @@ class RuboCop::AST::OrNode < ::RuboCop::AST::Node
   #
   # @return [String] the alternate of the `or` operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/or_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/or_node.rb:16
   def alternate_operator; end
 
   # Returns the inverse keyword of the `or` node as a string.
@@ -6360,7 +6083,7 @@ class RuboCop::AST::OrNode < ::RuboCop::AST::Node
   #
   # @return [String] the inverse of the `or` operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/or_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/or_node.rb:24
   def inverse_operator; end
 end
 
@@ -6368,7 +6091,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `pair` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:8
 class RuboCop::AST::PairNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::HashElementNode
 
@@ -6376,58 +6099,58 @@ class RuboCop::AST::PairNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether this `pair` uses a colon delimiter
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:30
   def colon?; end
 
   # Returns the delimiter of the `pair` as a string. Returns `=>` for a
   # hash rocket delimited `pair` and `:` for a colon delimited `pair`.
   #
-  # @param with_spacing [Boolean] whether to include spacing
+  # @param [Boolean] with_spacing whether to include spacing
   # @return [String] the delimiter of the `pair`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#39
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:39
   def delimiter(*deprecated, with_spacing: T.unsafe(nil)); end
 
   # Checks whether the `pair` uses a hash rocket delimiter.
   #
   # @return [Boolean] whether this `pair` uses a hash rocket delimiter
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:23
   def hash_rocket?; end
 
   # Returns the inverse delimiter of the `pair` as a string.
   #
-  # @param with_spacing [Boolean] whether to include spacing
+  # @param [Boolean] with_spacing whether to include spacing
   # @return [String] the inverse delimiter of the `pair`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:51
   def inverse_delimiter(*deprecated, with_spacing: T.unsafe(nil)); end
 
   # Checks whether the `pair` uses hash value omission.
   #
   # @return [Boolean] whether this `pair` uses hash value omission
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#69
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:69
   def value_omission?; end
 
   # Checks whether the value starts on its own line.
   #
   # @return [Boolean] whether the value in the `pair` starts its own line
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#62
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:62
   def value_on_new_line?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#15
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:15
 RuboCop::AST::PairNode::COLON = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:11
 RuboCop::AST::PairNode::HASH_ROCKET = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#17
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:17
 RuboCop::AST::PairNode::SPACED_COLON = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/pair_node.rb#13
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/pair_node.rb:13
 RuboCop::AST::PairNode::SPACED_HASH_ROCKET = T.let(T.unsafe(nil), String)
 
 # Requires implementing `arguments`.
@@ -6436,13 +6159,13 @@ RuboCop::AST::PairNode::SPACED_HASH_ROCKET = T.let(T.unsafe(nil), String)
 # `send`, `super`, `zsuper`, `def`, `defs`
 # and (modern only): `index`, `indexasgn`, `lambda`
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:10
 module RuboCop::AST::ParameterizedNode
   # Checks whether this node has any arguments.
   #
   # @return [Boolean] whether this node has any arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:40
   def arguments?; end
 
   # Whether the last argument of the node is a block pass,
@@ -6450,41 +6173,36 @@ module RuboCop::AST::ParameterizedNode
   #
   # @return [Boolean] whether the last argument of the node is a block pass
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:58
   def block_argument?; end
 
   # A shorthand for getting the first argument of the node.
   # Equivalent to `arguments.first`.
   #
   # @return [Node, nil] the first argument of the node,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:24
   def first_argument; end
 
   # A shorthand for getting the last argument of the node.
   # Equivalent to `arguments.last`.
   #
   # @return [Node, nil] the last argument of the node,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:33
   def last_argument; end
 
   # Checks whether this node's arguments are wrapped in parentheses.
   #
   # @return [Boolean] whether this node's arguments are
-  #   wrapped in parentheses
+  #                   wrapped in parentheses
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:15
   def parenthesized?; end
 
-  # Checks whether any argument of the node is a splat
-  # argument, i.e. `*splat`.
-  #
-  # @return [Boolean] whether the node is a splat argument
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:52
   def rest_argument?; end
 
   # Checks whether any argument of the node is a splat
@@ -6492,7 +6210,7 @@ module RuboCop::AST::ParameterizedNode
   #
   # @return [Boolean] whether the node is a splat argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#48
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:48
   def splat_argument?; end
 end
 
@@ -6501,55 +6219,55 @@ end
 # Implements `arguments` as `children[first_argument_index..-1]`
 # and optimizes other calls
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#84
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:84
 module RuboCop::AST::ParameterizedNode::RestArguments
   include ::RuboCop::AST::ParameterizedNode
 
   # @return [Array<Node>] arguments, if any
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#90
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:90
   def arguments; end
 
   # Checks whether this node has any arguments.
   #
   # @return [Boolean] whether this node has any arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#120
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:120
   def arguments?; end
 
   # A shorthand for getting the first argument of the node.
   # Equivalent to `arguments.first`.
   #
   # @return [Node, nil] the first argument of the node,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#104
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:104
   def first_argument; end
 
   # A shorthand for getting the last argument of the node.
   # Equivalent to `arguments.last`.
   #
   # @return [Node, nil] the last argument of the node,
-  #   or `nil` if there are no arguments
+  #                     or `nil` if there are no arguments
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#113
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:113
   def last_argument; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#87
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:87
 RuboCop::AST::ParameterizedNode::RestArguments::EMPTY_ARGUMENTS = T.let(T.unsafe(nil), Array)
 
 # A specialized `ParameterizedNode` for node that have a single child
 # containing either `nil`, an argument, or a `begin` node with all the
 # arguments
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#66
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:66
 module RuboCop::AST::ParameterizedNode::WrappedArguments
   include ::RuboCop::AST::ParameterizedNode
 
   # @return [Array] The arguments of the node.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/parameterized_node.rb#70
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/parameterized_node.rb:70
   def arguments; end
 end
 
@@ -6561,101 +6279,84 @@ end
 # builders create objects of the very same classes. Without the gem, a
 # copy of those files that ships with this gem is loaded instead, which is
 # all that the `prism` parser engine needs.
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#16
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:16
 module RuboCop::AST::ParserSource
   class << self
-    # @api private
-    # @raise [LoadError]
-    #
-    # source://rubocop-ast//lib/rubocop/ast/parser_source.rb#46
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:46
     def ensure_parser_gem(parser_engine); end
 
     # Whether the classes come from the copy that ships with this gem,
     # which is the case when the `parser` gem is not installed.
     #
-    # @api private
-    # @return [Boolean]
-    #
-    # source://rubocop-ast//lib/rubocop/ast/parser_source.rb#42
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:42
     def vendored?; end
   end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#17
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:17
 RuboCop::AST::ParserSource::FILES = T.let(T.unsafe(nil), Array)
 
 # Loads the rest of `parser` when something refers to a constant that
 # is not part of the files above, like `Parser::Base` or
 # `Parser::Builders::Default`.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#64
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:64
 module RuboCop::AST::ParserSource::LazyConstants
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/parser_source.rb#65
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:65
   def const_missing(name); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#32
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:32
 RuboCop::AST::ParserSource::VENDORED = T.let(T.unsafe(nil), FalseClass)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/parser_source.rb#30
+# pkg:gem/rubocop-ast#lib/rubocop/ast/parser_source.rb:30
 RuboCop::AST::ParserSource::VENDOR_DIR = T.let(T.unsafe(nil), String)
 
 # Common functionality for nodes that are predicates:
 # `or`, `and` ...
 #
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:7
 module RuboCop::AST::PredicateOperatorNode
   # Checks whether this is a logical operator.
   #
   # @return [Boolean] whether this is a logical operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:32
   def logical_operator?; end
 
   # Returns the operator as a string.
   #
   # @return [String] the operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:25
   def operator; end
 
   # Checks whether this is a semantic operator.
   #
   # @return [Boolean] whether this is a semantic operator
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#39
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:39
   def semantic_operator?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:8
 RuboCop::AST::PredicateOperatorNode::LOGICAL_AND = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#17
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:17
 RuboCop::AST::PredicateOperatorNode::LOGICAL_OPERATORS = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:12
 RuboCop::AST::PredicateOperatorNode::LOGICAL_OR = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#10
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:10
 RuboCop::AST::PredicateOperatorNode::SEMANTIC_AND = T.let(T.unsafe(nil), String)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#19
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:19
 RuboCop::AST::PredicateOperatorNode::SEMANTIC_OPERATORS = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/node/mixin/predicate_operator_node.rb#14
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/mixin/predicate_operator_node.rb:14
 RuboCop::AST::PredicateOperatorNode::SEMANTIC_OR = T.let(T.unsafe(nil), String)
 
 # Builds a `RuboCop::AST::Node` tree directly from a Prism syntax tree.
@@ -6669,1531 +6370,1046 @@ RuboCop::AST::PredicateOperatorNode::SEMANTIC_OR = T.let(T.unsafe(nil), String)
 # It needs Prism 2, and it still relies on the `parser` gem for `Parser::Source::Range` and the
 # `Parser::Source::Map` classes.
 #
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#21
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:21
 class RuboCop::AST::PrismCompiler < ::Prism::Compiler
-  # @api private
-  # @param diagnostics [Parser::Diagnostic::Engine, nil] receives what
-  #   prism does not report itself: invalid regexps and duplicate hash keys
+  # @param source_buffer [Parser::Source::Buffer]
   # @param offset_cache [Array<Integer>, #call] maps byte offsets to
   #   character offsets, an array when the source has multibyte characters
-  # @param source_buffer [Parser::Source::Buffer]
-  # @return [PrismCompiler] a new instance of PrismCompiler
+  # @param diagnostics [Parser::Diagnostic::Engine, nil] receives what
+  #   prism does not report itself: invalid regexps and duplicate hash keys
   #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#46
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:46
   def initialize(source_buffer, offset_cache, diagnostics = T.unsafe(nil)); end
 
-  # alias foo bar
-  #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#62
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:62
   def visit_alias_global_variable_node(node); end
 
   # alias foo bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:58
   def visit_alias_method_node(node); end
 
   # foo => bar | baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#65
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:65
   def visit_alternation_pattern_node(node); end
 
   # a and b
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#70
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:70
   def visit_and_node(node); end
 
   # foo(bar)
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#115
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:115
   def visit_arguments_node(node); end
 
   # []
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#80
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:80
   def visit_array_node(node); end
 
   # foo => [bar]
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#93
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:93
   def visit_array_pattern_node(node); end
 
   # { a: 1 }
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#120
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:120
   def visit_assoc_node(node); end
 
   # { **foo }
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#137
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:137
   def visit_assoc_splat_node(node); end
 
   # $+
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#151
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:151
   def visit_back_reference_read_node(node); end
 
   # begin end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#156
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:156
   def visit_begin_node(node); end
 
   # foo(&bar)
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#179
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:179
   def visit_block_argument_node(node); end
 
   # foo { |; bar| }
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#185
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:185
   def visit_block_local_variable_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_block_node(_node); end
 
   # def foo(&bar); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#190
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:190
   def visit_block_parameter_node(node); end
 
   # A block's parameters.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#195
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:195
   def visit_block_parameters_node(node); end
 
   # break foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#200
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:200
   def visit_break_node(node); end
 
   # foo.bar &&= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#257
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:257
   def visit_call_and_write_node(node); end
 
   # foo.bar() {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#215
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:215
   def visit_call_node(node); end
 
   # foo.bar += baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#251
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:251
   def visit_call_operator_write_node(node); end
 
   # foo.bar ||= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#262
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:262
   def visit_call_or_write_node(node); end
 
   # foo.bar, = 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#267
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:267
   def visit_call_target_node(node); end
 
   # foo => bar => baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#275
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:275
   def visit_capture_pattern_node(node); end
 
   # case foo; in bar; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#290
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:290
   def visit_case_match_node(node); end
 
   # case foo; when bar; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#280
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:280
   def visit_case_node(node); end
 
   # class Foo; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#301
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:301
   def visit_class_node(node); end
 
   # @@foo &&= bar and friends
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#386
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:386
   def visit_class_variable_and_write_node(node); end
 
   # @@foo += bar and friends
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#369
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:369
   def visit_class_variable_operator_write_node(node); end
 
   # @@foo ||= bar and friends
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#403
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:403
   def visit_class_variable_or_write_node(node); end
 
   # @@foo, @foo, $foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#329
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:329
   def visit_class_variable_read_node(node); end
 
   # @@foo, = bar and friends
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#420
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:420
   def visit_class_variable_target_node(node); end
 
   # @@foo = 1, @foo = 1, $foo = 1, foo = 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#352
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:352
   def visit_class_variable_write_node(node); end
 
   # Foo &&= bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#459
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:459
   def visit_constant_and_write_node(node); end
 
   # Foo += bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#453
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:453
   def visit_constant_operator_write_node(node); end
 
   # Foo ||= bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#465
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:465
   def visit_constant_or_write_node(node); end
 
   # Foo::Bar &&= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#492
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:492
   def visit_constant_path_and_write_node(node); end
 
   # Foo::Bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#476
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:476
   def visit_constant_path_node(node); end
 
   # Foo::Bar += baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#486
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:486
   def visit_constant_path_operator_write_node(node); end
 
   # Foo::Bar ||= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#498
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:498
   def visit_constant_path_or_write_node(node); end
 
   # Foo::Bar, = baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#504
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:504
   def visit_constant_path_target_node(node); end
 
   # Foo::Bar = 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#481
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:481
   def visit_constant_path_write_node(node); end
 
   # Foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#438
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:438
   def visit_constant_read_node(node); end
 
   # Foo, = bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#471
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:471
   def visit_constant_target_node(node); end
 
   # Foo = 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#444
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:444
   def visit_constant_write_node(node); end
 
   # def foo; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#509
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:509
   def visit_def_node(node); end
 
   # defined?(a)
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#537
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:537
   def visit_defined_node(node); end
 
   # if foo then bar else baz end
   #                 ^^^^^^^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#554
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:554
   def visit_else_node(node); end
 
   # "foo #{bar}"
   #      ^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#560
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:560
   def visit_embedded_statements_node(node); end
 
   # "foo #@bar"
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#565
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:565
   def visit_embedded_variable_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_ensure_node(_node); end
 
   # A node that is missing from the syntax tree, only seen for invalid code.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#956
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:956
   def visit_error_recovery_node(node); end
 
   # false, true, nil, self
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#575
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:575
   def visit_false_node(node); end
 
   # foo => [*, bar, *]
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#592
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:592
   def visit_find_pattern_node(node); end
 
-  # 0..5
-  #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1090
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1090
   def visit_flip_flop_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#624
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:624
   def visit_float_node(node); end
 
   # for foo in bar do end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#637
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:637
   def visit_for_node(node); end
 
   # def foo(...); bar(...); end
   #                   ^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#654
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:654
   def visit_forwarding_arguments_node(node); end
 
   # def foo(...); end
   #         ^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#660
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:660
   def visit_forwarding_parameter_node(node); end
 
   # super {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#665
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:665
   def visit_forwarding_super_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#394
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:394
   def visit_global_variable_and_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#377
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:377
   def visit_global_variable_operator_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#411
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:411
   def visit_global_variable_or_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#337
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:337
   def visit_global_variable_read_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#428
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:428
   def visit_global_variable_target_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#360
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:360
   def visit_global_variable_write_node(node); end
 
   # {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#692
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:692
   def visit_hash_node(node); end
 
   # foo => {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#606
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:606
   def visit_hash_pattern_node(node); end
 
   # if foo then bar end, bar if foo, foo ? bar : baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#707
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:707
   def visit_if_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#632
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:632
   def visit_imaginary_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_implicit_node(_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_implicit_rest_node(_node); end
 
   # case foo; in bar; end
   #           ^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#755
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:755
   def visit_in_node(node); end
 
   # foo[bar] &&= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#788
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:788
   def visit_index_and_write_node(node); end
 
   # foo[bar] += baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#782
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:782
   def visit_index_operator_write_node(node); end
 
   # foo[bar] ||= baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#793
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:793
   def visit_index_or_write_node(node); end
 
   # foo[bar], = 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#798
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:798
   def visit_index_target_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#390
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:390
   def visit_instance_variable_and_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#373
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:373
   def visit_instance_variable_operator_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#407
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:407
   def visit_instance_variable_or_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#333
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:333
   def visit_instance_variable_read_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#424
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:424
   def visit_instance_variable_target_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#356
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:356
   def visit_instance_variable_write_node(node); end
 
   # 1, 1.0, 1r, 1i
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#620
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:620
   def visit_integer_node(node); end
 
-  # /foo #{bar}/
-  #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#807
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:807
   def visit_interpolated_match_last_line_node(node); end
 
   # /foo #{bar}/
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#804
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:804
   def visit_interpolated_regular_expression_node(node); end
 
   # "foo #{bar}"
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#826
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:826
   def visit_interpolated_string_node(node); end
 
   # :"foo #{bar}"
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#839
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:839
   def visit_interpolated_symbol_node(node); end
 
   # `foo #{bar}`
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#845
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:845
   def visit_interpolated_x_string_node(node); end
 
   # -> { it }
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#347
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:347
   def visit_it_local_variable_read_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_it_parameters_node(_node); end
 
   # foo(bar: baz)
   #     ^^^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#700
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:700
   def visit_keyword_hash_node(node); end
 
   # def foo(**bar); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1027
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1027
   def visit_keyword_rest_parameter_node(node); end
 
   # -> {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#929
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:929
   def visit_lambda_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#398
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:398
   def visit_local_variable_and_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#381
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:381
   def visit_local_variable_operator_write_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#415
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:415
   def visit_local_variable_or_write_node(node); end
 
   # foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#342
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:342
   def visit_local_variable_read_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#432
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:432
   def visit_local_variable_target_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#364
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:364
   def visit_local_variable_write_node(node); end
 
-  # /foo/
-  #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#823
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:823
   def visit_match_last_line_node(node); end
 
   # foo in bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#936
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:936
   def visit_match_predicate_node(node); end
 
   # foo => bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#943
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:943
   def visit_match_required_node(node); end
 
   # /(?<foo>foo)/ =~ bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#950
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:950
   def visit_match_write_node(node); end
 
   # module Foo; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#311
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:311
   def visit_module_node(node); end
 
   # foo, bar = baz
   # ^^^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#962
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:962
   def visit_multi_target_node(node); end
 
   # foo, bar = baz
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#968
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:968
   def visit_multi_write_node(node); end
 
   # next foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#205
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:205
   def visit_next_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#583
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:583
   def visit_nil_node(node); end
 
   # def foo(&nil); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#980
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:980
   def visit_no_block_parameter_node(node); end
 
   # def foo(**nil); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#985
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:985
   def visit_no_keywords_parameter_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_numbered_parameters_node(_node); end
 
   # $1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#991
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:991
   def visit_numbered_reference_read_node(node); end
 
   # def foo(bar: baz); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#996
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:996
   def visit_optional_keyword_parameter_node(node); end
 
   # def foo(bar = 1); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1007
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1007
   def visit_optional_parameter_node(node); end
 
   # a or b
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#75
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:75
   def visit_or_node(node); end
 
   # def foo(bar, *baz); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1033
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1033
   def visit_parameters_node(node); end
 
   # ()
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#570
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:570
   def visit_parentheses_node(node); end
 
   # foo => ^(bar)
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1046
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1046
   def visit_pinned_expression_node(node); end
 
   # foo => ^bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1053
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1053
   def visit_pinned_variable_node(node); end
 
   # END {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1059
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1059
   def visit_post_execution_node(node); end
 
   # BEGIN {}
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1065
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1065
   def visit_pre_execution_node(node); end
 
   # The top-level program node.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1071
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1071
   def visit_program_node(node); end
 
   # 0..5
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1076
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1076
   def visit_range_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#628
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:628
   def visit_rational_node(node); end
 
   # redo, retry
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1093
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1093
   def visit_redo_node(node); end
 
   # /foo/
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#810
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:810
   def visit_regular_expression_node(node); end
 
   # def foo(bar:); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1002
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1002
   def visit_required_keyword_parameter_node(node); end
 
   # def foo(bar); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1016
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1016
   def visit_required_parameter_node(node); end
 
   # foo rescue bar
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1102
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1102
   def visit_rescue_modifier_node(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1189
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1189
   def visit_rescue_node(_node); end
 
   # def foo(*bar); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1021
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1021
   def visit_rest_parameter_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1097
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1097
   def visit_retry_node(node); end
 
   # return foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#210
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:210
   def visit_return_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#587
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:587
   def visit_self_node(node); end
 
   # A shareable constant.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1108
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1108
   def visit_shareable_constant_node(node); end
 
   # class << self; end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#320
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:320
   def visit_singleton_class_node(node); end
 
   # __ENCODING__, __FILE__, __LINE__
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1113
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1113
   def visit_source_encoding_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1118
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1118
   def visit_source_file_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1122
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1122
   def visit_source_line_node(node); end
 
   # foo(*bar), def foo((bar, *baz)); end
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1128
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1128
   def visit_splat_node(node); end
 
   # A list of statements.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1146
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1146
   def visit_statements_node(node); end
 
   # "foo"
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#858
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:858
   def visit_string_node(node); end
 
   # super(foo)
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#671
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:671
   def visit_super_node(node); end
 
   # :foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#903
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:903
   def visit_symbol_node(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#579
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:579
   def visit_true_node(node); end
 
   # undef foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1157
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1157
   def visit_undef_node(node); end
 
   # unless foo; bar end, bar unless foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#727
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:727
   def visit_unless_node(node); end
 
   # until foo; bar end, bar until foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1163
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1163
   def visit_until_node(node); end
 
   # case foo; when bar; end
   #           ^^^^^^^^^^^^^
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1174
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1174
   def visit_when_node(node); end
 
   # while foo; bar end, bar while foo
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1168
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1168
   def visit_while_node(node); end
 
   # `foo`
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#881
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:881
   def visit_x_string_node(node); end
 
   # yield 1
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#686
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:686
   def visit_yield_node(node); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1286
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1286
   def arg_prefix_map(operator, name); end
 
   # `tail` is the range up to the trailing comma of `in a,`.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1762
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1762
   def array_pattern(begin_l, elements, end_l, tail); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1347
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1347
   def assign(target, operator, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1627
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1627
   def begin_body(body, rescue_bodies, else_l, else_body, ensure_l, ensure_body); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1590
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1590
   def begin_keyword(begin_l, body, end_l); end
 
   # --- begin, rescue, ensure ---------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1579
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1579
   def begin_node(begin_l, body, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1202
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1202
   def binary(type, left, operator, right); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1546
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1546
   def block_node(call, begin_l, parameters, body, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1396
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1396
   def call_write_target(node); end
 
   # Conditions give regexp and range literals a different meaning.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1510
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1510
   def check_condition(condition); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1214
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1214
   def check_duplicate_keys(pairs); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1937
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1937
   def check_regexp(parts, options, range); end
 
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1875
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1875
   def collapse_string_parts?(parts); end
 
   # --- source maps -------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1257
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1257
   def collection_map(begin_l, parts, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1492
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1492
   def compile_regexp(source, options); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1322
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1322
   def condition_map(keyword, condition, begin_l, body, else_l, else_body, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1775
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1775
   def const_pattern(const, begin_l, pattern, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1384
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1384
   def constant_path(type, node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1380
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1380
   def constant_target(name, range); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1210
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1210
   def diagnostic(level, reason, arguments, range); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1328
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1328
   def eh_keyword_map(body, keyword, bodies, else_l, else_body); end
 
   # The anonymous parameters that a method body is allowed to forward.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1706
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1706
   def find_forwarding(parameters); end
 
   # --- pattern matching --------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1750
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1750
   def guard_node(type, keyword, body); end
 
   # --- conditionals ------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1648
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1648
   def if_statement_map(node, predicate, statements, if_false); end
 
   # `{ foo: }` and the pattern `in { foo: }`.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1783
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1783
   def implicit_assoc(key, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1410
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1410
   def index(name, receiver, lbrack, indexes, rbrack); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1403
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1403
   def index_write_target(node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1206
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1206
   def join(left, right); end
 
   # --- compound builders -------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1343
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1343
   def keyword_cmd(type, keyword, lparen, args, rparen); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1308
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1308
   def keyword_map(keyword, begin_l, args, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1290
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1290
   def kwarg_map(label, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1812
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1812
   def match_hash_var(key); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1818
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1818
   def match_hash_var_from_str(begin_l, strings, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1456
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1456
   def match_op(receiver, operator, argument); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1754
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1754
   def match_rest(operator, name_location); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1721
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1721
   def multi_target_elements(node); end
 
   # --- node construction -------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1198
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1198
   def n(type, children, map); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#2090
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2090
   def non_interpolating_lines(unescaped, escaped, start_offset, percent_array); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1441
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1441
   def not_op(node); end
 
   # --- numbers -----------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1860
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1860
   def numeric(type, node, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1352
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1352
   def op_assign(target, operator, operator_l, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1830
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1830
   def pair_keyword(name, key_range, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1851
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1851
   def pair_quoted(begin_l, parts, end_l, value); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1945
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1945
   def percent_array_elements(node, opening); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#2003
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2003
   def push_heredoc_child(children, child); end
 
   # The parts of the key in `{ "foo": 1 }`, one for each of its lines.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1838
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1838
   def quoted_key_parts(key); end
 
   # --- ranges ------------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1231
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1231
   def r(location); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1925
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1925
   def regexp(node, parts); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1620
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1620
   def rescue_body(keyword, exceptions, assoc, variable, then_l, body); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1600
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1600
   def rescue_clause_body(node, clause); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1237
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1237
   def ro(start_offset, end_offset); end
 
   # The range of a semicolon between the two offsets, not looking past
   # newlines or comments. `end_offset` may be nil to search to the end.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1247
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1247
   def semicolon(start_offset, end_offset); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1295
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1295
   def send_map(receiver, dot, selector, begin_l = T.unsafe(nil), args = T.unsafe(nil), end_l = T.unsafe(nil)); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1281
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1281
   def send_unary_op_map(selector, argument); end
 
   # A regexp literal without interpolation that Ruby can compile declares
   # its named captures as local variables.
   #
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1468
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1468
   def static_regexp?(node); end
 
   # The source of the parts that are string literals, or interpolations
   # of nothing but string literals.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1482
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1482
   def static_string(parts); end
 
   # --- strings, symbols, regexps -----------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1871
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1871
   def str_internal(value, range); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1879
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1879
   def string_compose(begin_l, parts, end_l, heredoc: T.unsafe(nil)); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1269
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1269
   def string_map(begin_l, parts, end_l, heredoc: T.unsafe(nil)); end
 
   # The `parser` gem creates a string node for each line of a string whose
   # content spans several lines.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#2017
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2017
   def string_nodes_from_interpolation(node, opening); end
 
   # Splits the content of a single prism string node into the string nodes
   # the `parser` gem has for it, which "glues" lines together when a line
   # continuation is encountered.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#2031
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:2031
   def string_nodes_from_line_continuations(unescaped, escaped, start_offset, opening); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1889
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1889
   def symbol_compose(begin_l, parts, end_l); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1276
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1276
   def unary_op_map(operator, argument); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1375
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1375
   def variable_logical_write(type, operator, node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1370
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1370
   def variable_operator_write(type, node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1362
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1362
   def variable_write(type, node); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1899
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1899
   def visit_delimited_string_node(node, opening); end
 
   # Visit a heredoc that can be either a string or an xstring.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1965
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1965
   def visit_heredoc(node); end
 
   # --- loops -------------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1670
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1670
   def visit_loop(type, node, keyword_loc); end
 
   # --- parameters --------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1693
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1693
   def visit_positional_parameter(param); end
 
   # The calls that do not end up as a plain `send`. Returns nil for the rest.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1416
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1416
   def visit_special_call(node, name, arguments, block); end
 
   # --- blocks ------------------------------------------------------------
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1539
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1539
   def with_block(call, prism_block); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1728
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1728
   def with_forwarding(forwarding); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1736
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1736
   def with_pattern(in_pattern); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#1744
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:1744
   def within_pattern(&block); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#33
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:33
 RuboCop::AST::PrismCompiler::BLOCK_CALL_TYPES = T.let(T.unsafe(nil), Array)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#24
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:24
 RuboCop::AST::PrismCompiler::Collection = Parser::Source::Map::Collection
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#30
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:30
 RuboCop::AST::PrismCompiler::Condition = Parser::Source::Map::Condition
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#27
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:27
 RuboCop::AST::PrismCompiler::Constant = Parser::Source::Map::Constant
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#38
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:38
 RuboCop::AST::PrismCompiler::DUPLICATE_KEY_TYPES = T.let(T.unsafe(nil), Array)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#32
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:32
 RuboCop::AST::PrismCompiler::EMPTY = T.let(T.unsafe(nil), Array)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#29
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:29
 RuboCop::AST::PrismCompiler::Keyword = Parser::Source::Map::Keyword
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:23
 RuboCop::AST::PrismCompiler::Map = Parser::Source::Map
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#31
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:31
 RuboCop::AST::PrismCompiler::NODE_MAP = T.let(T.unsafe(nil), Hash)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#25
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:25
 RuboCop::AST::PrismCompiler::Operator = Parser::Source::Map::Operator
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#34
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:34
 RuboCop::AST::PrismCompiler::PERCENT_ARRAY = T.let(T.unsafe(nil), Array)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#22
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:22
 RuboCop::AST::PrismCompiler::Range = Parser::Source::Range
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#28
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:28
 RuboCop::AST::PrismCompiler::Send = Parser::Source::Map::Send
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_compiler.rb#26
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_compiler.rb:26
 RuboCop::AST::PrismCompiler::Variable = Parser::Source::Map::Variable
 
 # A syntax error or a warning that `parser` has no message for, reported
 # with the message of Prism.
 #
-# source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:7
 class RuboCop::AST::PrismDiagnostic < ::Parser::Diagnostic
-  # @return [PrismDiagnostic] a new instance of PrismDiagnostic
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:10
   def initialize(message, level, reason, location); end
 
-  # Returns the value of attribute message.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#8
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:8
   def message; end
 end
 
@@ -8201,24 +7417,19 @@ end
 # into the `parser` gem's format is deferred until the tokens are first
 # accessed. Building the tokens is a significant part of the translation
 # cost, and not every caller needs them.
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#33
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:33
 module RuboCop::AST::PrismLazyTokens
   # Same contract as `Parser::Base#tokenize`, except the tokens are
   # returned as a callable that performs the conversion when invoked.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#36
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:36
   def tokenize_deferred(source_buffer); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#54
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:54
   def deferred_tokens(source_buffer, tokens, offset_cache); end
 end
 
@@ -8231,279 +7442,195 @@ end
 # The code is kept close to the original, so that the fixes made there are
 # easy to carry over.
 #
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#19
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:19
 class RuboCop::AST::PrismLexer
   # Initialize the lexer with the given source buffer, prism tokens, and
   # offset cache.
   #
-  # @api private
-  # @return [PrismLexer] a new instance of PrismLexer
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#215
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:215
   def initialize(source_buffer, lexed, offset_cache); end
 
   # An array of tuples that contain prism tokens and their associated lex
   # state when they were lexed.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#208
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:208
   def lexed; end
 
   # A hash that maps offsets in bytes to offsets in characters.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#211
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:211
   def offset_cache; end
 
   # The Parser::Source::Buffer that the tokens were lexed from.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#204
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:204
   def source_buffer; end
 
   # Convert the prism tokens into the expected format for the parser gem.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#225
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:225
   def to_a; end
 
   private
 
   # `String#append_as_bytes` for the Ruby versions that do not have it.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#495
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:495
   def append_bytes(string, bytes); end
 
   # Wonky heredoc tab/spaces rules.
   # https://github.com/ruby/prism/blob/v1.3.0/src/prism.c#L10548-L10558
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#553
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:553
   def calculate_heredoc_whitespace(heredoc_token_index); end
 
   # Escape a byte value, given the control and meta flags.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#692
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:692
   def escape_build(value, control, meta); end
 
   # Read an escape out of the string scanner, given the control and meta
   # flags, and push the unescaped value into the result.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#700
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:700
   def escape_read(result, scanner, control, meta); end
 
   # Determine if characters preceded by a backslash should be escaped or not
   #
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#762
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:762
   def interpolation?(quote); end
 
   # Parse a complex from the string representation.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#524
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:524
   def parse_complex(value); end
 
   # Parse a float from the string representation.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#517
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:517
   def parse_float(value); end
 
   # Parse an integer from the string representation.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#510
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:510
   def parse_integer(value); end
 
   # Parse a rational from the string representation.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#539
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:539
   def parse_rational(value); end
 
   # Determine if the string is part of a %-style array.
   #
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#772
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:772
   def percent_array?(quote); end
 
   # For %-arrays whitespace, the parser gem only considers whitespace before the newline.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#749
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:749
   def percent_array_leading_whitespace(string); end
 
   # In a percent array, certain whitespace can be preceded with a backslash,
   # causing the following characters to be part of the previous element.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#741
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:741
   def percent_array_unescape(string); end
 
   # Creates a new parser range, taking prisms byte offsets into account
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#505
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:505
   def range(start_offset, end_offset); end
 
   # Regexp allow interpolation but are handled differently during unescaping
   #
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#767
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:767
   def regexp?(quote); end
 
   # `StringScanner#scan_byte` for the Ruby versions that do not have it.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#500
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:500
   def scan_byte(scanner); end
 
   # Certain strings are merged into a single string token.
   #
-  # @api private
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#675
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:675
   def simplify_string?(value, quote); end
 
   # Wonky heredoc tab/spaces rules.
   # https://github.com/ruby/prism/blob/v1.3.0/src/prism.c#L16528-L16545
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#598
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:598
   def trim_heredoc_whitespace(string, heredoc); end
 
   # Apply Ruby string escaping rules
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#632
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:632
   def unescape_string(string, quote); end
 end
 
 # When one of these delimiters is encountered, then the other
 # one is allowed to be escaped as well.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#624
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:624
 RuboCop::AST::PrismLexer::DELIMITER_SYMMETRY = T.let(T.unsafe(nil), Hash)
 
 # Escape sequences that have special and should appear unescaped in the resulting string.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#615
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:615
 RuboCop::AST::PrismLexer::ESCAPES = T.let(T.unsafe(nil), Hash)
 
 # Heredocs are complex and require us to keep track of a bit of info to refer to later
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
 class RuboCop::AST::PrismLexer::HeredocData < ::Struct
-  # Returns the value of attribute common_whitespace
-  #
-  # @return [Object] the current value of common_whitespace
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
   def common_whitespace; end
 
-  # Sets the attribute common_whitespace
-  #
-  # @param value [Object] the value to set the attribute common_whitespace to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
   def common_whitespace=(_); end
 
-  # Returns the value of attribute identifier
-  #
-  # @return [Object] the current value of identifier
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
   def identifier; end
 
-  # Sets the attribute identifier
-  #
-  # @param value [Object] the value to set the attribute identifier to.
-  # @return [Object] the newly set value
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
   def identifier=(_); end
 
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
     def [](*_arg0); end
 
-    # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
     def inspect; end
 
-    # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
     def keyword_init?; end
 
-    # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
     def members; end
 
-    # source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#199
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:199
     def new(*_arg0); end
   end
 end
 
 # https://github.com/whitequark/parser/blob/v3.3.6.0/lib/parser/lexer-strings.rl#L14
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#628
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:628
 RuboCop::AST::PrismLexer::REGEXP_META_CHARACTERS = T.let(T.unsafe(nil), Array)
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#221
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:221
 RuboCop::AST::PrismLexer::Range = Parser::Source::Range
 
 # The direct translating of types between the two lexers.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#25
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:25
 RuboCop::AST::PrismLexer::TYPES = T.let(T.unsafe(nil), Hash)
 
 # These tokens are always skipped
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_lexer.rb#21
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_lexer.rb:21
 RuboCop::AST::PrismLexer::TYPES_ALWAYS_SKIP = T.let(T.unsafe(nil), Set)
 
 # Parses a source with Prism and builds the AST, the comments, the tokens
@@ -8513,86 +7640,59 @@ RuboCop::AST::PrismLexer::TYPES_ALWAYS_SKIP = T.let(T.unsafe(nil), Set)
 #
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#22
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:22
 class RuboCop::AST::PrismParser
-  # @api private
-  # @param prism [#parse_lex] what provides the result of Prism
   # @param ruby_version [Float] the Ruby version to parse the source as
-  # @return [PrismParser] a new instance of PrismParser
+  # @param prism [#parse_lex] what provides the result of Prism
   #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:32
   def initialize(ruby_version, prism: T.unsafe(nil)); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:28
   def diagnostics; end
 
-  # @api private
   # @return [Array] the AST, the comments and a callable that returns the
   #   tokens in the format of the `parser` gem
   #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:51
   def tokenize_deferred(source_buffer); end
 
   private
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#91
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:91
   def build_ast(program); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#95
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:95
   def build_comments(comments); end
 
   # Prism counts in bytes, `parser` in characters.
   #
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#73
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:73
   def build_offset_cache(source); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#99
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:99
   def deferred_tokens(tokens); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#112
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:112
   def error_diagnostic(error); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#66
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:66
   def prism_options; end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#103
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:103
   def process_diagnostics(result); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#85
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:85
   def range(location); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#184
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:184
   def warning_diagnostic(warning); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#23
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:23
 RuboCop::AST::PrismParser::Diagnostic = Parser::Diagnostic
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/prism_parser.rb#24
+# pkg:gem/rubocop-ast#lib/rubocop/ast/prism_parser.rb:24
 RuboCop::AST::PrismParser::PRISM_VERSIONS = T.let(T.unsafe(nil), Hash)
 
 # A `Prism` interface's class that provides a fixed `Prism::ParseLexResult` instead of parsing.
@@ -8601,14 +7701,12 @@ RuboCop::AST::PrismParser::PRISM_VERSIONS = T.let(T.unsafe(nil), Hash)
 # rather than parsing the source code.  When the parse result is already available externally,
 # such as in Ruby LSP, the Prism parsing process can be bypassed.
 #
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:12
 class RuboCop::AST::PrismPreparsed
-  # @return [PrismPreparsed] a new instance of PrismPreparsed
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:13
   def initialize(prism_result); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:23
   def parse_lex(_source, **_prism_options); end
 end
 
@@ -8616,13 +7714,13 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all `arg` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/procarg0_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/procarg0_node.rb:8
 class RuboCop::AST::Procarg0Node < ::RuboCop::AST::ArgNode
   # Returns the name of an argument.
   #
   # @return [Symbol, nil] the name of the argument
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/procarg0_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/procarg0_node.rb:12
   def name; end
 end
 
@@ -8630,156 +7728,129 @@ end
 # and other information such as disabled lines for cops.
 # It also provides a convenient way to access source lines.
 #
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#69
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:69
 class RuboCop::AST::ProcessedSource
-  # @return [ProcessedSource] a new instance of ProcessedSource
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#119
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:119
   def initialize(source, ruby_version, path = T.unsafe(nil), parser_engine: T.unsafe(nil), prism_result: T.unsafe(nil)); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#160
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:160
   def [](*args); end
 
-  # Returns the value of attribute ast.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def ast; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#139
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:139
   def ast_with_comments; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#199
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:199
   def blank?; end
 
-  # Returns the value of attribute buffer.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def buffer; end
 
   # Raw source checksum for tracking infinite loops.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#171
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:171
   def checksum; end
 
   # @return [Comment, nil] the comment at that line, if any.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#204
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:204
   def comment_at_line(line); end
 
-  # Consider using `each_comment_in_lines` instead
-  #
   # @deprecated use contains_comment?
-  # @return [Boolean] if any of the lines in the given `source_range` has a comment.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#230
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:230
   def commented?(source_range); end
 
-  # Returns the value of attribute comments.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def comments; end
 
+  # @deprecated Use `each_comment_in_lines`
   # Should have been called `comments_before_or_at_line`. Doubtful it has of any valid use.
   #
-  # @deprecated Use `each_comment_in_lines`
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#234
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:234
   def comments_before_line(line); end
 
+  # @return [Boolean] if any of the lines in the given `source_range` has a comment.
   # Consider using `each_comment_in_lines` instead
   #
-  # @return [Boolean] if any of the lines in the given `source_range` has a comment.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#226
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:226
   def contains_comment?(source_range); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#250
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:250
   def current_line(token); end
 
-  # Returns the value of attribute diagnostics.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def diagnostics; end
 
   # @deprecated Use `comments.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#176
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:176
   def each_comment(&block); end
 
   # Enumerates on the comments contained with the given `line_range`
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#214
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:214
   def each_comment_in_lines(line_range); end
 
   # @deprecated Use `tokens.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#186
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:186
   def each_token(&block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#195
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:195
   def file_path; end
 
   # @deprecated Use `comment_at_line`, `each_comment_in_lines`, or `comments.find`
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#181
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:181
   def find_comment(&block); end
 
   # @deprecated Use `tokens.find`
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#191
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:191
   def find_token(&block); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#284
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:284
   def first_token_of(range_or_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#254
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:254
   def following_line(token); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#288
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:288
   def last_token_of(range_or_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#258
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:258
   def line_indentation(line_number); end
 
   # @return [Boolean] if the given line number has a comment.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#209
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:209
   def line_with_comment?(line); end
 
   # Returns the source lines, line break characters removed, excluding a
   # possible __END__ and everything that comes after.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#147
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:147
   def lines; end
 
-  # Returns the value of attribute parser_engine.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def parser_engine; end
 
-  # Returns the value of attribute parser_error.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def parser_error; end
 
-  # Returns the value of attribute path.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def path; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#244
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:244
   def preceding_line(token); end
 
-  # Returns the value of attribute raw_source.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def raw_source; end
 
-  # Returns the value of attribute ruby_version.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#79
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:79
   def ruby_version; end
 
   # The tokens list is out of order when a heredoc is passed as a method
@@ -8787,85 +7858,79 @@ class RuboCop::AST::ProcessedSource
   # commonly, whenever the source contains comments, whose tokens the
   # lexer emits out of band.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#296
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:296
   def sorted_tokens; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#238
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:238
   def start_with?(string); end
 
   # The tokens of the source. With the prism engine the tokens are built
   # lazily on first access, since their conversion is costly and not
   # every caller needs them.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#268
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:268
   def tokens; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#278
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:278
   def tokens_within(range_or_node); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#164
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:164
   def valid_syntax?; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#334
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:334
   def comment_index; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#485
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:485
   def create_parser(ruby_version, parser_engine, prism_result); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#527
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:527
   def first_token_index(range_or_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#532
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:532
   def last_token_index(range_or_node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#513
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:513
   def normalize_parser_engine(parser_engine, ruby_version); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#340
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:340
   def parse(source, ruby_version, parser_engine, prism_result); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#391
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:391
   def parse_and_lex(parser); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#409
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:409
   def parser_class(ruby_version, parser_engine); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#399
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:399
   def parser_tokens; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#314
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:314
   def sort_tokens; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#537
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:537
   def source_range(range_or_node); end
 
   # The tokens may be an already converted array, or a deferred conversion
   # to be performed when the tokens are first accessed.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#361
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:361
   def store_tokens(tokens); end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#369
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:369
   def tokenize(parser); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#308
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:308
   def tokens_sorted?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#478
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:478
   def translation_parser(ruby_version, prism); end
 
   # `__END__` only starts a data section when it isn't nested inside a
   # string or heredoc, which is what the last token's line disambiguates.
   #
-  # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#323
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:323
   def trim_lines_after_data_marker(all_lines); end
 
   class << self
@@ -8879,50 +7944,47 @@ class RuboCop::AST::ProcessedSource
     #
     # @return [Symbol] `:parser_whitequark`, `:parser_prism` or `:prism`
     #
-    # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#96
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:96
     def default_parser_engine(ruby_version); end
 
-    # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#82
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:82
     def from_file(path, ruby_version, parser_engine: T.unsafe(nil)); end
 
     # Subclasses of the prism translation parsers with lazily built tokens.
-    #
     # @api private
     #
-    # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#114
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:114
     def lazy_tokens_parser_class(base); end
 
     # Whether the `parser` gem is installed. The `parser_whitequark` and
     # `parser_prism` engines need it, the `prism` engine does not.
     #
-    # @return [Boolean]
-    #
-    # source://rubocop-ast//lib/rubocop/ast/processed_source.rb#108
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:108
     def parser_gem_available?; end
   end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#73
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:73
 RuboCop::AST::ProcessedSource::INVALID_LEVELS = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#76
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:76
 RuboCop::AST::ProcessedSource::PARSER_ENGINES = T.let(T.unsafe(nil), Array)
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/processed_source.rb#71
+# pkg:gem/rubocop-ast#lib/rubocop/ast/processed_source.rb:71
 RuboCop::AST::ProcessedSource::STRING_SOURCE_NAME = T.let(T.unsafe(nil), String)
 
 # A node extension for `irange` and `erange` nodes. This will be used in
 # place of a plain node when the builder constructs the AST, making its
 # methods available to all `irange` and `erange` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/range_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/range_node.rb:8
 class RuboCop::AST::RangeNode < ::RuboCop::AST::Node
-  # source://rubocop-ast//lib/rubocop/ast/node/range_node.rb#9
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/range_node.rb:9
   def begin; end
 
-  # source://rubocop-ast//lib/rubocop/ast/node/range_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/range_node.rb:13
   def end; end
 end
 
@@ -8930,7 +7992,7 @@ end
 # node when the builder constructs the AST, making its methods available to
 # all `rational` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/rational_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/rational_node.rb:8
 class RuboCop::AST::RationalNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
   include ::RuboCop::AST::NumericNode
@@ -8940,128 +8002,126 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `regexp` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:8
 class RuboCop::AST::RegexpNode < ::RuboCop::AST::Node
   # @return [String] a string of regexp content
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:37
   def content; end
 
   # @return [Bool] if char is one of the delimiters
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#57
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:57
   def delimiter?(char); end
 
   # @return [String] the regexp delimiters (without %r)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#52
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:52
   def delimiters; end
 
   # @return [Bool] if regexp uses the extended regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#72
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:72
   def extended?; end
 
   # @return [Bool] if regexp uses the fixed-encoding regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#92
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:92
   def fixed_encoding?; end
 
   # @return [Bool] if regexp uses the ignore-case regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#77
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:77
   def ignore_case?; end
 
   # @return [Bool] if regexp contains interpolation
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#62
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:62
   def interpolation?; end
 
   # @return [Bool] if regexp uses the multiline regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#67
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:67
   def multiline_mode?; end
 
   # @return [Bool] if regexp uses the no-encoding regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#87
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:87
   def no_encoding?; end
 
   # NOTE: The 'o' option is ignored.
   #
   # @return [Integer] the Regexp option bits as returned by Regexp#options
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#32
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:32
   def options; end
 
   # @return [Bool] if the regexp is a %r{...} literal (using any delimiters)
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#47
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:47
   def percent_r_literal?; end
 
   # @return [RuboCop::AST::Node] a regopt node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:25
   def regopt; end
 
   # @return [Bool] if regexp uses the single-interpolation regopt
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:82
   def single_interpolation?; end
 
   # @return [Bool] if the regexp is a /.../ literal
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#42
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:42
   def slash_literal?; end
 
   # @return [Regexp] a regexp of this node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:20
   def to_regexp; end
 
   private
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:98
   def regopt_include?(option); end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/regexp_node.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/regexp_node.rb:9
 RuboCop::AST::RegexpNode::OPTIONS = T.let(T.unsafe(nil), Hash)
 
 # A node extension for `resbody` nodes. This will be used in place of a
 # plain node when the builder constructs the AST, making its methods
 # available to all `resbody` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/resbody_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/resbody_node.rb:8
 class RuboCop::AST::ResbodyNode < ::RuboCop::AST::Node
   # Returns the body of the `rescue` clause.
   #
   # @return [Node, nil] The body of the `resbody`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/resbody_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/resbody_node.rb:12
   def body; end
 
   # Returns the index of the `resbody` branch within the exception handling statement.
   #
   # @return [Integer] the index of the `resbody` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/resbody_node.rb#40
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/resbody_node.rb:40
   def branch_index; end
 
   # Returns the exception variable of the `rescue` clause.
   #
   # @return [Node, nil] The exception variable of the `resbody`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/resbody_node.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/resbody_node.rb:33
   def exception_variable; end
 
   # Returns an array of all the exceptions in the `rescue` clause.
   #
   # @return [Array<Node>] an array of exception nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/resbody_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/resbody_node.rb:19
   def exceptions; end
 end
 
@@ -9069,29 +8129,28 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `rescue` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:8
 class RuboCop::AST::RescueNode < ::RuboCop::AST::Node
   # Returns the body of the rescue node.
   #
   # @return [Node, nil] The body of the rescue node.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:12
   def body; end
 
   # Returns an array of all the rescue branches in the exception handling statement.
   #
+  # @return [Array<Node, nil>] an array of the bodies of the rescue branches
   # and the else (if any). Note that these bodies could be nil.
   #
-  # @return [Array<Node, nil>] an array of the bodies of the rescue branches
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#27
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:27
   def branches; end
 
   # Checks whether this exception handling statement has an `else` branch.
   #
   # @return [Boolean] whether the exception handling statement has an `else` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#44
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:44
   def else?; end
 
   # Returns the else branch of the exception handling statement, if any.
@@ -9099,14 +8158,14 @@ class RuboCop::AST::RescueNode < ::RuboCop::AST::Node
   # @return [Node] the else branch node of the exception handling statement
   # @return [nil] if the exception handling statement does not have an else branch.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:37
   def else_branch; end
 
   # Returns an array of all the rescue branches in the exception handling statement.
   #
   # @return [Array<ResbodyNode>] an array of `resbody` nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/rescue_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/rescue_node.rb:19
   def resbody_branches; end
 end
 
@@ -9114,47 +8173,42 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `return` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/return_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/return_node.rb:8
 class RuboCop::AST::ReturnNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::WrappedArguments
 end
 
 # Responsible for compatibility with main gem
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/rubocop_compatibility.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/rubocop_compatibility.rb:8
 module RuboCop::AST::RuboCopCompatibility
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/rubocop_compatibility.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/rubocop_compatibility.rb:13
   def rubocop_loaded; end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/rubocop_compatibility.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/rubocop_compatibility.rb:9
 RuboCop::AST::RuboCopCompatibility::INCOMPATIBLE_COPS = T.let(T.unsafe(nil), Hash)
 
 # A node extension for `sclass` nodes. This will be used in place of a
 # plain node when the builder constructs the AST, making its methods
 # available to all `sclass` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/self_class_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/self_class_node.rb:8
 class RuboCop::AST::SelfClassNode < ::RuboCop::AST::Node
   # The body of this `sclass` node.
   #
   # @return [Node, nil] the body of the class
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/self_class_node.rb#19
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/self_class_node.rb:19
   def body; end
 
   # The identifier for this `sclass` node. (Always `self`.)
   #
   # @return [Node] the identifier of the class
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/self_class_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/self_class_node.rb:12
   def identifier; end
 end
 
@@ -9162,24 +8216,22 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `send` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/send_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/send_node.rb:8
 class RuboCop::AST::SendNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::ParameterizedNode::RestArguments
   include ::RuboCop::AST::MethodIdentifierPredicates
   include ::RuboCop::AST::MethodDispatchNode
 
-  # source://rubocop-ast//lib/rubocop/ast/node/send_node.rb#13
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/send_node.rb:13
   def attribute_accessor?(param0 = T.unsafe(nil)); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/send_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/send_node.rb:18
   def send_type?; end
 
   private
 
-  # source://rubocop-ast//lib/rubocop/ast/node/send_node.rb#24
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/send_node.rb:24
   def first_argument_index; end
 end
 
@@ -9188,11 +8240,11 @@ end
 #
 # @see https://www.rubydoc.info/gems/ast/AST/Sexp
 #
-# source://rubocop-ast//lib/rubocop/ast/sexp.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/sexp.rb:9
 module RuboCop::AST::Sexp
   # Creates a {Node} with type `type` and children `children`.
   #
-  # source://rubocop-ast//lib/rubocop/ast/sexp.rb#11
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/sexp.rb:11
   def s(type, *children); end
 end
 
@@ -9200,55 +8252,52 @@ end
 # in place of a plain node when the builder constructs the AST, making
 # its methods available to all `str` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:8
 class RuboCop::AST::StrNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#26
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:26
   def character_literal?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#22
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:22
   def double_quoted?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:30
   def heredoc?; end
 
   # Checks whether the string literal is delimited by percent brackets.
   #
   # @overload percent_literal?
-  # @overload percent_literal?
+  #   Check for any string percent literal.
+  #
+  # @overload percent_literal?(type)
+  #   Check for a string percent literal of type `type`.
+  #
   # @param type [Symbol] an optional percent literal type
+  #
   # @return [Boolean] whether the string is enclosed in percent brackets
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#45
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:45
   def percent_literal?(type = T.unsafe(nil)); end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:18
   def single_quoted?; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/node/str_node.rb#11
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/str_node.rb:11
 RuboCop::AST::StrNode::PERCENT_LITERAL_TYPES = T.let(T.unsafe(nil), Hash)
 
 # A node extension for `super`- and `zsuper` nodes. This will be used in
 # place of a plain node when the builder constructs the AST, making its
 # methods available to all `super`- and `zsuper` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/super_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/super_node.rb:8
 class RuboCop::AST::SuperNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::MethodIdentifierPredicates
   include ::RuboCop::AST::MethodDispatchNode
 
-  # source://rubocop-ast//lib/rubocop/ast/node/super_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/super_node.rb:20
   def arguments; end
 
   # Custom destructuring method. This can be used to normalize
@@ -9256,7 +8305,7 @@ class RuboCop::AST::SuperNode < ::RuboCop::AST::Node
   #
   # @return [Array] the different parts of the `super` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/super_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/super_node.rb:16
   def node_parts; end
 end
 
@@ -9264,166 +8313,118 @@ end
 # plain node when the builder constructs the AST, making its methods
 # available to all `sym` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/symbol_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/symbol_node.rb:8
 class RuboCop::AST::SymbolNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::BasicLiteralNode
 end
 
 # A basic wrapper around Parser's tokens.
 #
-# source://rubocop-ast//lib/rubocop/ast/token.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:6
 class RuboCop::AST::Token
-  # @return [Token] a new instance of Token
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#18
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:18
   def initialize(pos, type, text); end
 
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#33
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:33
   def begin_pos; end
 
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#29
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:29
   def column; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#102
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:102
   def comma?; end
 
   # Type Predicates
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#58
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:58
   def comment?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#106
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:106
   def dot?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#118
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:118
   def end?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#37
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:37
   def end_pos; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#122
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:122
   def equal_sign?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#66
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:66
   def left_array_bracket?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#82
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:82
   def left_brace?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#74
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:74
   def left_bracket?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#86
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:86
   def left_curly_brace?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#94
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:94
   def left_parens?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#70
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:70
   def left_ref_bracket?; end
 
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#25
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:25
   def line; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#126
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:126
   def new_line?; end
 
-  # Returns the value of attribute pos.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:10
   def pos; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#110
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:110
   def regexp_dots?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#114
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:114
   def rescue_modifier?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#78
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:78
   def right_bracket?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#90
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:90
   def right_curly_brace?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#98
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:98
   def right_parens?; end
 
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#62
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:62
   def semicolon?; end
 
   # Checks if there is whitespace after token
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#46
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:46
   def space_after?; end
 
   # Checks if there is whitespace before token
   #
-  # @return [Boolean]
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#51
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:51
   def space_before?; end
 
-  # Returns the value of attribute text.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:10
   def text; end
 
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#41
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:41
   def to_s; end
 
-  # Returns the value of attribute type.
-  #
-  # source://rubocop-ast//lib/rubocop/ast/token.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:10
   def type; end
 
   class << self
-    # source://rubocop-ast//lib/rubocop/ast/token.rb#12
+    # pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:12
     def from_parser_token(parser_token); end
   end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/token.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:8
 RuboCop::AST::Token::LEFT_CURLY_TYPES = T.let(T.unsafe(nil), Array)
 
-# source://rubocop-ast//lib/rubocop/ast/token.rb#7
+# pkg:gem/rubocop-ast#lib/rubocop/ast/token.rb:7
 RuboCop::AST::Token::LEFT_PAREN_TYPES = T.let(T.unsafe(nil), Array)
 
 # Provides methods for traversing an AST.
@@ -9431,462 +8432,451 @@ RuboCop::AST::Token::LEFT_PAREN_TYPES = T.let(T.unsafe(nil), Array)
 # Override methods to perform custom processing. Remember to call `super`
 # if you want to recursively process descendant nodes.
 #
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#9
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:9
 module RuboCop::AST::Traversal
   extend ::RuboCop::AST::Traversal::CallbackCompiler
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on___ENCODING__(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on___FILE__(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on___LINE__(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_alias(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_and(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_and_asgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_arg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_arg_expr(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_args(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_array(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_array_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_array_pattern_with_tail(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_back_ref(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_begin(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_block(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_block_pass(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_blockarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_blocknilarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_break(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_case(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_case_match(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_casgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_cbase(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_class(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_complex(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_const(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_const_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_csend(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_cvar(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_cvasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_def(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_defined?(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_defs(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_dstr(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_dsym(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_eflipflop(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_empty_else(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_ensure(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_erange(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_false(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_find_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_float(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_for(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_forward_arg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_forward_args(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_forwarded_args(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_forwarded_kwrestarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_forwarded_restarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_gvar(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_gvasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_hash(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_hash_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_if(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_if_guard(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_iflipflop(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_in_match(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_in_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_index(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_indexasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_int(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_irange(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_itblock(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_ivar(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_ivasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwargs(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwbegin(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwnilarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwoptarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwrestarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_kwsplat(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_lambda(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_lvar(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_lvasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_masgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_alt(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_as(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_current_line(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_nil_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_pattern(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_pattern_p(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_rest(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_var(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_with_lvasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_match_with_trailing_comma(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_mlhs(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_module(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_mrasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_next(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_nil(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_not(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_nth_ref(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_numblock(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_op_asgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_optarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_or(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_or_asgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_pair(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_pin(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_postexe(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_preexe(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_procarg0(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_rasgn(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_rational(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_redo(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_regexp(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_regopt(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_resbody(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_rescue(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_restarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_retry(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_return(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_sclass(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_self(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_send(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_shadowarg(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_splat(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_str(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_super(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_sym(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_true(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_undef(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_unless_guard(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_until(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_until_post(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_when(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#43
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:43
   def on_while(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_while_post(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_xstr(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_yield(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#50
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:50
   def on_zsuper(node); end
 
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#17
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:17
   def walk(node); end
 end
 
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#25
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:25
 module RuboCop::AST::Traversal::CallbackCompiler
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#54
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:54
   def body(child_node_types, expected_children_count); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#68
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:68
   def children_count_check_code(range); end
 
-  # @api private
-  #
-  # source://rubocop-ast//lib/rubocop/ast/traversal.rb#38
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:38
   def def_callback(type, *child_node_types, expected_children_count: T.unsafe(nil), body: T.unsafe(nil)); end
 end
 
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#26
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:26
 RuboCop::AST::Traversal::CallbackCompiler::SEND = T.let(T.unsafe(nil), String)
 
 # How a particular child node should be visited. For example, if a child node
 # can be nil it should be guarded behind a nil check. Or, if a child node is a literal
 # (like a symbol) then the literal itself should not be visited.
 #
-# @api private
-#
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#32
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:32
 RuboCop::AST::Traversal::CallbackCompiler::TEMPLATE = T.let(T.unsafe(nil), Hash)
 
 # Only for debugging.
-#
 # @api private
 #
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#12
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:12
 class RuboCop::AST::Traversal::DebugError < ::RuntimeError; end
 
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#110
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:110
 RuboCop::AST::Traversal::NO_CHILD_NODES = T.let(T.unsafe(nil), Set)
 
-# source://rubocop-ast//lib/rubocop/ast/traversal.rb#15
+# pkg:gem/rubocop-ast#lib/rubocop/ast/traversal.rb:15
 RuboCop::AST::Traversal::TYPE_TO_METHOD = T.let(T.unsafe(nil), Hash)
 
 # A node extension for `until` nodes. This will be used in place of a plain
 # node when the builder constructs the AST, making its methods available
 # to all `until` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/until_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/until_node.rb:8
 class RuboCop::AST::UntilNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConditionalNode
   include ::RuboCop::AST::ModifierNode
@@ -9895,7 +8885,7 @@ class RuboCop::AST::UntilNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `until` node has a `do` keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/until_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/until_node.rb:30
   def do?; end
 
   # Returns the inverse keyword of the `until` node as a string.
@@ -9903,14 +8893,14 @@ class RuboCop::AST::UntilNode < ::RuboCop::AST::Node
   #
   # @return [String] the inverse keyword of the `until` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/until_node.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/until_node.rb:23
   def inverse_keyword; end
 
   # Returns the keyword of the `until` statement as a string.
   #
   # @return [String] the keyword of the `until` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/until_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/until_node.rb:15
   def keyword; end
 end
 
@@ -9918,57 +8908,57 @@ end
 # This will be used in place of a plain node when the builder constructs
 # the AST, making its methods available to all assignment nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/var_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/var_node.rb:8
 class RuboCop::AST::VarNode < ::RuboCop::AST::Node
   # @return [Symbol] The name of the variable.
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/var_node.rb#10
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/var_node.rb:10
   def name; end
 end
 
-# source://rubocop-ast//lib/rubocop/ast/version.rb#5
+# pkg:gem/rubocop-ast#lib/rubocop/ast/version.rb:5
 module RuboCop::AST::Version; end
 
-# source://rubocop-ast//lib/rubocop/ast/version.rb#6
+# pkg:gem/rubocop-ast#lib/rubocop/ast/version.rb:6
 RuboCop::AST::Version::STRING = T.let(T.unsafe(nil), String)
 
 # A node extension for `when` nodes. This will be used in place of a plain
 # node when the builder constructs the AST, making its methods available
 # to all `when` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:8
 class RuboCop::AST::WhenNode < ::RuboCop::AST::Node
   # Returns the body of the `when` node.
   #
   # @return [Node, nil] the body of the `when` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#42
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:42
   def body; end
 
   # Returns the index of the `when` branch within the `case` statement.
   #
   # @return [Integer] the index of the `when` branch
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#28
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:28
   def branch_index; end
 
   # Returns an array of all the conditions in the `when` branch.
   #
   # @return [Array<Node>] an array of condition nodes
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#12
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:12
   def conditions; end
 
   # @deprecated Use `conditions.each`
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#17
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:17
   def each_condition(&block); end
 
   # Checks whether the `when` node has a `then` keyword.
   #
   # @return [Boolean] whether the `when` node has a `then` keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/when_node.rb#35
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/when_node.rb:35
   def then?; end
 end
 
@@ -9976,7 +8966,7 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `while` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/while_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/while_node.rb:8
 class RuboCop::AST::WhileNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ConditionalNode
   include ::RuboCop::AST::ModifierNode
@@ -9985,7 +8975,7 @@ class RuboCop::AST::WhileNode < ::RuboCop::AST::Node
   #
   # @return [Boolean] whether the `while` node has a `do` keyword
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/while_node.rb#30
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/while_node.rb:30
   def do?; end
 
   # Returns the inverse keyword of the `while` node as a string.
@@ -9993,14 +8983,14 @@ class RuboCop::AST::WhileNode < ::RuboCop::AST::Node
   #
   # @return [String] the inverse keyword of the `while` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/while_node.rb#23
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/while_node.rb:23
   def inverse_keyword; end
 
   # Returns the keyword of the `while` statement as a string.
   #
   # @return [String] the keyword of the `while` statement
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/while_node.rb#15
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/while_node.rb:15
   def keyword; end
 end
 
@@ -10008,13 +8998,13 @@ end
 # node when the builder constructs the AST, making its methods available
 # to all `yield` nodes within RuboCop.
 #
-# source://rubocop-ast//lib/rubocop/ast/node/yield_node.rb#8
+# pkg:gem/rubocop-ast#lib/rubocop/ast/node/yield_node.rb:8
 class RuboCop::AST::YieldNode < ::RuboCop::AST::Node
   include ::RuboCop::AST::ParameterizedNode
   include ::RuboCop::AST::MethodIdentifierPredicates
   include ::RuboCop::AST::MethodDispatchNode
 
-  # source://rubocop-ast//lib/rubocop/ast/node/yield_node.rb#20
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/yield_node.rb:20
   def arguments; end
 
   # Custom destructuring method. This can be used to normalize
@@ -10022,7 +9012,7 @@ class RuboCop::AST::YieldNode < ::RuboCop::AST::Node
   #
   # @return [Array] the different parts of the `send` node
   #
-  # source://rubocop-ast//lib/rubocop/ast/node/yield_node.rb#16
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/node/yield_node.rb:16
   def node_parts; end
 end
 
@@ -10032,8 +9022,8 @@ class RuboCop::ConfigValidator; end
 
 # Similar to `Forwardable#def_delegators`, but simpler & faster
 #
-# source://rubocop-ast//lib/rubocop/ast/utilities/simple_forwardable.rb#5
+# pkg:gem/rubocop-ast#lib/rubocop/ast/utilities/simple_forwardable.rb:5
 module RuboCop::SimpleForwardable
-  # source://rubocop-ast//lib/rubocop/ast/utilities/simple_forwardable.rb#6
+  # pkg:gem/rubocop-ast#lib/rubocop/ast/utilities/simple_forwardable.rb:6
   def def_delegators(accessor, *methods); end
 end

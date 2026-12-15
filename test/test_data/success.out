@@ -1,17 +1,14 @@
-test/test_data/success.rb:14: Expected `Typed::Result[Integer, String]` but found `T.any(Typed::Success[String], Typed::Failure[String])` for method result type https://srb.help/7005
-    14 |  end
-          ^^^
+test/test_data/success.rb:10: Expected `Typed::Result[Integer, String]` but found `Typed::Success[String]` for method result type https://srb.help/7005
+    10 |      Typed::Success.new("1")
+              ^^^^^^^^^^^^^^^^^^^^^^^
   Expected `Typed::Result[Integer, String]` for result type of method `test_generic_initializer`:
     test/test_data/success.rb:8:
      8 |  def test_generic_initializer(should_succeed)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  Got `T.any(Typed::Success[String], Typed::Failure[String])` originating from:
+  Got `Typed::Success[String]` originating from:
     test/test_data/success.rb:10:
     10 |      Typed::Success.new("1")
               ^^^^^^^^^^^^^^^^^^^^^^^
-    test/test_data/success.rb:12:
-    12 |      Typed::Failure.new("")
-              ^^^^^^^^^^^^^^^^^^^^^^
   Detailed explanation:
     `String` is not a subtype of `Integer` for covariant type member `Typed::Result::Payload`
 
@@ -38,6 +35,6 @@ test/test_data/success.rb:33: Method `upcase` does not exist on `Integer` compon
     test/test_data/success.rb:33: Replace with `phase`
     33 |    success.payload_or(1).upcase
                                   ^^^^^^
-    https://github.com/sorbet/sorbet/tree/158cf5f0c07f368b7f2495fb6f6f8b9502560e7a/rbi/core/integer.rbi#L957: Defined here
-     957 |  def phase(); end
+    https://github.com/sorbet/sorbet/tree/2a95004617b49e38d0074ddbb29f518a63f68c53/rbi/core/integer.rbi#L991: Defined here
+     991 |  def phase(); end
             ^^^^^^^^^^^

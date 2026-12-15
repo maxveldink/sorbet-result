@@ -5,13 +5,13 @@
 # Please instead update this file by running `bin/tapioca gem language_server-protocol`.
 
 
-# source://language_server-protocol//lib/language_server/protocol/version.rb#1
+# pkg:gem/language_server-protocol#lib/language_server/protocol/version.rb:1
 module LanguageServer; end
 
-# source://language_server-protocol//lib/language_server/protocol/version.rb#2
+# pkg:gem/language_server-protocol#lib/language_server/protocol/version.rb:2
 module LanguageServer::Protocol; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant.rb#3
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant.rb:3
 module LanguageServer::Protocol::Constant; end
 
 # The kind of a code action.
@@ -23,22 +23,22 @@ module LanguageServer::Protocol::Constant; end
 # to the server during initialization.
 # A set of predefined code action kinds.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:14
 module LanguageServer::Protocol::Constant::CodeActionKind; end
 
 # Empty kind.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:18
 LanguageServer::Protocol::Constant::CodeActionKind::EMPTY = T.let(T.unsafe(nil), String)
 
 # Base kind for quickfix actions: 'quickfix'.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:22
 LanguageServer::Protocol::Constant::CodeActionKind::QUICK_FIX = T.let(T.unsafe(nil), String)
 
 # Base kind for refactoring actions: 'refactor'.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:26
 LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR = T.let(T.unsafe(nil), String)
 
 # Base kind for refactoring extraction actions: 'refactor.extract'.
@@ -51,7 +51,7 @@ LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR = T.let(T.unsafe(ni
 # - Extract interface from class
 # - ...
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#38
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:38
 LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR_EXTRACT = T.let(T.unsafe(nil), String)
 
 # Base kind for refactoring inline actions: 'refactor.inline'.
@@ -63,7 +63,7 @@ LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR_EXTRACT = T.let(T.u
 # - Inline constant
 # - ...
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#49
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:49
 LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR_INLINE = T.let(T.unsafe(nil), String)
 
 # Base kind for refactoring rewrite actions: 'refactor.rewrite'.
@@ -77,14 +77,14 @@ LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR_INLINE = T.let(T.un
 # - Move method to base class
 # - ...
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#62
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:62
 LanguageServer::Protocol::Constant::CodeActionKind::REFACTOR_REWRITE = T.let(T.unsafe(nil), String)
 
 # Base kind for source actions: `source`.
 #
 # Source code actions apply to the entire file.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#68
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:68
 LanguageServer::Protocol::Constant::CodeActionKind::SOURCE = T.let(T.unsafe(nil), String)
 
 # Base kind for a 'fix all' source action: `source.fixAll`.
@@ -93,18 +93,18 @@ LanguageServer::Protocol::Constant::CodeActionKind::SOURCE = T.let(T.unsafe(nil)
 # do not require user input. They should not suppress errors or perform
 # unsafe fixes such as generating new types or classes.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#81
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:81
 LanguageServer::Protocol::Constant::CodeActionKind::SOURCE_FIX_ALL = T.let(T.unsafe(nil), String)
 
 # Base kind for an organize imports source action:
 # `source.organizeImports`.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_kind.rb#73
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_kind.rb:73
 LanguageServer::Protocol::Constant::CodeActionKind::SOURCE_ORGANIZE_IMPORTS = T.let(T.unsafe(nil), String)
 
 # The reason why code actions were requested.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_trigger_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_trigger_kind.rb:7
 module LanguageServer::Protocol::Constant::CodeActionTriggerKind; end
 
 # Code actions were requested automatically.
@@ -112,161 +112,161 @@ module LanguageServer::Protocol::Constant::CodeActionTriggerKind; end
 # This typically happens when current selection in a file changes, but can
 # also be triggered when file content changes.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_trigger_kind.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_trigger_kind.rb:18
 LanguageServer::Protocol::Constant::CodeActionTriggerKind::AUTOMATIC = T.let(T.unsafe(nil), Integer)
 
 # Code actions were explicitly requested by the user or by an extension.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/code_action_trigger_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/code_action_trigger_kind.rb:11
 LanguageServer::Protocol::Constant::CodeActionTriggerKind::INVOKED = T.let(T.unsafe(nil), Integer)
 
 # The kind of a completion entry.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:7
 module LanguageServer::Protocol::Constant::CompletionItemKind; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:14
 LanguageServer::Protocol::Constant::CompletionItemKind::CLASS = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:23
 LanguageServer::Protocol::Constant::CompletionItemKind::COLOR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#28
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:28
 LanguageServer::Protocol::Constant::CompletionItemKind::CONSTANT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:11
 LanguageServer::Protocol::Constant::CompletionItemKind::CONSTRUCTOR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:20
 LanguageServer::Protocol::Constant::CompletionItemKind::ENUM = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#27
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:27
 LanguageServer::Protocol::Constant::CompletionItemKind::ENUM_MEMBER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#30
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:30
 LanguageServer::Protocol::Constant::CompletionItemKind::EVENT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:12
 LanguageServer::Protocol::Constant::CompletionItemKind::FIELD = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#24
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:24
 LanguageServer::Protocol::Constant::CompletionItemKind::FILE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:26
 LanguageServer::Protocol::Constant::CompletionItemKind::FOLDER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:10
 LanguageServer::Protocol::Constant::CompletionItemKind::FUNCTION = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:15
 LanguageServer::Protocol::Constant::CompletionItemKind::INTERFACE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:21
 LanguageServer::Protocol::Constant::CompletionItemKind::KEYWORD = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:9
 LanguageServer::Protocol::Constant::CompletionItemKind::METHOD = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:16
 LanguageServer::Protocol::Constant::CompletionItemKind::MODULE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#31
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:31
 LanguageServer::Protocol::Constant::CompletionItemKind::OPERATOR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:17
 LanguageServer::Protocol::Constant::CompletionItemKind::PROPERTY = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#25
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:25
 LanguageServer::Protocol::Constant::CompletionItemKind::REFERENCE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:22
 LanguageServer::Protocol::Constant::CompletionItemKind::SNIPPET = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#29
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:29
 LanguageServer::Protocol::Constant::CompletionItemKind::STRUCT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:8
 LanguageServer::Protocol::Constant::CompletionItemKind::TEXT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#32
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:32
 LanguageServer::Protocol::Constant::CompletionItemKind::TYPE_PARAMETER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:18
 LanguageServer::Protocol::Constant::CompletionItemKind::UNIT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:19
 LanguageServer::Protocol::Constant::CompletionItemKind::VALUE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_kind.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_kind.rb:13
 LanguageServer::Protocol::Constant::CompletionItemKind::VARIABLE = T.let(T.unsafe(nil), Integer)
 
 # Completion item tags are extra annotations that tweak the rendering of a
 # completion item.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_tag.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_tag.rb:8
 module LanguageServer::Protocol::Constant::CompletionItemTag; end
 
 # Render a completion as obsolete, usually using a strike-out.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_item_tag.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_item_tag.rb:12
 LanguageServer::Protocol::Constant::CompletionItemTag::DEPRECATED = T.let(T.unsafe(nil), Integer)
 
 # How a completion was triggered
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_trigger_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_trigger_kind.rb:7
 module LanguageServer::Protocol::Constant::CompletionTriggerKind; end
 
 # Completion was triggered by typing an identifier (24x7 code
 # complete), manual invocation (e.g Ctrl+Space) or via API.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_trigger_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_trigger_kind.rb:12
 LanguageServer::Protocol::Constant::CompletionTriggerKind::INVOKED = T.let(T.unsafe(nil), Integer)
 
 # Completion was triggered by a trigger character specified by
 # the `triggerCharacters` properties of the
 # `CompletionRegistrationOptions`.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_trigger_kind.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_trigger_kind.rb:18
 LanguageServer::Protocol::Constant::CompletionTriggerKind::TRIGGER_CHARACTER = T.let(T.unsafe(nil), Integer)
 
 # Completion was re-triggered as the current completion list is incomplete.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/completion_trigger_kind.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/completion_trigger_kind.rb:22
 LanguageServer::Protocol::Constant::CompletionTriggerKind::TRIGGER_FOR_INCOMPLETE_COMPLETIONS = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_severity.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_severity.rb:4
 module LanguageServer::Protocol::Constant::DiagnosticSeverity; end
 
 # Reports an error.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_severity.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_severity.rb:8
 LanguageServer::Protocol::Constant::DiagnosticSeverity::ERROR = T.let(T.unsafe(nil), Integer)
 
 # Reports a hint.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_severity.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_severity.rb:20
 LanguageServer::Protocol::Constant::DiagnosticSeverity::HINT = T.let(T.unsafe(nil), Integer)
 
 # Reports an information.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_severity.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_severity.rb:16
 LanguageServer::Protocol::Constant::DiagnosticSeverity::INFORMATION = T.let(T.unsafe(nil), Integer)
 
 # Reports a warning.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_severity.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_severity.rb:12
 LanguageServer::Protocol::Constant::DiagnosticSeverity::WARNING = T.let(T.unsafe(nil), Integer)
 
 # The diagnostic tags.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_tag.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_tag.rb:7
 module LanguageServer::Protocol::Constant::DiagnosticTag; end
 
 # Deprecated or obsolete code.
 #
 # Clients are allowed to rendered diagnostics with this tag strike through.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_tag.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_tag.rb:20
 LanguageServer::Protocol::Constant::DiagnosticTag::DEPRECATED = T.let(T.unsafe(nil), Integer)
 
 # Unused or unnecessary code.
@@ -274,47 +274,47 @@ LanguageServer::Protocol::Constant::DiagnosticTag::DEPRECATED = T.let(T.unsafe(n
 # Clients are allowed to render diagnostics with this tag faded out
 # instead of having an error squiggle.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/diagnostic_tag.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/diagnostic_tag.rb:14
 LanguageServer::Protocol::Constant::DiagnosticTag::UNNECESSARY = T.let(T.unsafe(nil), Integer)
 
 # The document diagnostic report kinds.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_diagnostic_report_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_diagnostic_report_kind.rb:7
 module LanguageServer::Protocol::Constant::DocumentDiagnosticReportKind; end
 
 # A diagnostic report with a full
 # set of problems.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_diagnostic_report_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_diagnostic_report_kind.rb:12
 LanguageServer::Protocol::Constant::DocumentDiagnosticReportKind::FULL = T.let(T.unsafe(nil), String)
 
 # A report indicating that the last
 # returned report is still accurate.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_diagnostic_report_kind.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_diagnostic_report_kind.rb:17
 LanguageServer::Protocol::Constant::DocumentDiagnosticReportKind::UNCHANGED = T.let(T.unsafe(nil), String)
 
 # A document highlight kind.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_highlight_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_highlight_kind.rb:7
 module LanguageServer::Protocol::Constant::DocumentHighlightKind; end
 
 # Read-access of a symbol, like reading a variable.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_highlight_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_highlight_kind.rb:15
 LanguageServer::Protocol::Constant::DocumentHighlightKind::READ = T.let(T.unsafe(nil), Integer)
 
 # A textual occurrence.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_highlight_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_highlight_kind.rb:11
 LanguageServer::Protocol::Constant::DocumentHighlightKind::TEXT = T.let(T.unsafe(nil), Integer)
 
 # Write-access of a symbol, like writing to a variable.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/document_highlight_kind.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/document_highlight_kind.rb:19
 LanguageServer::Protocol::Constant::DocumentHighlightKind::WRITE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:4
 module LanguageServer::Protocol::Constant::ErrorCodes; end
 
 # The server detected that the content of a document got
@@ -326,22 +326,22 @@ module LanguageServer::Protocol::Constant::ErrorCodes; end
 # If a client decides that a result is not of any use anymore
 # the client should cancel the request.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#59
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:59
 LanguageServer::Protocol::Constant::ErrorCodes::CONTENT_MODIFIED = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:9
 LanguageServer::Protocol::Constant::ErrorCodes::INTERNAL_ERROR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:8
 LanguageServer::Protocol::Constant::ErrorCodes::INVALID_PARAMS = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#6
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:6
 LanguageServer::Protocol::Constant::ErrorCodes::INVALID_REQUEST = T.let(T.unsafe(nil), Integer)
 
 # This is the end range of JSON-RPC reserved error codes.
 # It doesn't denote a real error code.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#29
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:29
 LanguageServer::Protocol::Constant::ErrorCodes::JSONRPC_RESERVED_ERROR_RANGE_END = T.let(T.unsafe(nil), Integer)
 
 # This is the start range of JSON-RPC reserved error codes.
@@ -350,31 +350,31 @@ LanguageServer::Protocol::Constant::ErrorCodes::JSONRPC_RESERVED_ERROR_RANGE_END
 # compatibility the `ServerNotInitialized` and the `UnknownErrorCode`
 # are left in the range.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:17
 LanguageServer::Protocol::Constant::ErrorCodes::JSONRPC_RESERVED_ERROR_RANGE_START = T.let(T.unsafe(nil), Integer)
 
 # This is the end range of LSP reserved error codes.
 # It doesn't denote a real error code.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#69
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:69
 LanguageServer::Protocol::Constant::ErrorCodes::LSP_RESERVED_ERROR_RANGE_END = T.let(T.unsafe(nil), Integer)
 
 # This is the start range of LSP reserved error codes.
 # It doesn't denote a real error code.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#35
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:35
 LanguageServer::Protocol::Constant::ErrorCodes::LSP_RESERVED_ERROR_RANGE_START = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:7
 LanguageServer::Protocol::Constant::ErrorCodes::METHOD_NOT_FOUND = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:5
 LanguageServer::Protocol::Constant::ErrorCodes::PARSE_ERROR = T.let(T.unsafe(nil), Integer)
 
 # The client has canceled a request and a server as detected
 # the cancel.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#64
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:64
 LanguageServer::Protocol::Constant::ErrorCodes::REQUEST_CANCELLED = T.let(T.unsafe(nil), Integer)
 
 # A request failed but it was syntactically correct, e.g the
@@ -382,120 +382,120 @@ LanguageServer::Protocol::Constant::ErrorCodes::REQUEST_CANCELLED = T.let(T.unsa
 # message should contain human readable information about why
 # the request failed.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#42
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:42
 LanguageServer::Protocol::Constant::ErrorCodes::REQUEST_FAILED = T.let(T.unsafe(nil), Integer)
 
 # The server cancelled the request. This error code should
 # only be used for requests that explicitly support being
 # server cancellable.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#48
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:48
 LanguageServer::Protocol::Constant::ErrorCodes::SERVER_CANCELLED = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#30
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:30
 LanguageServer::Protocol::Constant::ErrorCodes::SERVER_ERROR_END = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:18
 LanguageServer::Protocol::Constant::ErrorCodes::SERVER_ERROR_START = T.let(T.unsafe(nil), Integer)
 
 # Error code indicating that a server received a notification or
 # request before the server has received the `initialize` request.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:23
 LanguageServer::Protocol::Constant::ErrorCodes::SERVER_NOT_INITIALIZED = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/error_codes.rb#24
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/error_codes.rb:24
 LanguageServer::Protocol::Constant::ErrorCodes::UNKNOWN_ERROR_CODE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/failure_handling_kind.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/failure_handling_kind.rb:4
 module LanguageServer::Protocol::Constant::FailureHandlingKind; end
 
 # Applying the workspace change is simply aborted if one of the changes
 # provided fails. All operations executed before the failing operation
 # stay executed.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/failure_handling_kind.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/failure_handling_kind.rb:10
 LanguageServer::Protocol::Constant::FailureHandlingKind::ABORT = T.let(T.unsafe(nil), String)
 
 # If the workspace edit contains only textual file changes they are
 # executed transactional. If resource changes (create, rename or delete
 # file) are part of the change the failure handling strategy is abort.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/failure_handling_kind.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/failure_handling_kind.rb:21
 LanguageServer::Protocol::Constant::FailureHandlingKind::TEXT_ONLY_TRANSACTIONAL = T.let(T.unsafe(nil), String)
 
 # All operations are executed transactional. That means they either all
 # succeed or no changes at all are applied to the workspace.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/failure_handling_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/failure_handling_kind.rb:15
 LanguageServer::Protocol::Constant::FailureHandlingKind::TRANSACTIONAL = T.let(T.unsafe(nil), String)
 
 # The client tries to undo the operations already executed. But there is no
 # guarantee that this is succeeding.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/failure_handling_kind.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/failure_handling_kind.rb:26
 LanguageServer::Protocol::Constant::FailureHandlingKind::UNDO = T.let(T.unsafe(nil), String)
 
 # The file event type.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_change_type.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_change_type.rb:7
 module LanguageServer::Protocol::Constant::FileChangeType; end
 
 # The file got changed.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_change_type.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_change_type.rb:15
 LanguageServer::Protocol::Constant::FileChangeType::CHANGED = T.let(T.unsafe(nil), Integer)
 
 # The file got created.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_change_type.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_change_type.rb:11
 LanguageServer::Protocol::Constant::FileChangeType::CREATED = T.let(T.unsafe(nil), Integer)
 
 # The file got deleted.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_change_type.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_change_type.rb:19
 LanguageServer::Protocol::Constant::FileChangeType::DELETED = T.let(T.unsafe(nil), Integer)
 
 # A pattern kind describing if a glob pattern matches a file a folder or
 # both.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_operation_pattern_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_operation_pattern_kind.rb:8
 module LanguageServer::Protocol::Constant::FileOperationPatternKind; end
 
 # The pattern matches a file only.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_operation_pattern_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_operation_pattern_kind.rb:12
 LanguageServer::Protocol::Constant::FileOperationPatternKind::FILE = T.let(T.unsafe(nil), String)
 
 # The pattern matches a folder only.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/file_operation_pattern_kind.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/file_operation_pattern_kind.rb:16
 LanguageServer::Protocol::Constant::FileOperationPatternKind::FOLDER = T.let(T.unsafe(nil), String)
 
 # A set of predefined range kinds.
 # The type is a string since the value set is extensible
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/folding_range_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/folding_range_kind.rb:8
 module LanguageServer::Protocol::Constant::FoldingRangeKind; end
 
 # Folding range for a comment
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/folding_range_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/folding_range_kind.rb:12
 LanguageServer::Protocol::Constant::FoldingRangeKind::COMMENT = T.let(T.unsafe(nil), String)
 
 # Folding range for imports or includes
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/folding_range_kind.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/folding_range_kind.rb:16
 LanguageServer::Protocol::Constant::FoldingRangeKind::IMPORTS = T.let(T.unsafe(nil), String)
 
 # Folding range for a region (e.g. `#region`)
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/folding_range_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/folding_range_kind.rb:20
 LanguageServer::Protocol::Constant::FoldingRangeKind::REGION = T.let(T.unsafe(nil), String)
 
 # Known error codes for an `InitializeErrorCodes`;
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/initialize_error_codes.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/initialize_error_codes.rb:7
 module LanguageServer::Protocol::Constant::InitializeErrorCodes; end
 
 # If the protocol version provided by the client can't be handled by
@@ -503,33 +503,33 @@ module LanguageServer::Protocol::Constant::InitializeErrorCodes; end
 #
 # There is no version handshake in version 3.0x
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/initialize_error_codes.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/initialize_error_codes.rb:14
 LanguageServer::Protocol::Constant::InitializeErrorCodes::UNKNOWN_PROTOCOL_VERSION = T.let(T.unsafe(nil), Integer)
 
 # Inlay hint kinds.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/inlay_hint_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/inlay_hint_kind.rb:7
 module LanguageServer::Protocol::Constant::InlayHintKind; end
 
 # An inlay hint that is for a parameter.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/inlay_hint_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/inlay_hint_kind.rb:15
 LanguageServer::Protocol::Constant::InlayHintKind::PARAMETER = T.let(T.unsafe(nil), Integer)
 
 # An inlay hint that for a type annotation.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/inlay_hint_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/inlay_hint_kind.rb:11
 LanguageServer::Protocol::Constant::InlayHintKind::TYPE = T.let(T.unsafe(nil), Integer)
 
 # Defines whether the insert text in a completion item should be interpreted as
 # plain text or a snippet.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_format.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_format.rb:8
 module LanguageServer::Protocol::Constant::InsertTextFormat; end
 
 # The primary text to be inserted is treated as a plain string.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_format.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_format.rb:12
 LanguageServer::Protocol::Constant::InsertTextFormat::PLAIN_TEXT = T.let(T.unsafe(nil), Integer)
 
 # The primary text to be inserted is treated as a snippet.
@@ -539,13 +539,13 @@ LanguageServer::Protocol::Constant::InsertTextFormat::PLAIN_TEXT = T.let(T.unsaf
 # the end of the snippet. Placeholders with equal identifiers are linked,
 # that is typing in one will update others too.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_format.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_format.rb:21
 LanguageServer::Protocol::Constant::InsertTextFormat::SNIPPET = T.let(T.unsafe(nil), Integer)
 
 # How whitespace and indentation is handled during completion
 # item insertion.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_mode.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_mode.rb:8
 module LanguageServer::Protocol::Constant::InsertTextMode; end
 
 # The editor adjusts leading whitespace of new lines so that
@@ -556,7 +556,7 @@ module LanguageServer::Protocol::Constant::InsertTextMode; end
 # multi line completion item is indented using 2 tabs and all
 # following lines inserted will be indented using 2 tabs as well.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_mode.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_mode.rb:26
 LanguageServer::Protocol::Constant::InsertTextMode::ADJUST_INDENTATION = T.let(T.unsafe(nil), Integer)
 
 # The insertion or replace strings is taken as it is. If the
@@ -565,10 +565,10 @@ LanguageServer::Protocol::Constant::InsertTextMode::ADJUST_INDENTATION = T.let(T
 # The client will not apply any kind of adjustments to the
 # string.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/insert_text_mode.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/insert_text_mode.rb:16
 LanguageServer::Protocol::Constant::InsertTextMode::AS_IS = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/lsp_error_codes.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/lsp_error_codes.rb:4
 module LanguageServer::Protocol::Constant::LSPErrorCodes; end
 
 # The server detected that the content of a document got
@@ -580,13 +580,13 @@ module LanguageServer::Protocol::Constant::LSPErrorCodes; end
 # If a client decides that a result is not of any use anymore
 # the client should cancel the request.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/lsp_error_codes.rb#32
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/lsp_error_codes.rb:32
 LanguageServer::Protocol::Constant::LSPErrorCodes::CONTENT_MODIFIED = T.let(T.unsafe(nil), Integer)
 
 # The client has canceled a request and a server as detected
 # the cancel.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/lsp_error_codes.rb#37
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/lsp_error_codes.rb:37
 LanguageServer::Protocol::Constant::LSPErrorCodes::REQUEST_CANCELLED = T.let(T.unsafe(nil), Integer)
 
 # A request failed but it was syntactically correct, e.g the
@@ -596,7 +596,7 @@ LanguageServer::Protocol::Constant::LSPErrorCodes::REQUEST_CANCELLED = T.let(T.u
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/lsp_error_codes.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/lsp_error_codes.rb:13
 LanguageServer::Protocol::Constant::LSPErrorCodes::REQUEST_FAILED = T.let(T.unsafe(nil), Integer)
 
 # The server cancelled the request. This error code should
@@ -605,7 +605,7 @@ LanguageServer::Protocol::Constant::LSPErrorCodes::REQUEST_FAILED = T.let(T.unsa
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/lsp_error_codes.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/lsp_error_codes.rb:21
 LanguageServer::Protocol::Constant::LSPErrorCodes::SERVER_CANCELLED = T.let(T.unsafe(nil), Integer)
 
 # Describes the content type that a client supports in various
@@ -614,83 +614,83 @@ LanguageServer::Protocol::Constant::LSPErrorCodes::SERVER_CANCELLED = T.let(T.un
 # Please note that `MarkupKinds` must not start with a `$`. This kinds
 # are reserved for internal usage.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/markup_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/markup_kind.rb:11
 module LanguageServer::Protocol::Constant::MarkupKind; end
 
 # Markdown is supported as a content format
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/markup_kind.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/markup_kind.rb:19
 LanguageServer::Protocol::Constant::MarkupKind::MARKDOWN = T.let(T.unsafe(nil), String)
 
 # Plain text is supported as a content format
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/markup_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/markup_kind.rb:15
 LanguageServer::Protocol::Constant::MarkupKind::PLAIN_TEXT = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/message_type.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/message_type.rb:4
 module LanguageServer::Protocol::Constant::MessageType; end
 
 # An error message.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/message_type.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/message_type.rb:8
 LanguageServer::Protocol::Constant::MessageType::ERROR = T.let(T.unsafe(nil), Integer)
 
 # An information message.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/message_type.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/message_type.rb:16
 LanguageServer::Protocol::Constant::MessageType::INFO = T.let(T.unsafe(nil), Integer)
 
 # A log message.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/message_type.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/message_type.rb:20
 LanguageServer::Protocol::Constant::MessageType::LOG = T.let(T.unsafe(nil), Integer)
 
 # A warning message.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/message_type.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/message_type.rb:12
 LanguageServer::Protocol::Constant::MessageType::WARNING = T.let(T.unsafe(nil), Integer)
 
 # The moniker kind.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/moniker_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/moniker_kind.rb:7
 module LanguageServer::Protocol::Constant::MonikerKind; end
 
 # The moniker represents a symbol that is exported from a project
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/moniker_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/moniker_kind.rb:15
 LanguageServer::Protocol::Constant::MonikerKind::EXPORT = T.let(T.unsafe(nil), String)
 
 # The moniker represent a symbol that is imported into a project
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/moniker_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/moniker_kind.rb:11
 LanguageServer::Protocol::Constant::MonikerKind::IMPORT = T.let(T.unsafe(nil), String)
 
 # The moniker represents a symbol that is local to a project (e.g. a local
 # variable of a function, a class not visible outside the project, ...)
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/moniker_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/moniker_kind.rb:20
 LanguageServer::Protocol::Constant::MonikerKind::LOCAL = T.let(T.unsafe(nil), String)
 
 # A notebook cell kind.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/notebook_cell_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/notebook_cell_kind.rb:7
 module LanguageServer::Protocol::Constant::NotebookCellKind; end
 
 # A code-cell is source code.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/notebook_cell_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/notebook_cell_kind.rb:15
 LanguageServer::Protocol::Constant::NotebookCellKind::CODE = T.let(T.unsafe(nil), Integer)
 
 # A markup-cell is formatted source that is used for display.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/notebook_cell_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/notebook_cell_kind.rb:11
 LanguageServer::Protocol::Constant::NotebookCellKind::MARKUP = T.let(T.unsafe(nil), Integer)
 
 # A type indicating how positions are encoded,
 # specifically what column offsets mean.
 # A set of predefined position encoding kinds.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/position_encoding_kind.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/position_encoding_kind.rb:9
 module LanguageServer::Protocol::Constant::PositionEncodingKind; end
 
 # Character offsets count UTF-16 code units.
@@ -698,7 +698,7 @@ module LanguageServer::Protocol::Constant::PositionEncodingKind; end
 # This is the default and must always be supported
 # by servers
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/position_encoding_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/position_encoding_kind.rb:20
 LanguageServer::Protocol::Constant::PositionEncodingKind::UTF16 = T.let(T.unsafe(nil), String)
 
 # Character offsets count UTF-32 code units.
@@ -707,458 +707,442 @@ LanguageServer::Protocol::Constant::PositionEncodingKind::UTF16 = T.let(T.unsafe
 # so this `PositionEncodingKind` may also be used for an
 # encoding-agnostic representation of character offsets.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/position_encoding_kind.rb#28
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/position_encoding_kind.rb:28
 LanguageServer::Protocol::Constant::PositionEncodingKind::UTF32 = T.let(T.unsafe(nil), String)
 
 # Character offsets count UTF-8 code units (e.g bytes).
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/position_encoding_kind.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/position_encoding_kind.rb:13
 LanguageServer::Protocol::Constant::PositionEncodingKind::UTF8 = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/prepare_support_default_behavior.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/prepare_support_default_behavior.rb:4
 module LanguageServer::Protocol::Constant::PrepareSupportDefaultBehavior; end
 
 # The client's default behavior is to select the identifier
 # according to the language's syntax rule.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/prepare_support_default_behavior.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/prepare_support_default_behavior.rb:9
 LanguageServer::Protocol::Constant::PrepareSupportDefaultBehavior::IDENTIFIER = T.let(T.unsafe(nil), Integer)
 
 # The kind of resource operations supported by the client.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/resource_operation_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/resource_operation_kind.rb:7
 module LanguageServer::Protocol::Constant::ResourceOperationKind; end
 
 # Supports creating new files and folders.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/resource_operation_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/resource_operation_kind.rb:11
 LanguageServer::Protocol::Constant::ResourceOperationKind::CREATE = T.let(T.unsafe(nil), String)
 
 # Supports deleting existing files and folders.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/resource_operation_kind.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/resource_operation_kind.rb:19
 LanguageServer::Protocol::Constant::ResourceOperationKind::DELETE = T.let(T.unsafe(nil), String)
 
 # Supports renaming existing files and folders.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/resource_operation_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/resource_operation_kind.rb:15
 LanguageServer::Protocol::Constant::ResourceOperationKind::RENAME = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:4
 module LanguageServer::Protocol::Constant::SemanticTokenModifiers; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:10
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::ABSTRACT = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:11
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::ASYNC = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:5
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::DECLARATION = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:14
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::DEFAULT_LIBRARY = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#6
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:6
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::DEFINITION = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:9
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::DEPRECATED = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:13
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::DOCUMENTATION = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:12
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::MODIFICATION = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:7
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::READONLY = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_modifiers.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_modifiers.rb:8
 LanguageServer::Protocol::Constant::SemanticTokenModifiers::STATIC = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:4
 module LanguageServer::Protocol::Constant::SemanticTokenTypes; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:11
 LanguageServer::Protocol::Constant::SemanticTokenTypes::CLASS = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:26
 LanguageServer::Protocol::Constant::SemanticTokenTypes::COMMENT = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#31
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:31
 LanguageServer::Protocol::Constant::SemanticTokenTypes::DECORATOR = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:12
 LanguageServer::Protocol::Constant::SemanticTokenTypes::ENUM = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:19
 LanguageServer::Protocol::Constant::SemanticTokenTypes::ENUM_MEMBER = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:20
 LanguageServer::Protocol::Constant::SemanticTokenTypes::EVENT = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:21
 LanguageServer::Protocol::Constant::SemanticTokenTypes::FUNCTION = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:13
 LanguageServer::Protocol::Constant::SemanticTokenTypes::INTERFACE = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#24
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:24
 LanguageServer::Protocol::Constant::SemanticTokenTypes::KEYWORD = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:23
 LanguageServer::Protocol::Constant::SemanticTokenTypes::MACRO = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:22
 LanguageServer::Protocol::Constant::SemanticTokenTypes::METHOD = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#25
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:25
 LanguageServer::Protocol::Constant::SemanticTokenTypes::MODIFIER = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:5
 LanguageServer::Protocol::Constant::SemanticTokenTypes::NAMESPACE = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#28
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:28
 LanguageServer::Protocol::Constant::SemanticTokenTypes::NUMBER = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#30
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:30
 LanguageServer::Protocol::Constant::SemanticTokenTypes::OPERATOR = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:16
 LanguageServer::Protocol::Constant::SemanticTokenTypes::PARAMETER = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:18
 LanguageServer::Protocol::Constant::SemanticTokenTypes::PROPERTY = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#29
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:29
 LanguageServer::Protocol::Constant::SemanticTokenTypes::REGEXP = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#27
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:27
 LanguageServer::Protocol::Constant::SemanticTokenTypes::STRING = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:14
 LanguageServer::Protocol::Constant::SemanticTokenTypes::STRUCT = T.let(T.unsafe(nil), String)
 
 # Represents a generic type. Acts as a fallback for types which
 # can't be mapped to a specific type like class or enum.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:10
 LanguageServer::Protocol::Constant::SemanticTokenTypes::TYPE = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:15
 LanguageServer::Protocol::Constant::SemanticTokenTypes::TYPE_PARAMETER = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/semantic_token_types.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/semantic_token_types.rb:17
 LanguageServer::Protocol::Constant::SemanticTokenTypes::VARIABLE = T.let(T.unsafe(nil), String)
 
 # How a signature help was triggered.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/signature_help_trigger_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/signature_help_trigger_kind.rb:7
 module LanguageServer::Protocol::Constant::SignatureHelpTriggerKind; end
 
 # Signature help was triggered by the cursor moving or by the document
 # content changing.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/signature_help_trigger_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/signature_help_trigger_kind.rb:20
 LanguageServer::Protocol::Constant::SignatureHelpTriggerKind::CONTENT_CHANGE = T.let(T.unsafe(nil), Integer)
 
 # Signature help was invoked manually by the user or by a command.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/signature_help_trigger_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/signature_help_trigger_kind.rb:11
 LanguageServer::Protocol::Constant::SignatureHelpTriggerKind::INVOKED = T.let(T.unsafe(nil), Integer)
 
 # Signature help was triggered by a trigger character.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/signature_help_trigger_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/signature_help_trigger_kind.rb:15
 LanguageServer::Protocol::Constant::SignatureHelpTriggerKind::TRIGGER_CHARACTER = T.let(T.unsafe(nil), Integer)
 
 # A symbol kind.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:7
 module LanguageServer::Protocol::Constant::SymbolKind; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#25
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:25
 LanguageServer::Protocol::Constant::SymbolKind::ARRAY = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#24
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:24
 LanguageServer::Protocol::Constant::SymbolKind::BOOLEAN = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:12
 LanguageServer::Protocol::Constant::SymbolKind::CLASS = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#21
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:21
 LanguageServer::Protocol::Constant::SymbolKind::CONSTANT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:16
 LanguageServer::Protocol::Constant::SymbolKind::CONSTRUCTOR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:17
 LanguageServer::Protocol::Constant::SymbolKind::ENUM = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#29
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:29
 LanguageServer::Protocol::Constant::SymbolKind::ENUM_MEMBER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#31
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:31
 LanguageServer::Protocol::Constant::SymbolKind::EVENT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:15
 LanguageServer::Protocol::Constant::SymbolKind::FIELD = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:8
 LanguageServer::Protocol::Constant::SymbolKind::FILE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:19
 LanguageServer::Protocol::Constant::SymbolKind::FUNCTION = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:18
 LanguageServer::Protocol::Constant::SymbolKind::INTERFACE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#27
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:27
 LanguageServer::Protocol::Constant::SymbolKind::KEY = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:13
 LanguageServer::Protocol::Constant::SymbolKind::METHOD = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:9
 LanguageServer::Protocol::Constant::SymbolKind::MODULE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:10
 LanguageServer::Protocol::Constant::SymbolKind::NAMESPACE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#28
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:28
 LanguageServer::Protocol::Constant::SymbolKind::NULL = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:23
 LanguageServer::Protocol::Constant::SymbolKind::NUMBER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#26
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:26
 LanguageServer::Protocol::Constant::SymbolKind::OBJECT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#32
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:32
 LanguageServer::Protocol::Constant::SymbolKind::OPERATOR = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:11
 LanguageServer::Protocol::Constant::SymbolKind::PACKAGE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#14
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:14
 LanguageServer::Protocol::Constant::SymbolKind::PROPERTY = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:22
 LanguageServer::Protocol::Constant::SymbolKind::STRING = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#30
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:30
 LanguageServer::Protocol::Constant::SymbolKind::STRUCT = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#33
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:33
 LanguageServer::Protocol::Constant::SymbolKind::TYPE_PARAMETER = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_kind.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_kind.rb:20
 LanguageServer::Protocol::Constant::SymbolKind::VARIABLE = T.let(T.unsafe(nil), Integer)
 
 # Symbol tags are extra annotations that tweak the rendering of a symbol.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_tag.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_tag.rb:7
 module LanguageServer::Protocol::Constant::SymbolTag; end
 
 # Render a symbol as obsolete, usually using a strike-out.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/symbol_tag.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/symbol_tag.rb:11
 LanguageServer::Protocol::Constant::SymbolTag::DEPRECATED = T.let(T.unsafe(nil), Integer)
 
 # Represents reasons why a text document is saved.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_save_reason.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_save_reason.rb:7
 module LanguageServer::Protocol::Constant::TextDocumentSaveReason; end
 
 # Automatic after a delay.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_save_reason.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_save_reason.rb:16
 LanguageServer::Protocol::Constant::TextDocumentSaveReason::AFTER_DELAY = T.let(T.unsafe(nil), Integer)
 
 # When the editor lost focus.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_save_reason.rb#20
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_save_reason.rb:20
 LanguageServer::Protocol::Constant::TextDocumentSaveReason::FOCUS_OUT = T.let(T.unsafe(nil), Integer)
 
 # Manually triggered, e.g. by the user pressing save, by starting
 # debugging, or by an API call.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_save_reason.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_save_reason.rb:12
 LanguageServer::Protocol::Constant::TextDocumentSaveReason::MANUAL = T.let(T.unsafe(nil), Integer)
 
 # Defines how the host (editor) should sync document changes to the language
 # server.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_sync_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_sync_kind.rb:8
 module LanguageServer::Protocol::Constant::TextDocumentSyncKind; end
 
 # Documents are synced by always sending the full content
 # of the document.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_sync_kind.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_sync_kind.rb:17
 LanguageServer::Protocol::Constant::TextDocumentSyncKind::FULL = T.let(T.unsafe(nil), Integer)
 
 # Documents are synced by sending the full content on open.
 # After that only incremental updates to the document are
 # sent.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_sync_kind.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_sync_kind.rb:23
 LanguageServer::Protocol::Constant::TextDocumentSyncKind::INCREMENTAL = T.let(T.unsafe(nil), Integer)
 
 # Documents should not be synced at all.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/text_document_sync_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/text_document_sync_kind.rb:12
 LanguageServer::Protocol::Constant::TextDocumentSyncKind::NONE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/token_format.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/token_format.rb:4
 module LanguageServer::Protocol::Constant::TokenFormat; end
 
-# source://language_server-protocol//lib/language_server/protocol/constant/token_format.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/token_format.rb:5
 LanguageServer::Protocol::Constant::TokenFormat::RELATIVE = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/trace_values.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/trace_values.rb:4
 module LanguageServer::Protocol::Constant::TraceValues; end
 
 # Trace messages only.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/trace_values.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/trace_values.rb:12
 LanguageServer::Protocol::Constant::TraceValues::MESSAGES = T.let(T.unsafe(nil), String)
 
 # Turn tracing off.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/trace_values.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/trace_values.rb:8
 LanguageServer::Protocol::Constant::TraceValues::OFF = T.let(T.unsafe(nil), String)
 
 # Verbose message tracing.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/trace_values.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/trace_values.rb:16
 LanguageServer::Protocol::Constant::TraceValues::VERBOSE = T.let(T.unsafe(nil), String)
 
 # Moniker uniqueness level to define scope of the moniker.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:7
 module LanguageServer::Protocol::Constant::UniquenessLevel; end
 
 # The moniker is only unique inside a document
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:11
 LanguageServer::Protocol::Constant::UniquenessLevel::DOCUMENT = T.let(T.unsafe(nil), String)
 
 # The moniker is globally unique
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#27
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:27
 LanguageServer::Protocol::Constant::UniquenessLevel::GLOBAL = T.let(T.unsafe(nil), String)
 
 # The moniker is unique inside the group to which a project belongs
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:19
 LanguageServer::Protocol::Constant::UniquenessLevel::GROUP = T.let(T.unsafe(nil), String)
 
 # The moniker is unique inside a project for which a dump got created
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#15
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:15
 LanguageServer::Protocol::Constant::UniquenessLevel::PROJECT = T.let(T.unsafe(nil), String)
 
 # The moniker is unique inside the moniker scheme.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/uniqueness_level.rb#23
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/uniqueness_level.rb:23
 LanguageServer::Protocol::Constant::UniquenessLevel::SCHEME = T.let(T.unsafe(nil), String)
 
-# source://language_server-protocol//lib/language_server/protocol/constant/watch_kind.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/watch_kind.rb:4
 module LanguageServer::Protocol::Constant::WatchKind; end
 
 # Interested in change events
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/watch_kind.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/watch_kind.rb:12
 LanguageServer::Protocol::Constant::WatchKind::CHANGE = T.let(T.unsafe(nil), Integer)
 
 # Interested in create events.
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/watch_kind.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/watch_kind.rb:8
 LanguageServer::Protocol::Constant::WatchKind::CREATE = T.let(T.unsafe(nil), Integer)
 
 # Interested in delete events
 #
-# source://language_server-protocol//lib/language_server/protocol/constant/watch_kind.rb#16
+# pkg:gem/language_server-protocol#lib/language_server/protocol/constant/watch_kind.rb:16
 LanguageServer::Protocol::Constant::WatchKind::DELETE = T.let(T.unsafe(nil), Integer)
 
-# source://language_server-protocol//lib/language_server/protocol/interface.rb#3
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface.rb:3
 module LanguageServer::Protocol::Interface; end
 
 # A special text edit with an additional change annotation.
 #
 # @since 3.16.0.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:9
 class LanguageServer::Protocol::Interface::AnnotatedTextEdit
-  # @return [AnnotatedTextEdit] a new instance of AnnotatedTextEdit
-  # @since 3.16.0.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:10
   def initialize(annotation_id:, range:, new_text:); end
 
   # The actual identifier of the change annotation
   #
   # @return [ChangeAnnotationIdentifier]
-  # @since 3.16.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:24
   def annotation_id; end
 
-  # @since 3.16.0.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:46
   def attributes; end
 
   # The string to be inserted. For delete operations use an
   # empty string.
   #
   # @return [string]
-  # @since 3.16.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:42
   def new_text; end
 
   # The range of the text document to be manipulated. To insert
   # text into a document create a range where start === end.
   #
   # @return [Range]
-  # @since 3.16.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:33
   def range; end
 
-  # @since 3.16.0.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:48
   def to_hash; end
 
-  # @since 3.16.0.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/annotated_text_edit.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/annotated_text_edit.rb:52
   def to_json(*args); end
 end
 
 # The parameters passed via an apply workspace edit request.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:7
 class LanguageServer::Protocol::Interface::ApplyWorkspaceEditParams
-  # @return [ApplyWorkspaceEditParams] a new instance of ApplyWorkspaceEditParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:8
   def initialize(edit:, label: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:35
   def attributes; end
 
   # The edits to apply.
   #
   # @return [WorkspaceEdit]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:31
   def edit; end
 
   # An optional label of the workspace edit. This label is
@@ -1167,13 +1151,13 @@ class LanguageServer::Protocol::Interface::ApplyWorkspaceEditParams
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:23
   def label; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_params.rb:41
   def to_json(*args); end
 end
 
@@ -1181,25 +1165,19 @@ end
 #
 # @since 3.17 renamed from ApplyWorkspaceEditResponse
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:9
 class LanguageServer::Protocol::Interface::ApplyWorkspaceEditResult
-  # @return [ApplyWorkspaceEditResult] a new instance of ApplyWorkspaceEditResult
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:10
   def initialize(applied:, failure_reason: T.unsafe(nil), failed_change: T.unsafe(nil)); end
 
   # Indicates whether the edit was applied or not.
   #
   # @return [boolean]
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:24
   def applied; end
 
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:48
   def attributes; end
 
   # Depending on the client's failure handling strategy `failedChange` might
@@ -1207,9 +1185,8 @@ class LanguageServer::Protocol::Interface::ApplyWorkspaceEditResult
   # if the client signals a `failureHandlingStrategy` in its client capabilities.
   #
   # @return [uinteger]
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:44
   def failed_change; end
 
   # An optional textual description for why the edit was not applied.
@@ -1217,34 +1194,25 @@ class LanguageServer::Protocol::Interface::ApplyWorkspaceEditResult
   # a suitable error for a request that triggered the edit.
   #
   # @return [string]
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:34
   def failure_reason; end
 
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:50
   def to_hash; end
 
-  # @since 3.17 renamed from ApplyWorkspaceEditResponse
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/apply_workspace_edit_result.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/apply_workspace_edit_result.rb:54
   def to_json(*args); end
 end
 
 # A base for all symbol information.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:7
 class LanguageServer::Protocol::Interface::BaseSymbolInformation
-  # @return [BaseSymbolInformation] a new instance of BaseSymbolInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:8
   def initialize(name:, kind:, tags: T.unsafe(nil), container_name: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:56
   def attributes; end
 
   # The name of the symbol containing this symbol. This information is for
@@ -1254,51 +1222,47 @@ class LanguageServer::Protocol::Interface::BaseSymbolInformation
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:52
   def container_name; end
 
   # The kind of this symbol.
   #
   # @return [SymbolKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:31
   def kind; end
 
   # The name of this symbol.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:23
   def name; end
 
   # Tags for this symbol.
   #
-  # @return [SymbolTag[]]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#41
+  # @return [SymbolTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:41
   def tags; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:58
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/base_symbol_information.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/base_symbol_information.rb:62
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::CallHierarchyClientCapabilities
-  # @return [CallHierarchyClientCapabilities] a new instance of CallHierarchyClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:26
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -1306,19 +1270,14 @@ class LanguageServer::Protocol::Interface::CallHierarchyClientCapabilities
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:22
   def dynamic_registration; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_client_capabilities.rb:32
   def to_json(*args); end
 end
 
@@ -1326,44 +1285,33 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyIncomingCall
-  # @return [CallHierarchyIncomingCall] a new instance of CallHierarchyIncomingCall
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:10
   def initialize(from:, from_ranges:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:36
   def attributes; end
 
   # The item that makes the call.
   #
   # @return [CallHierarchyItem]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:23
   def from; end
 
   # The ranges at which the calls appear. This is relative to the caller
   # denoted by {@link CallHierarchyIncomingCall.from `this.from`}.
   #
   # @return [Range[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:32
   def from_ranges; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:38
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_call.rb:42
   def to_json(*args); end
 end
 
@@ -1371,50 +1319,38 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyIncomingCallsParams
-  # @return [CallHierarchyIncomingCallsParams] a new instance of CallHierarchyIncomingCallsParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:10
   def initialize(item:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:42
   def attributes; end
 
   # @return [CallHierarchyItem]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:21
   def item; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:38
   def partial_result_token; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:44
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_incoming_calls_params.rb:29
   def work_done_token; end
 end
 
@@ -1423,93 +1359,76 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:10
 class LanguageServer::Protocol::Interface::CallHierarchyItem
-  # @return [CallHierarchyItem] a new instance of CallHierarchyItem
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:11
   def initialize(name:, kind:, uri:, range:, selection_range:, tags: T.unsafe(nil), detail: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#92
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:92
   def attributes; end
 
   # A data entry field that is preserved between a call hierarchy prepare and
   # incoming calls or outgoing calls requests.
   #
   # @return [LSPAny]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#88
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:88
   def data; end
 
   # More detail for this item, e.g. the signature of a function.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:54
   def detail; end
 
   # The kind of this item.
   #
   # @return [SymbolKind]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:38
   def kind; end
 
   # The name of this item.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:30
   def name; end
 
   # The range enclosing this symbol not including leading/trailing whitespace but everything else, e.g. comments and code.
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:70
   def range; end
 
   # The range that should be selected and revealed when this symbol is being picked, e.g. the name of a function.
   # Must be contained by the {@link CallHierarchyItem.range `range`}.
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:79
   def selection_range; end
 
   # Tags for this item.
   #
   # @return [SymbolTag[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:46
   def tags; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#94
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:94
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#98
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:98
   def to_json(*args); end
 
   # The resource identifier of this item.
   #
   # @return [DocumentUri]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_item.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_item.rb:62
   def uri; end
 end
 
@@ -1517,33 +1436,23 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyOptions
-  # @return [CallHierarchyOptions] a new instance of CallHierarchyOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:10
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:23
   def attributes; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:25
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:29
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_options.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_options.rb:19
   def work_done_progress; end
 end
 
@@ -1551,17 +1460,12 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyOutgoingCall
-  # @return [CallHierarchyOutgoingCall] a new instance of CallHierarchyOutgoingCall
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:10
   def initialize(to:, from_ranges:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:37
   def attributes; end
 
   # The range at which this item is called. This is the range relative to the caller, e.g the item
@@ -1569,27 +1473,21 @@ class LanguageServer::Protocol::Interface::CallHierarchyOutgoingCall
   # and not {@link CallHierarchyOutgoingCall.to `this.to`}.
   #
   # @return [Range[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:33
   def from_ranges; end
 
   # The item that is called.
   #
   # @return [CallHierarchyItem]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:23
   def to; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:39
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_call.rb:43
   def to_json(*args); end
 end
 
@@ -1597,50 +1495,38 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyOutgoingCallsParams
-  # @return [CallHierarchyOutgoingCallsParams] a new instance of CallHierarchyOutgoingCallsParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:10
   def initialize(item:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:42
   def attributes; end
 
   # @return [CallHierarchyItem]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:21
   def item; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:38
   def partial_result_token; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:44
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_outgoing_calls_params.rb:29
   def work_done_token; end
 end
 
@@ -1648,51 +1534,39 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyPrepareParams
-  # @return [CallHierarchyPrepareParams] a new instance of CallHierarchyPrepareParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:10
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:44
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:32
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:24
   def text_document; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:46
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:50
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_prepare_params.rb:40
   def work_done_token; end
 end
 
@@ -1700,77 +1574,61 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:9
 class LanguageServer::Protocol::Interface::CallHierarchyRegistrationOptions
-  # @return [CallHierarchyRegistrationOptions] a new instance of CallHierarchyRegistrationOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:10
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:43
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:25
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:39
   def id; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:45
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:49
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/call_hierarchy_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/call_hierarchy_registration_options.rb:30
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:4
 class LanguageServer::Protocol::Interface::CancelParams
-  # @return [CancelParams] a new instance of CancelParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:5
   def initialize(id:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:21
   def attributes; end
 
   # The request id to cancel.
   #
   # @return [integer | string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:17
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/cancel_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/cancel_params.rb:27
   def to_json(*args); end
 end
 
@@ -1778,119 +1636,105 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:9
 class LanguageServer::Protocol::Interface::ChangeAnnotation
-  # @return [ChangeAnnotation] a new instance of ChangeAnnotation
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:10
   def initialize(label:, needs_confirmation: T.unsafe(nil), description: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:47
   def attributes; end
 
   # A human-readable string which is rendered less prominent in
   # the user interface.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:43
   def description; end
 
   # A human-readable string describing the actual change. The string
   # is rendered prominent in the user interface.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:25
   def label; end
 
   # A flag which indicates that user confirmation is needed
   # before applying the change.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:34
   def needs_confirmation; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:49
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/change_annotation.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/change_annotation.rb:53
   def to_json(*args); end
 end
 
 # Defines the capabilities provided by the client.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::ClientCapabilities
-  # @return [ClientCapabilities] a new instance of ClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:8
   def initialize(workspace: T.unsafe(nil), text_document: T.unsafe(nil), notebook_document: T.unsafe(nil), window: T.unsafe(nil), general: T.unsafe(nil), experimental: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:73
   def attributes; end
 
   # Experimental client capabilities.
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:69
   def experimental; end
 
   # General client capabilities.
   #
-  # @return [GeneralClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#61
+  # @return [GeneralClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:61
   def general; end
 
   # Capabilities specific to the notebook document support.
   #
-  # @return [NotebookDocumentClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#43
+  # @return [NotebookDocumentClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:43
   def notebook_document; end
 
   # Text document specific client capabilities.
   #
   # @return [TextDocumentClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:33
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:75
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:79
   def to_json(*args); end
 
   # Window specific client capabilities.
   #
   # @return [WindowClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:51
   def window; end
 
   # Workspace specific client capabilities.
   #
   # @return [WorkspaceClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/client_capabilities.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/client_capabilities.rb:25
   def workspace; end
 end
 
@@ -1899,16 +1743,12 @@ end
 #
 # A CodeAction must set either `edit` and/or a `command`. If both are supplied, the `edit` is applied first, then the `command` is executed.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:10
 class LanguageServer::Protocol::Interface::CodeAction
-  # @return [CodeAction] a new instance of CodeAction
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:11
   def initialize(title:, kind: T.unsafe(nil), diagnostics: T.unsafe(nil), is_preferred: T.unsafe(nil), disabled: T.unsafe(nil), edit: T.unsafe(nil), command: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#117
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:117
   def attributes; end
 
   # A command this code action executes. If a code action
@@ -1917,23 +1757,24 @@ class LanguageServer::Protocol::Interface::CodeAction
   #
   # @return [Command]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#102
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:102
   def command; end
 
   # A data entry field that is preserved on a code action between
   # a `textDocument/codeAction` and a `codeAction/resolve` request.
   #
-  # @return [LSPAny]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#113
+  # @return [LSPAny]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:113
   def data; end
 
   # The diagnostics that this code action resolves.
   #
   # @return [Diagnostic[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:48
   def diagnostics; end
 
   # Marks that the code action cannot currently be applied.
@@ -1950,17 +1791,18 @@ class LanguageServer::Protocol::Interface::CodeAction
   #     that auto applies a code action and only disabled code actions are returned, the client should show the user an
   #     error message with `reason` in the editor.
   #
-  # @return [{ reason: string; }]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#84
+  # @return [{ reason: string; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:84
   def disabled; end
 
   # The workspace edit this code action performs.
   #
   # @return [WorkspaceEdit]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#92
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:92
   def edit; end
 
   # Marks this as a preferred action. Preferred actions are used by the `auto fix` command and can be targeted
@@ -1969,10 +1811,11 @@ class LanguageServer::Protocol::Interface::CodeAction
   # A quick fix should be marked preferred if it properly addresses the underlying error.
   # A refactoring should be marked preferred if it is the most reasonable choice of actions to take.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#62
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:62
   def is_preferred; end
 
   # The kind of the code action.
@@ -1981,70 +1824,69 @@ class LanguageServer::Protocol::Interface::CodeAction
   #
   # @return [CodeActionKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:40
   def kind; end
 
   # A short, human-readable, title for this code action.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:30
   def title; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#119
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:119
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action.rb#123
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action.rb:123
   def to_json(*args); end
 end
 
 # The Client Capabilities of a {@link CodeActionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::CodeActionClientCapabilities
-  # @return [CodeActionClientCapabilities] a new instance of CodeActionClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), code_action_literal_support: T.unsafe(nil), is_preferred_support: T.unsafe(nil), disabled_support: T.unsafe(nil), data_support: T.unsafe(nil), resolve_support: T.unsafe(nil), honors_change_annotations: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#99
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:99
   def attributes; end
 
   # The client support code action literals of type `CodeAction` as a valid
   # response of the `textDocument/codeAction` request. If the property is not
   # set the request can only return `Command` literals.
   #
-  # @return [{ codeActionKind: { valueSet: CodeActionKind[]; }; }]
   # @since 3.8.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#38
+  # @return [{ codeActionKind: { valueSet: CodeActionKind[]; }; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:38
   def code_action_literal_support; end
 
   # Whether code action supports the `data` property which is
   # preserved between a `textDocument/codeAction` and a
   # `codeAction/resolve` request.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#70
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:70
   def data_support; end
 
   # Whether code action supports the `disabled` property.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#58
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:58
   def disabled_support; end
 
   # Whether code action supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:26
   def dynamic_registration; end
 
   # Whether the client honors the change annotations in
@@ -2053,49 +1895,48 @@ class LanguageServer::Protocol::Interface::CodeActionClientCapabilities
   # the workspace edit in the user interface and asking
   # for confirmation.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#95
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:95
   def honors_change_annotations; end
 
   # Whether code action supports the `isPreferred` property.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#48
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:48
   def is_preferred_support; end
 
   # Whether the client supports resolving additional code action
   # properties via a separate `codeAction/resolve` request.
   #
-  # @return [{ properties: string[]; }]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#81
+  # @return [{ properties: string[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:81
   def resolve_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#101
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:101
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_client_capabilities.rb#105
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_client_capabilities.rb:105
   def to_json(*args); end
 end
 
 # Contains additional diagnostic information about the context in which
 # a {@link CodeActionProvider.provideCodeActions code action} is run.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:8
 class LanguageServer::Protocol::Interface::CodeActionContext
-  # @return [CodeActionContext] a new instance of CodeActionContext
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:9
   def initialize(diagnostics:, only: T.unsafe(nil), trigger_kind: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:52
   def attributes; end
 
   # An array of diagnostics known on the client side overlapping the range provided to the
@@ -2106,7 +1947,7 @@ class LanguageServer::Protocol::Interface::CodeActionContext
   #
   # @return [Diagnostic[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:27
   def diagnostics; end
 
   # Requested kind of actions to return.
@@ -2116,36 +1957,33 @@ class LanguageServer::Protocol::Interface::CodeActionContext
   #
   # @return [CodeActionKind[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:38
   def only; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:54
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:58
   def to_json(*args); end
 
   # The reason why code actions were requested.
   #
-  # @return [CodeActionTriggerKind]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_context.rb#48
+  # @return [CodeActionTriggerKind]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_context.rb:48
   def trigger_kind; end
 end
 
 # Provider options for a {@link CodeActionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:7
 class LanguageServer::Protocol::Interface::CodeActionOptions
-  # @return [CodeActionOptions] a new instance of CodeActionOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:8
   def initialize(code_action_kinds: T.unsafe(nil), resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:45
   def attributes; end
 
   # CodeActionKinds that this server may return.
@@ -2155,49 +1993,46 @@ class LanguageServer::Protocol::Interface::CodeActionOptions
   #
   # @return [CodeActionKind[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:25
   def code_action_kinds; end
 
   # The server provides support to resolve additional
   # information for a code action.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#36
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:36
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:47
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:51
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_options.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_options.rb:41
   def work_done_progress; end
 end
 
 # The parameters of a {@link CodeActionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:7
 class LanguageServer::Protocol::Interface::CodeActionParams
-  # @return [CodeActionParams] a new instance of CodeActionParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:8
   def initialize(text_document:, range:, context:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:61
   def attributes; end
 
   # Context carrying additional information.
   #
   # @return [CodeActionContext]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:40
   def context; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -2205,49 +2040,45 @@ class LanguageServer::Protocol::Interface::CodeActionParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:57
   def partial_result_token; end
 
   # The range for which the command was invoked.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:32
   def range; end
 
   # The document in which the command was invoked.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:24
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:63
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:67
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_params.rb:48
   def work_done_token; end
 end
 
 # Registration options for a {@link CodeActionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:7
 class LanguageServer::Protocol::Interface::CodeActionRegistrationOptions
-  # @return [CodeActionRegistrationOptions] a new instance of CodeActionRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:8
   def initialize(document_selector:, code_action_kinds: T.unsafe(nil), resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:55
   def attributes; end
 
   # CodeActionKinds that this server may return.
@@ -2257,7 +2088,7 @@ class LanguageServer::Protocol::Interface::CodeActionRegistrationOptions
   #
   # @return [CodeActionKind[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:35
   def code_action_kinds; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -2265,27 +2096,28 @@ class LanguageServer::Protocol::Interface::CodeActionRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:24
   def document_selector; end
 
   # The server provides support to resolve additional
   # information for a code action.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#46
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:46
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:57
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:61
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_action_registration_options.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_action_registration_options.rb:51
   def work_done_progress; end
 end
 
@@ -2293,35 +2125,25 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:9
 class LanguageServer::Protocol::Interface::CodeDescription
-  # @return [CodeDescription] a new instance of CodeDescription
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:10
   def initialize(href:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:26
   def attributes; end
 
   # An URI to open with more information about the diagnostic error.
   #
   # @return [URI]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:22
   def href; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_description.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_description.rb:32
   def to_json(*args); end
 end
 
@@ -2331,23 +2153,19 @@ end
 # A code lens is _unresolved_ when no command is associated to it. For performance
 # reasons the creation of a code lens and resolving should be done in two stages.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:11
 class LanguageServer::Protocol::Interface::CodeLens
-  # @return [CodeLens] a new instance of CodeLens
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:12
   def initialize(range:, command: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:48
   def attributes; end
 
   # The command this code lens represents.
   #
   # @return [Command]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:34
   def command; end
 
   # A data entry field that is preserved on a code lens item between
@@ -2356,96 +2174,84 @@ class LanguageServer::Protocol::Interface::CodeLens
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:44
   def data; end
 
   # The range in which this code lens is valid. Should only span a single line.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:26
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:50
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens.rb:54
   def to_json(*args); end
 end
 
 # The client capabilities  of a {@link CodeLensRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::CodeLensClientCapabilities
-  # @return [CodeLensClientCapabilities] a new instance of CodeLensClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:24
   def attributes; end
 
   # Whether code lens supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Code Lens provider options of a {@link CodeLensRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:7
 class LanguageServer::Protocol::Interface::CodeLensOptions
-  # @return [CodeLensOptions] a new instance of CodeLensOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:8
   def initialize(resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:30
   def attributes; end
 
   # Code lens has a resolve provider as well.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:21
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:36
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_options.rb:26
   def work_done_progress; end
 end
 
 # The parameters of a {@link CodeLensRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:7
 class LanguageServer::Protocol::Interface::CodeLensParams
-  # @return [CodeLensParams] a new instance of CodeLensParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -2453,42 +2259,38 @@ class LanguageServer::Protocol::Interface::CodeLensParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:39
   def partial_result_token; end
 
   # The document to request code lens for.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_params.rb:30
   def work_done_token; end
 end
 
 # Registration options for a {@link CodeLensRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:7
 class LanguageServer::Protocol::Interface::CodeLensRegistrationOptions
-  # @return [CodeLensRegistrationOptions] a new instance of CodeLensRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:8
   def initialize(document_selector:, resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:40
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -2496,41 +2298,36 @@ class LanguageServer::Protocol::Interface::CodeLensRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:23
   def document_selector; end
 
   # Code lens has a resolve provider as well.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:31
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:42
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:46
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_registration_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_registration_options.rb:36
   def work_done_progress; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::CodeLensWorkspaceClientCapabilities
-  # @return [CodeLensWorkspaceClientCapabilities] a new instance of CodeLensWorkspaceClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:8
   def initialize(refresh_support: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:30
   def attributes; end
 
   # Whether the client implementation supports a refresh request sent from the
@@ -2542,111 +2339,96 @@ class LanguageServer::Protocol::Interface::CodeLensWorkspaceClientCapabilities
   # change that requires such a calculation.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:26
   def refresh_support; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:32
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/code_lens_workspace_client_capabilities.rb:36
   def to_json(*args); end
 end
 
 # Represents a color in RGBA space.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/color.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:7
 class LanguageServer::Protocol::Interface::Color
-  # @return [Color] a new instance of Color
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:8
   def initialize(red:, green:, blue:, alpha:); end
 
   # The alpha component of this color in the range [0-1].
   #
   # @return [decimal]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:47
   def alpha; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:51
   def attributes; end
 
   # The blue component of this color in the range [0-1].
   #
   # @return [decimal]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:39
   def blue; end
 
   # The green component of this color in the range [0-1].
   #
   # @return [decimal]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:31
   def green; end
 
   # The red component of this color in the range [0-1].
   #
   # @return [decimal]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:23
   def red; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:53
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color.rb:57
   def to_json(*args); end
 end
 
 # Represents a color range from a document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:7
 class LanguageServer::Protocol::Interface::ColorInformation
-  # @return [ColorInformation] a new instance of ColorInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:8
   def initialize(range:, color:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:33
   def attributes; end
 
   # The actual color value for this color range.
   #
   # @return [Color]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:29
   def color; end
 
   # The range in the document where this color appears.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:21
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_information.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_information.rb:39
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:4
 class LanguageServer::Protocol::Interface::ColorPresentation
-  # @return [ColorPresentation] a new instance of ColorPresentation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:5
   def initialize(label:, text_edit: T.unsafe(nil), additional_text_edits: T.unsafe(nil)); end
 
   # An optional array of additional {@link TextEdit text edits} that are applied when
@@ -2654,12 +2436,10 @@ class LanguageServer::Protocol::Interface::ColorPresentation
   #
   # @return [TextEdit[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:40
   def additional_text_edits; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:44
   def attributes; end
 
   # The label of this color presentation. It will be shown on the color
@@ -2668,7 +2448,7 @@ class LanguageServer::Protocol::Interface::ColorPresentation
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:21
   def label; end
 
   # An {@link TextEdit edit} which is applied to a document when selecting
@@ -2677,35 +2457,31 @@ class LanguageServer::Protocol::Interface::ColorPresentation
   #
   # @return [TextEdit]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:31
   def text_edit; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:46
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation.rb:50
   def to_json(*args); end
 end
 
 # Parameters for a {@link ColorPresentationRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:7
 class LanguageServer::Protocol::Interface::ColorPresentationParams
-  # @return [ColorPresentationParams] a new instance of ColorPresentationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:8
   def initialize(text_document:, color:, range:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:61
   def attributes; end
 
   # The color to request presentations for.
   #
   # @return [Color]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:32
   def color; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -2713,34 +2489,34 @@ class LanguageServer::Protocol::Interface::ColorPresentationParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:57
   def partial_result_token; end
 
   # The range where the color would be inserted. Serves as a context.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:40
   def range; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:24
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:63
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:67
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/color_presentation_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/color_presentation_params.rb:48
   def work_done_token; end
 end
 
@@ -2749,11 +2525,9 @@ end
 # an array of arguments which will be passed to the command handler
 # function when invoked.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/command.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:10
 class LanguageServer::Protocol::Interface::Command
-  # @return [Command] a new instance of Command
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:11
   def initialize(title:, command:, arguments: T.unsafe(nil)); end
 
   # Arguments that the command handler should be
@@ -2761,47 +2535,41 @@ class LanguageServer::Protocol::Interface::Command
   #
   # @return [LSPAny[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:42
   def arguments; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:46
   def attributes; end
 
   # The identifier of the actual command handler.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:33
   def command; end
 
   # Title of the command, like `save`.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:25
   def title; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:48
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/command.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/command.rb:52
   def to_json(*args); end
 end
 
 # Completion client capabilities
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::CompletionClientCapabilities
-  # @return [CompletionClientCapabilities] a new instance of CompletionClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), completion_item: T.unsafe(nil), completion_item_kind: T.unsafe(nil), insert_text_mode: T.unsafe(nil), context_support: T.unsafe(nil), completion_list: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:75
   def attributes; end
 
   # The client supports the following `CompletionItem` specific
@@ -2809,21 +2577,22 @@ class LanguageServer::Protocol::Interface::CompletionClientCapabilities
   #
   # @return [{ snippetSupport?: boolean; commitCharactersSupport?: boolean; documentationFormat?: MarkupKind[]; deprecatedSupport?: boolean; preselectSupport?: boolean; tagSupport?: { valueSet: CompletionItemTag[]; }; insertReplaceSupport?: boolean; resolveSupport?: { properties: string[]; }; insertTextModeSupport?: { valueSet: InsertTextMode[]; }; labelDetailsSupport?: boolean; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:34
   def completion_item; end
 
   # @return [{ valueSet?: CompletionItemKind[]; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:39
   def completion_item_kind; end
 
   # The client supports the following `CompletionList` specific
   # capabilities.
   #
-  # @return [{ itemDefaults?: string[]; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#71
+  # @return [{ itemDefaults?: string[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:71
   def completion_list; end
 
   # The client supports to send additional context information for a
@@ -2831,51 +2600,48 @@ class LanguageServer::Protocol::Interface::CompletionClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:60
   def context_support; end
 
   # Whether completion supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:25
   def dynamic_registration; end
 
   # Defines how the client handles whitespace and indentation
   # when accepting a completion item that uses multi line
   # text in either `insertText` or `textEdit`.
   #
-  # @return [InsertTextMode]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#51
+  # @return [InsertTextMode]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:51
   def insert_text_mode; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:77
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_client_capabilities.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_client_capabilities.rb:81
   def to_json(*args); end
 end
 
 # Contains additional information about the context in which a completion request is triggered.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:7
 class LanguageServer::Protocol::Interface::CompletionContext
-  # @return [CompletionContext] a new instance of CompletionContext
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:8
   def initialize(trigger_kind:, trigger_character: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:34
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:40
   def to_json(*args); end
 
   # The trigger character (a single character) that has trigger code complete.
@@ -2883,25 +2649,23 @@ class LanguageServer::Protocol::Interface::CompletionContext
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:30
   def trigger_character; end
 
   # How the completion was triggered.
   #
   # @return [CompletionTriggerKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_context.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_context.rb:21
   def trigger_kind; end
 end
 
 # A completion item represents a text snippet that is
 # proposed to complete text that is being typed.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:8
 class LanguageServer::Protocol::Interface::CompletionItem
-  # @return [CompletionItem] a new instance of CompletionItem
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:9
   def initialize(label:, label_details: T.unsafe(nil), kind: T.unsafe(nil), tags: T.unsafe(nil), detail: T.unsafe(nil), documentation: T.unsafe(nil), deprecated: T.unsafe(nil), preselect: T.unsafe(nil), sort_text: T.unsafe(nil), filter_text: T.unsafe(nil), insert_text: T.unsafe(nil), insert_text_format: T.unsafe(nil), insert_text_mode: T.unsafe(nil), text_edit: T.unsafe(nil), text_edit_text: T.unsafe(nil), additional_text_edits: T.unsafe(nil), commit_characters: T.unsafe(nil), command: T.unsafe(nil), data: T.unsafe(nil)); end
 
   # An optional array of additional {@link TextEdit text edits} that are applied when
@@ -2914,12 +2678,10 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [TextEdit[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#233
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:233
   def additional_text_edits; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#266
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:266
   def attributes; end
 
   # An optional {@link Command command} that is executed *after* inserting this completion. *Note* that
@@ -2928,7 +2690,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [Command]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#253
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:253
   def command; end
 
   # An optional set of characters that when pressed while this completion is active will accept it first and
@@ -2937,7 +2699,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#243
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:243
   def commit_characters; end
 
   # A data entry field that is preserved on a completion item between a
@@ -2945,15 +2707,15 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#262
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:262
   def data; end
 
   # Indicates if this item is deprecated.
-  #
   # @deprecated Use `tags` instead.
+  #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#100
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:100
   def deprecated; end
 
   # A human-readable string with additional information
@@ -2961,14 +2723,14 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#83
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:83
   def detail; end
 
   # A human-readable string that represents a doc-comment.
   #
   # @return [string | MarkupContent]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#91
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:91
   def documentation; end
 
   # A string that should be used when filtering a set of
@@ -2977,7 +2739,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#132
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:132
   def filter_text; end
 
   # A string that should be inserted into a document when selecting
@@ -2994,7 +2756,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#150
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:150
   def insert_text; end
 
   # The format of the insert text. The format applies to both the
@@ -3006,17 +2768,18 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [InsertTextFormat]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#163
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:163
   def insert_text_format; end
 
   # How whitespace and indentation is handled during completion
   # item insertion. If not provided the clients default value depends on
   # the `textDocument.completion.insertTextMode` client capability.
   #
-  # @return [InsertTextMode]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#175
+  # @return [InsertTextMode]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:175
   def insert_text_mode; end
 
   # The kind of this completion item. Based of the kind
@@ -3024,7 +2787,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [CompletionItemKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:64
   def kind; end
 
   # The label of this completion item.
@@ -3037,15 +2800,16 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:45
   def label; end
 
   # Additional details for the label
   #
-  # @return [CompletionItemLabelDetails]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#55
+  # @return [CompletionItemLabelDetails]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:55
   def label_details; end
 
   # Select this item when showing.
@@ -3056,7 +2820,7 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#112
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:112
   def preselect; end
 
   # A string that should be used when comparing this item
@@ -3065,15 +2829,16 @@ class LanguageServer::Protocol::Interface::CompletionItem
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#122
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:122
   def sort_text; end
 
   # Tags for this completion item.
   #
-  # @return [CompletionItemTag[]]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#74
+  # @return [CompletionItemTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:74
   def tags; end
 
   # An {@link TextEdit edit} which is applied to a document when selecting
@@ -3095,10 +2860,11 @@ class LanguageServer::Protocol::Interface::CompletionItem
   # must be a prefix of the edit's replace range, that means it must be
   # contained and starting at the same position.
   #
-  # @return [TextEdit | InsertReplaceEdit]
   # @since 3.16.0 additional type `InsertReplaceEdit`
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#202
+  # @return [TextEdit | InsertReplaceEdit]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:202
   def text_edit; end
 
   # The edit text used if the completion item is part of a CompletionList and
@@ -3110,16 +2876,17 @@ class LanguageServer::Protocol::Interface::CompletionItem
   # If not provided and a list's default range is provided the label
   # property is used as a text.
   #
-  # @return [string]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#219
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:219
   def text_edit_text; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#268
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:268
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item.rb#272
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item.rb:272
   def to_json(*args); end
 end
 
@@ -3127,61 +2894,46 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:9
 class LanguageServer::Protocol::Interface::CompletionItemLabelDetails
-  # @return [CompletionItemLabelDetails] a new instance of CompletionItemLabelDetails
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:10
   def initialize(detail: T.unsafe(nil), description: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:37
   def attributes; end
 
   # An optional string which is rendered less prominently after {@link CompletionItem.detail}. Should be used
   # for fully qualified names and file paths.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:33
   def description; end
 
   # An optional string which is rendered less prominently directly after {@link CompletionItem.label label},
   # without any spacing. Should be used for function signatures and type annotations.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:24
   def detail; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:39
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_item_label_details.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_item_label_details.rb:43
   def to_json(*args); end
 end
 
 # Represents a collection of {@link CompletionItem completion items} to be presented
 # in the editor.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:8
 class LanguageServer::Protocol::Interface::CompletionList
-  # @return [CompletionList] a new instance of CompletionList
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:9
   def initialize(is_incomplete:, items:, item_defaults: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:58
   def attributes; end
 
   # This list it not complete. Further typing results in recomputing this list.
@@ -3191,7 +2943,7 @@ class LanguageServer::Protocol::Interface::CompletionList
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:26
   def is_incomplete; end
 
   # In many cases the items of an actual completion result share the same
@@ -3206,33 +2958,32 @@ class LanguageServer::Protocol::Interface::CompletionList
   # signals support for this via the `completionList.itemDefaults`
   # capability.
   #
-  # @return [{ commitCharacters?: string[]; editRange?: Range | { insert: Range; replace: Range; }; insertTextFormat?: InsertTextFormat; insertTextMode?: InsertTextMode; data?: LSPAny; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#46
+  # @return [{ commitCharacters?: string[]; editRange?: Range | { insert: Range; replace: Range; }; insertTextFormat?: InsertTextFormat; insertTextMode?: InsertTextMode; data?: LSPAny; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:46
   def item_defaults; end
 
   # The completion items.
   #
   # @return [CompletionItem[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:54
   def items; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:60
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_list.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_list.rb:64
   def to_json(*args); end
 end
 
 # Completion options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:7
 class LanguageServer::Protocol::Interface::CompletionOptions
-  # @return [CompletionOptions] a new instance of CompletionOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:8
   def initialize(trigger_characters: T.unsafe(nil), all_commit_characters: T.unsafe(nil), resolve_provider: T.unsafe(nil), completion_item: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
   # The list of all possible characters that commit a completion. This field can be used
@@ -3242,24 +2993,24 @@ class LanguageServer::Protocol::Interface::CompletionOptions
   # If a server provides both `allCommitCharacters` and commit characters on an individual
   # completion item the ones on the completion item win.
   #
-  # @return [string[]]
   # @since 3.2.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#46
+  # @return [string[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:46
   def all_commit_characters; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:75
   def attributes; end
 
   # The server supports the following `CompletionItem` specific
   # capabilities.
   #
-  # @return [{ labelDetailsSupport?: boolean; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#66
+  # @return [{ labelDetailsSupport?: boolean; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:66
   def completion_item; end
 
   # The server provides support to resolve additional
@@ -3267,13 +3018,13 @@ class LanguageServer::Protocol::Interface::CompletionOptions
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:55
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:77
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:81
   def to_json(*args); end
 
   # Most tools trigger completion request automatically without explicitly requesting
@@ -3287,27 +3038,23 @@ class LanguageServer::Protocol::Interface::CompletionOptions
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:31
   def trigger_characters; end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_options.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_options.rb:71
   def work_done_progress; end
 end
 
 # Completion parameters
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:7
 class LanguageServer::Protocol::Interface::CompletionParams
-  # @return [CompletionParams] a new instance of CompletionParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:8
   def initialize(text_document:, position:, context: T.unsafe(nil), work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:62
   def attributes; end
 
   # The completion context. This is only available it the client specifies
@@ -3315,7 +3062,7 @@ class LanguageServer::Protocol::Interface::CompletionParams
   #
   # @return [CompletionContext]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:25
   def context; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -3323,44 +3070,42 @@ class LanguageServer::Protocol::Interface::CompletionParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:58
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:41
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:33
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:64
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:68
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_params.rb:49
   def work_done_token; end
 end
 
 # Registration options for a {@link CompletionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:7
 class LanguageServer::Protocol::Interface::CompletionRegistrationOptions
-  # @return [CompletionRegistrationOptions] a new instance of CompletionRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:8
   def initialize(document_selector:, trigger_characters: T.unsafe(nil), all_commit_characters: T.unsafe(nil), resolve_provider: T.unsafe(nil), completion_item: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
   # The list of all possible characters that commit a completion. This field can be used
@@ -3370,24 +3115,24 @@ class LanguageServer::Protocol::Interface::CompletionRegistrationOptions
   # If a server provides both `allCommitCharacters` and commit characters on an individual
   # completion item the ones on the completion item win.
   #
-  # @return [string[]]
   # @since 3.2.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#56
+  # @return [string[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:56
   def all_commit_characters; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:85
   def attributes; end
 
   # The server supports the following `CompletionItem` specific
   # capabilities.
   #
-  # @return [{ labelDetailsSupport?: boolean; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#76
+  # @return [{ labelDetailsSupport?: boolean; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:76
   def completion_item; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -3395,7 +3140,7 @@ class LanguageServer::Protocol::Interface::CompletionRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:26
   def document_selector; end
 
   # The server provides support to resolve additional
@@ -3403,13 +3148,13 @@ class LanguageServer::Protocol::Interface::CompletionRegistrationOptions
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:65
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#87
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:87
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#91
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:91
   def to_json(*args); end
 
   # Most tools trigger completion request automatically without explicitly requesting
@@ -3423,156 +3168,141 @@ class LanguageServer::Protocol::Interface::CompletionRegistrationOptions
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:41
   def trigger_characters; end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/completion_registration_options.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/completion_registration_options.rb:81
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:4
 class LanguageServer::Protocol::Interface::ConfigurationItem
-  # @return [ConfigurationItem] a new instance of ConfigurationItem
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:5
   def initialize(scope_uri: T.unsafe(nil), section: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:30
   def attributes; end
 
   # The scope to get the configuration section for.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:18
   def scope_uri; end
 
   # The configuration section asked for.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:26
   def section; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_item.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_item.rb:36
   def to_json(*args); end
 end
 
 # The parameters of a configuration request.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:7
 class LanguageServer::Protocol::Interface::ConfigurationParams
-  # @return [ConfigurationParams] a new instance of ConfigurationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:8
   def initialize(items:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:21
   def attributes; end
 
   # @return [ConfigurationItem[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:17
   def items; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/configuration_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/configuration_params.rb:27
   def to_json(*args); end
 end
 
 # Create file operation.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:7
 class LanguageServer::Protocol::Interface::CreateFile
-  # @return [CreateFile] a new instance of CreateFile
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:8
   def initialize(kind:, uri:, options: T.unsafe(nil), annotation_id: T.unsafe(nil)); end
 
   # An optional annotation identifier describing the operation.
   #
-  # @return [ChangeAnnotationIdentifier]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#49
+  # @return [ChangeAnnotationIdentifier]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:49
   def annotation_id; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:53
   def attributes; end
 
   # A create
   #
   # @return ["create"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:23
   def kind; end
 
   # Additional options
   #
   # @return [CreateFileOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:39
   def options; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:55
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:59
   def to_json(*args); end
 
   # The resource to create.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file.rb:31
   def uri; end
 end
 
 # Options to create a file.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:7
 class LanguageServer::Protocol::Interface::CreateFileOptions
-  # @return [CreateFileOptions] a new instance of CreateFileOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:8
   def initialize(overwrite: T.unsafe(nil), ignore_if_exists: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:33
   def attributes; end
 
   # Ignore if exists.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:29
   def ignore_if_exists; end
 
   # Overwrite existing file. Overwrite wins over `ignoreIfExists`
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:21
   def overwrite; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_file_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_file_options.rb:39
   def to_json(*args); end
 end
 
@@ -3581,51 +3311,36 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:10
 class LanguageServer::Protocol::Interface::CreateFilesParams
-  # @return [CreateFilesParams] a new instance of CreateFilesParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:11
   def initialize(files:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:27
   def attributes; end
 
   # An array of all files/folders created in this operation.
   #
   # @return [FileCreate[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:23
   def files; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:29
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/create_files_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/create_files_params.rb:33
   def to_json(*args); end
 end
 
 # @since 3.14.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DeclarationClientCapabilities
-  # @return [DeclarationClientCapabilities] a new instance of DeclarationClientCapabilities
-  # @since 3.14.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), link_support: T.unsafe(nil)); end
 
-  # @since 3.14.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:35
   def attributes; end
 
   # Whether declaration supports dynamic registration. If this is set to `true`
@@ -3633,64 +3348,50 @@ class LanguageServer::Protocol::Interface::DeclarationClientCapabilities
   # for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.14.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:23
   def dynamic_registration; end
 
   # The client supports additional metadata in the form of declaration links.
   #
   # @return [boolean]
-  # @since 3.14.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:31
   def link_support; end
 
-  # @since 3.14.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:37
   def to_hash; end
 
-  # @since 3.14.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_client_capabilities.rb:41
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:4
 class LanguageServer::Protocol::Interface::DeclarationOptions
-  # @return [DeclarationOptions] a new instance of DeclarationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:4
 class LanguageServer::Protocol::Interface::DeclarationParams
-  # @return [DeclarationParams] a new instance of DeclarationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:49
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -3698,47 +3399,43 @@ class LanguageServer::Protocol::Interface::DeclarationParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:45
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:28
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:51
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:55
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_params.rb:36
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:4
 class LanguageServer::Protocol::Interface::DeclarationRegistrationOptions
-  # @return [DeclarationRegistrationOptions] a new instance of DeclarationRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -3746,7 +3443,7 @@ class LanguageServer::Protocol::Interface::DeclarationRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:25
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -3754,95 +3451,84 @@ class LanguageServer::Protocol::Interface::DeclarationRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/declaration_registration_options.rb#16
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/declaration_registration_options.rb:16
   def work_done_progress; end
 end
 
 # Client Capabilities for a {@link DefinitionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DefinitionClientCapabilities
-  # @return [DefinitionClientCapabilities] a new instance of DefinitionClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), link_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:35
   def attributes; end
 
   # Whether definition supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:21
   def dynamic_registration; end
 
   # The client supports additional metadata in the form of definition links.
   #
-  # @return [boolean]
   # @since 3.14.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#31
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:31
   def link_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_client_capabilities.rb:41
   def to_json(*args); end
 end
 
 # Server Capabilities for a {@link DefinitionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:7
 class LanguageServer::Protocol::Interface::DefinitionOptions
-  # @return [DefinitionOptions] a new instance of DefinitionOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_options.rb:17
   def work_done_progress; end
 end
 
 # Parameters for a {@link DefinitionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:7
 class LanguageServer::Protocol::Interface::DefinitionParams
-  # @return [DefinitionParams] a new instance of DefinitionParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:8
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:52
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -3850,49 +3536,45 @@ class LanguageServer::Protocol::Interface::DefinitionParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:48
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:31
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:54
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:58
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_params.rb:39
   def work_done_token; end
 end
 
 # Registration options for a {@link DefinitionRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DefinitionRegistrationOptions
-  # @return [DefinitionRegistrationOptions] a new instance of DefinitionRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -3900,103 +3582,96 @@ class LanguageServer::Protocol::Interface::DefinitionRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/definition_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/definition_registration_options.rb:27
   def work_done_progress; end
 end
 
 # Delete file operation
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:7
 class LanguageServer::Protocol::Interface::DeleteFile
-  # @return [DeleteFile] a new instance of DeleteFile
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:8
   def initialize(kind:, uri:, options: T.unsafe(nil), annotation_id: T.unsafe(nil)); end
 
   # An optional annotation identifier describing the operation.
   #
-  # @return [ChangeAnnotationIdentifier]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#49
+  # @return [ChangeAnnotationIdentifier]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:49
   def annotation_id; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:53
   def attributes; end
 
   # A delete
   #
   # @return ["delete"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:23
   def kind; end
 
   # Delete options.
   #
   # @return [DeleteFileOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:39
   def options; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:55
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:59
   def to_json(*args); end
 
   # The file to delete.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file.rb:31
   def uri; end
 end
 
 # Delete file options
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:7
 class LanguageServer::Protocol::Interface::DeleteFileOptions
-  # @return [DeleteFileOptions] a new instance of DeleteFileOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:8
   def initialize(recursive: T.unsafe(nil), ignore_if_not_exists: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:33
   def attributes; end
 
   # Ignore the operation if the file doesn't exist.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:29
   def ignore_if_not_exists; end
 
   # Delete the content recursively if a folder is denoted.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:21
   def recursive; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_file_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_file_options.rb:39
   def to_json(*args); end
 end
 
@@ -4005,90 +3680,78 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:10
 class LanguageServer::Protocol::Interface::DeleteFilesParams
-  # @return [DeleteFilesParams] a new instance of DeleteFilesParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:11
   def initialize(files:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:27
   def attributes; end
 
   # An array of all files/folders deleted in this operation.
   #
   # @return [FileDelete[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:23
   def files; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:29
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/delete_files_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/delete_files_params.rb:33
   def to_json(*args); end
 end
 
 # Represents a diagnostic, such as a compiler error or warning. Diagnostic objects
 # are only valid in the scope of a resource.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:8
 class LanguageServer::Protocol::Interface::Diagnostic
-  # @return [Diagnostic] a new instance of Diagnostic
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:9
   def initialize(range:, message:, severity: T.unsafe(nil), code: T.unsafe(nil), code_description: T.unsafe(nil), source: T.unsafe(nil), tags: T.unsafe(nil), related_information: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#109
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:109
   def attributes; end
 
   # The diagnostic's code, which usually appear in the user interface.
   #
   # @return [integer | string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:46
   def code; end
 
   # An optional property to describe the error code.
   # Requires the code field (above) to be present/not null.
   #
-  # @return [CodeDescription]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#57
+  # @return [CodeDescription]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:57
   def code_description; end
 
   # A data entry field that is preserved between a `textDocument/publishDiagnostics`
   # notification and `textDocument/codeAction` request.
   #
-  # @return [LSPAny]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#105
+  # @return [LSPAny]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:105
   def data; end
 
   # The diagnostic's message. It usually appears in the user interface
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:75
   def message; end
 
   # The range at which the message applies
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:29
   def range; end
 
   # An array of related diagnostic information, e.g. when symbol-names within
@@ -4096,7 +3759,7 @@ class LanguageServer::Protocol::Interface::Diagnostic
   #
   # @return [DiagnosticRelatedInformation[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#94
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:94
   def related_information; end
 
   # The diagnostic's severity. Can be omitted. If omitted it is up to the
@@ -4104,7 +3767,7 @@ class LanguageServer::Protocol::Interface::Diagnostic
   #
   # @return [DiagnosticSeverity]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:38
   def severity; end
 
   # A human-readable string describing the source of this
@@ -4113,21 +3776,22 @@ class LanguageServer::Protocol::Interface::Diagnostic
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:67
   def source; end
 
   # Additional metadata about the diagnostic.
   #
-  # @return [DiagnosticTag[]]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#85
+  # @return [DiagnosticTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:85
   def tags; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#111
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:111
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic.rb#115
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic.rb:115
   def to_json(*args); end
 end
 
@@ -4135,17 +3799,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticClientCapabilities
-  # @return [DiagnosticClientCapabilities] a new instance of DiagnosticClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil), related_document_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:37
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -4153,27 +3812,21 @@ class LanguageServer::Protocol::Interface::DiagnosticClientCapabilities
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:25
   def dynamic_registration; end
 
   # Whether the clients supports related documents for document diagnostic pulls.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:33
   def related_document_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:39
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_client_capabilities.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_client_capabilities.rb:43
   def to_json(*args); end
 end
 
@@ -4181,26 +3834,20 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticOptions
-  # @return [DiagnosticOptions] a new instance of DiagnosticOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:10
   def initialize(inter_file_dependencies:, workspace_diagnostics:, identifier: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:54
   def attributes; end
 
   # An optional identifier under which the diagnostics are
   # managed by the client.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:26
   def identifier; end
 
   # Whether the language has inter file dependencies meaning that
@@ -4209,33 +3856,26 @@ class LanguageServer::Protocol::Interface::DiagnosticOptions
   # most programming languages and typically uncommon for linters.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:37
   def inter_file_dependencies; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:56
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:60
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:50
   def work_done_progress; end
 
   # The server provides support for workspace diagnostics as well.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_options.rb:45
   def workspace_diagnostics; end
 end
 
@@ -4243,44 +3883,36 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticRegistrationOptions
-  # @return [DiagnosticRegistrationOptions] a new instance of DiagnosticRegistrationOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:10
   def initialize(document_selector:, inter_file_dependencies:, workspace_diagnostics:, identifier: T.unsafe(nil), work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:74
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:28
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:70
   def id; end
 
   # An optional identifier under which the diagnostics are
   # managed by the client.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:37
   def identifier; end
 
   # Whether the language has inter file dependencies meaning that
@@ -4289,33 +3921,26 @@ class LanguageServer::Protocol::Interface::DiagnosticRegistrationOptions
   # most programming languages and typically uncommon for linters.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:48
   def inter_file_dependencies; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#76
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:76
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#80
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:80
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:61
   def work_done_progress; end
 
   # The server provides support for workspace diagnostics as well.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_registration_options.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_registration_options.rb:56
   def workspace_diagnostics; end
 end
 
@@ -4323,36 +3948,32 @@ end
 # used to point to code locations that cause or related to a diagnostics, e.g when duplicating
 # a symbol in a scope.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticRelatedInformation
-  # @return [DiagnosticRelatedInformation] a new instance of DiagnosticRelatedInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:10
   def initialize(location:, message:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:35
   def attributes; end
 
   # The location of this related diagnostic information.
   #
   # @return [Location]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:23
   def location; end
 
   # The message of this related diagnostic information.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:31
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_related_information.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_related_information.rb:41
   def to_json(*args); end
 end
 
@@ -4360,33 +3981,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticServerCancellationData
-  # @return [DiagnosticServerCancellationData] a new instance of DiagnosticServerCancellationData
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:10
   def initialize(retrigger_request:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:23
   def attributes; end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:19
   def retrigger_request; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_server_cancellation_data.rb:29
   def to_json(*args); end
 end
 
@@ -4394,17 +4005,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::DiagnosticWorkspaceClientCapabilities
-  # @return [DiagnosticWorkspaceClientCapabilities] a new instance of DiagnosticWorkspaceClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:10
   def initialize(refresh_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:32
   def attributes; end
 
   # Whether the client implementation supports a refresh request sent from
@@ -4416,97 +4022,80 @@ class LanguageServer::Protocol::Interface::DiagnosticWorkspaceClientCapabilities
   # change that requires such a calculation.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:28
   def refresh_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:34
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/diagnostic_workspace_client_capabilities.rb:38
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::DidChangeConfigurationClientCapabilities
-  # @return [DidChangeConfigurationClientCapabilities] a new instance of DidChangeConfigurationClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:21
   def attributes; end
 
   # Did change configuration notification supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:17
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_client_capabilities.rb:27
   def to_json(*args); end
 end
 
 # The parameters of a change configuration notification.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:7
 class LanguageServer::Protocol::Interface::DidChangeConfigurationParams
-  # @return [DidChangeConfigurationParams] a new instance of DidChangeConfigurationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:8
   def initialize(settings:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:24
   def attributes; end
 
   # The actual changed settings
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:20
   def settings; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_params.rb:30
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:4
 class LanguageServer::Protocol::Interface::DidChangeConfigurationRegistrationOptions
-  # @return [DidChangeConfigurationRegistrationOptions] a new instance of DidChangeConfigurationRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:5
   def initialize(section: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:18
   def attributes; end
 
   # @return [string | string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:14
   def section; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_configuration_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_configuration_registration_options.rb:24
   def to_json(*args); end
 end
 
@@ -4514,17 +4103,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:9
 class LanguageServer::Protocol::Interface::DidChangeNotebookDocumentParams
-  # @return [DidChangeNotebookDocumentParams] a new instance of DidChangeNotebookDocumentParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:10
   def initialize(notebook_document:, change:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:50
   def attributes; end
 
   # The actual changes to the notebook document.
@@ -4542,9 +4126,8 @@ class LanguageServer::Protocol::Interface::DidChangeNotebookDocumentParams
   #   you receive them.
   #
   # @return [NotebookDocumentChangeEvent]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:46
   def change; end
 
   # The notebook document that did change. The version number points
@@ -4553,34 +4136,25 @@ class LanguageServer::Protocol::Interface::DidChangeNotebookDocumentParams
   # doesn't necessarily have to change.
   #
   # @return [VersionedNotebookDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:26
   def notebook_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:52
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_notebook_document_params.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_notebook_document_params.rb:56
   def to_json(*args); end
 end
 
 # The change text document notification's parameters.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:7
 class LanguageServer::Protocol::Interface::DidChangeTextDocumentParams
-  # @return [DidChangeTextDocumentParams] a new instance of DidChangeTextDocumentParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:8
   def initialize(text_document:, content_changes:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:45
   def attributes; end
 
   # The actual content changes. The content changes describe single state changes
@@ -4597,7 +4171,7 @@ class LanguageServer::Protocol::Interface::DidChangeTextDocumentParams
   #
   # @return [TextDocumentContentChangeEvent[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:41
   def content_changes; end
 
   # The document that did change. The version number points
@@ -4606,26 +4180,22 @@ class LanguageServer::Protocol::Interface::DidChangeTextDocumentParams
   #
   # @return [VersionedTextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:47
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_text_document_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_text_document_params.rb:51
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::DidChangeWatchedFilesClientCapabilities
-  # @return [DidChangeWatchedFilesClientCapabilities] a new instance of DidChangeWatchedFilesClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil), relative_pattern_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:35
   def attributes; end
 
   # Did change watched files notification supports dynamic registration. Please note
@@ -4634,106 +4204,95 @@ class LanguageServer::Protocol::Interface::DidChangeWatchedFilesClientCapabiliti
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:20
   def dynamic_registration; end
 
   # Whether the client has support for {@link  RelativePattern relative pattern}
   # or not.
   #
-  # @return [boolean]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#31
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:31
   def relative_pattern_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_client_capabilities.rb:41
   def to_json(*args); end
 end
 
 # The watched files change notification's parameters.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:7
 class LanguageServer::Protocol::Interface::DidChangeWatchedFilesParams
-  # @return [DidChangeWatchedFilesParams] a new instance of DidChangeWatchedFilesParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:8
   def initialize(changes:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:24
   def attributes; end
 
   # The actual file events.
   #
   # @return [FileEvent[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:20
   def changes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_params.rb:30
   def to_json(*args); end
 end
 
 # Describe options to be used when registered for text document change events.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DidChangeWatchedFilesRegistrationOptions
-  # @return [DidChangeWatchedFilesRegistrationOptions] a new instance of DidChangeWatchedFilesRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:8
   def initialize(watchers:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:24
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:30
   def to_json(*args); end
 
   # The watchers to register.
   #
   # @return [FileSystemWatcher[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_watched_files_registration_options.rb:20
   def watchers; end
 end
 
 # The parameters of a `workspace/didChangeWorkspaceFolders` notification.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:7
 class LanguageServer::Protocol::Interface::DidChangeWorkspaceFoldersParams
-  # @return [DidChangeWorkspaceFoldersParams] a new instance of DidChangeWorkspaceFoldersParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:8
   def initialize(event:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:24
   def attributes; end
 
   # The actual workspace folder change event.
   #
   # @return [WorkspaceFoldersChangeEvent]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:20
   def event; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_change_workspace_folders_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_change_workspace_folders_params.rb:30
   def to_json(*args); end
 end
 
@@ -4741,72 +4300,57 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:9
 class LanguageServer::Protocol::Interface::DidCloseNotebookDocumentParams
-  # @return [DidCloseNotebookDocumentParams] a new instance of DidCloseNotebookDocumentParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:10
   def initialize(notebook_document:, cell_text_documents:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:36
   def attributes; end
 
   # The text documents that represent the content
   # of a notebook cell that got closed.
   #
   # @return [TextDocumentIdentifier[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:32
   def cell_text_documents; end
 
   # The notebook document that got closed.
   #
   # @return [NotebookDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:23
   def notebook_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:38
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_notebook_document_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_notebook_document_params.rb:42
   def to_json(*args); end
 end
 
 # The parameters sent in a close text document notification
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:7
 class LanguageServer::Protocol::Interface::DidCloseTextDocumentParams
-  # @return [DidCloseTextDocumentParams] a new instance of DidCloseTextDocumentParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:8
   def initialize(text_document:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:24
   def attributes; end
 
   # The document that was closed.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_close_text_document_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_close_text_document_params.rb:30
   def to_json(*args); end
 end
 
@@ -4814,72 +4358,57 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:9
 class LanguageServer::Protocol::Interface::DidOpenNotebookDocumentParams
-  # @return [DidOpenNotebookDocumentParams] a new instance of DidOpenNotebookDocumentParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:10
   def initialize(notebook_document:, cell_text_documents:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:36
   def attributes; end
 
   # The text documents that represent the content
   # of a notebook cell.
   #
   # @return [TextDocumentItem[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:32
   def cell_text_documents; end
 
   # The notebook document that got opened.
   #
   # @return [NotebookDocument]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:23
   def notebook_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:38
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_notebook_document_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_notebook_document_params.rb:42
   def to_json(*args); end
 end
 
 # The parameters sent in an open text document notification
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:7
 class LanguageServer::Protocol::Interface::DidOpenTextDocumentParams
-  # @return [DidOpenTextDocumentParams] a new instance of DidOpenTextDocumentParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:8
   def initialize(text_document:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:24
   def attributes; end
 
   # The document that was opened.
   #
   # @return [TextDocumentItem]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_open_text_document_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_open_text_document_params.rb:30
   def to_json(*args); end
 end
 
@@ -4887,50 +4416,36 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:9
 class LanguageServer::Protocol::Interface::DidSaveNotebookDocumentParams
-  # @return [DidSaveNotebookDocumentParams] a new instance of DidSaveNotebookDocumentParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:10
   def initialize(notebook_document:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:26
   def attributes; end
 
   # The notebook document that got saved.
   #
   # @return [NotebookDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:22
   def notebook_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:28
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_notebook_document_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_notebook_document_params.rb:32
   def to_json(*args); end
 end
 
 # The parameters sent in a save text document notification
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:7
 class LanguageServer::Protocol::Interface::DidSaveTextDocumentParams
-  # @return [DidSaveTextDocumentParams] a new instance of DidSaveTextDocumentParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:8
   def initialize(text_document:, text: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:34
   def attributes; end
 
   # Optional the content when saved. Depends on the includeText value
@@ -4938,33 +4453,29 @@ class LanguageServer::Protocol::Interface::DidSaveTextDocumentParams
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:30
   def text; end
 
   # The document that was saved.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:21
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/did_save_text_document_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/did_save_text_document_params.rb:40
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::DocumentColorClientCapabilities
-  # @return [DocumentColorClientCapabilities] a new instance of DocumentColorClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:23
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -4973,52 +4484,44 @@ class LanguageServer::Protocol::Interface::DocumentColorClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:19
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:25
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_client_capabilities.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_client_capabilities.rb:29
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:4
 class LanguageServer::Protocol::Interface::DocumentColorOptions
-  # @return [DocumentColorOptions] a new instance of DocumentColorOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_options.rb:14
   def work_done_progress; end
 end
 
 # Parameters for a {@link DocumentColorRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentColorParams
-  # @return [DocumentColorParams] a new instance of DocumentColorParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -5026,40 +4529,36 @@ class LanguageServer::Protocol::Interface::DocumentColorParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:39
   def partial_result_token; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_params.rb:30
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:4
 class LanguageServer::Protocol::Interface::DocumentColorRegistrationOptions
-  # @return [DocumentColorRegistrationOptions] a new instance of DocumentColorRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -5067,7 +4566,7 @@ class LanguageServer::Protocol::Interface::DocumentColorRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:20
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -5075,18 +4574,18 @@ class LanguageServer::Protocol::Interface::DocumentColorRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_color_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_color_registration_options.rb:25
   def work_done_progress; end
 end
 
@@ -5094,68 +4593,54 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:9
 class LanguageServer::Protocol::Interface::DocumentDiagnosticParams
-  # @return [DocumentDiagnosticParams] a new instance of DocumentDiagnosticParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:10
   def initialize(text_document:, identifier: T.unsafe(nil), previous_result_id: T.unsafe(nil), work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:63
   def attributes; end
 
   # The additional identifier  provided during registration.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:34
   def identifier; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:59
   def partial_result_token; end
 
   # The result id of a previous response if provided.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:42
   def previous_result_id; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:26
   def text_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:65
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:69
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_params.rb:50
   def work_done_token; end
 end
 
@@ -5167,25 +4652,19 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:13
 class LanguageServer::Protocol::Interface::DocumentDiagnosticReport
-  # @return [DocumentDiagnosticReport] a new instance of DocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:14
   def initialize(kind:, related_documents: T.unsafe(nil), result_id: T.unsafe(nil), items: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:77
   def attributes; end
 
   # The actual items.
   #
   # @return [Diagnostic[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:73
   def items; end
 
   # A full document diagnostic report.
@@ -5198,9 +4677,8 @@ class LanguageServer::Protocol::Interface::DocumentDiagnosticReport
   # provided.
   #
   # @return ["full" | "unchanged"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:50
   def kind; end
 
   # Diagnostics of related documents. This information is useful
@@ -5209,10 +4687,11 @@ class LanguageServer::Protocol::Interface::DocumentDiagnosticReport
   # such a language is C/C++ where marco definitions in a file
   # a.cpp and result in errors in a header file b.hpp.
   #
-  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#35
+  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:35
   def related_documents; end
 
   # An optional result id. If provided it will
@@ -5225,19 +4704,14 @@ class LanguageServer::Protocol::Interface::DocumentDiagnosticReport
   # diagnostic request for the same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:65
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:79
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report.rb#83
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report.rb:83
   def to_json(*args); end
 end
 
@@ -5245,33 +4719,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:9
 class LanguageServer::Protocol::Interface::DocumentDiagnosticReportPartialResult
-  # @return [DocumentDiagnosticReportPartialResult] a new instance of DocumentDiagnosticReportPartialResult
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:10
   def initialize(related_documents:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:23
   def attributes; end
 
   # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:19
   def related_documents; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_diagnostic_report_partial_result.rb:29
   def to_json(*args); end
 end
 
@@ -5280,17 +4744,12 @@ end
 #
 # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:10
 class LanguageServer::Protocol::Interface::DocumentFilter
-  # @return [DocumentFilter] a new instance of DocumentFilter
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:11
   def initialize(language: T.unsafe(nil), scheme: T.unsafe(nil), pattern: T.unsafe(nil), notebook: T.unsafe(nil)); end
 
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:64
   def attributes; end
 
   # A language id, like `typescript`.
@@ -5303,9 +4762,8 @@ class LanguageServer::Protocol::Interface::DocumentFilter
   # notebook cell document. '*' matches every language.
   #
   # @return [string]
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:33
   def language; end
 
   # A filter that matches against the notebook
@@ -5314,146 +4772,123 @@ class LanguageServer::Protocol::Interface::DocumentFilter
   # notebook type. '*' matches every notebook.
   #
   # @return [string | NotebookDocumentFilter]
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:60
   def notebook; end
 
   # A glob pattern, like `*.{ts,js}`.
   #
   # @return [string]
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:49
   def pattern; end
 
   # A Uri {@link Uri.scheme scheme}, like `file` or `untitled`.
   #
   # @return [string]
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:41
   def scheme; end
 
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#66
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:66
   def to_hash; end
 
-  # @since 3.17.0 - proposed support for NotebookCellTextDocumentFilter.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_filter.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_filter.rb:70
   def to_json(*args); end
 end
 
 # Client capabilities of a {@link DocumentFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentFormattingClientCapabilities
-  # @return [DocumentFormattingClientCapabilities] a new instance of DocumentFormattingClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:24
   def attributes; end
 
   # Whether formatting supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Provider options for a {@link DocumentFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentFormattingOptions
-  # @return [DocumentFormattingOptions] a new instance of DocumentFormattingOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_options.rb:17
   def work_done_progress; end
 end
 
 # The parameters of a {@link DocumentFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentFormattingParams
-  # @return [DocumentFormattingParams] a new instance of DocumentFormattingParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:8
   def initialize(text_document:, options:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:42
   def attributes; end
 
   # The format options.
   #
   # @return [FormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:30
   def options; end
 
   # The document to format.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:44
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_params.rb:38
   def work_done_token; end
 end
 
 # Registration options for a {@link DocumentFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentFormattingRegistrationOptions
-  # @return [DocumentFormattingRegistrationOptions] a new instance of DocumentFormattingRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -5461,18 +4896,18 @@ class LanguageServer::Protocol::Interface::DocumentFormattingRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_formatting_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_formatting_registration_options.rb:27
   def work_done_progress; end
 end
 
@@ -5480,105 +4915,89 @@ end
 # special attention. Usually a document highlight is visualized by changing
 # the background color of its range.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:9
 class LanguageServer::Protocol::Interface::DocumentHighlight
-  # @return [DocumentHighlight] a new instance of DocumentHighlight
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:10
   def initialize(range:, kind: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:35
   def attributes; end
 
   # The highlight kind, default is {@link DocumentHighlightKind.Text text}.
   #
   # @return [DocumentHighlightKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:31
   def kind; end
 
   # The range this highlight applies to.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:23
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight.rb:41
   def to_json(*args); end
 end
 
 # Client Capabilities for a {@link DocumentHighlightRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentHighlightClientCapabilities
-  # @return [DocumentHighlightClientCapabilities] a new instance of DocumentHighlightClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:24
   def attributes; end
 
   # Whether document highlight supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Provider options for a {@link DocumentHighlightRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentHighlightOptions
-  # @return [DocumentHighlightOptions] a new instance of DocumentHighlightOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_options.rb:17
   def work_done_progress; end
 end
 
 # Parameters for a {@link DocumentHighlightRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentHighlightParams
-  # @return [DocumentHighlightParams] a new instance of DocumentHighlightParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:8
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:52
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -5586,49 +5005,45 @@ class LanguageServer::Protocol::Interface::DocumentHighlightParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:48
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:31
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:54
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:58
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_params.rb:39
   def work_done_token; end
 end
 
 # Registration options for a {@link DocumentHighlightRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentHighlightRegistrationOptions
-  # @return [DocumentHighlightRegistrationOptions] a new instance of DocumentHighlightRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -5636,34 +5051,30 @@ class LanguageServer::Protocol::Interface::DocumentHighlightRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_highlight_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_highlight_registration_options.rb:27
   def work_done_progress; end
 end
 
 # A document link is a range in a text document that links to an internal or external resource, like another
 # text document or a web site.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:8
 class LanguageServer::Protocol::Interface::DocumentLink
-  # @return [DocumentLink] a new instance of DocumentLink
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:9
   def initialize(range:, target: T.unsafe(nil), tooltip: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:59
   def attributes; end
 
   # A data entry field that is preserved on a document link between a
@@ -5671,27 +5082,27 @@ class LanguageServer::Protocol::Interface::DocumentLink
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:55
   def data; end
 
   # The range this link applies to.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:24
   def range; end
 
   # The uri this link points to. If missing a resolve request is sent later.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:32
   def target; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:61
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:65
   def to_json(*args); end
 
   # The tooltip text when you hover over this link.
@@ -5700,94 +5111,84 @@ class LanguageServer::Protocol::Interface::DocumentLink
   # trigger the link, such as `{0} (ctrl + click)`. The specific instructions vary depending on OS,
   # user settings, and localization.
   #
-  # @return [string]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link.rb#46
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link.rb:46
   def tooltip; end
 end
 
 # The client capabilities of a {@link DocumentLinkRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentLinkClientCapabilities
-  # @return [DocumentLinkClientCapabilities] a new instance of DocumentLinkClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), tooltip_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:35
   def attributes; end
 
   # Whether document link supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:21
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:41
   def to_json(*args); end
 
   # Whether the client supports the `tooltip` property on `DocumentLink`.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_client_capabilities.rb#31
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_client_capabilities.rb:31
   def tooltip_support; end
 end
 
 # Provider options for a {@link DocumentLinkRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentLinkOptions
-  # @return [DocumentLinkOptions] a new instance of DocumentLinkOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:8
   def initialize(resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:30
   def attributes; end
 
   # Document links have a resolve provider as well.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:21
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:36
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_options.rb:26
   def work_done_progress; end
 end
 
 # The parameters of a {@link DocumentLinkRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentLinkParams
-  # @return [DocumentLinkParams] a new instance of DocumentLinkParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -5795,42 +5196,38 @@ class LanguageServer::Protocol::Interface::DocumentLinkParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:39
   def partial_result_token; end
 
   # The document to provide document links for.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_params.rb:30
   def work_done_token; end
 end
 
 # Registration options for a {@link DocumentLinkRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentLinkRegistrationOptions
-  # @return [DocumentLinkRegistrationOptions] a new instance of DocumentLinkRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:8
   def initialize(document_selector:, resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:40
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -5838,103 +5235,91 @@ class LanguageServer::Protocol::Interface::DocumentLinkRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:23
   def document_selector; end
 
   # Document links have a resolve provider as well.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:31
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:42
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:46
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_link_registration_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_link_registration_options.rb:36
   def work_done_progress; end
 end
 
 # Client capabilities of a {@link DocumentOnTypeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingClientCapabilities
-  # @return [DocumentOnTypeFormattingClientCapabilities] a new instance of DocumentOnTypeFormattingClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:24
   def attributes; end
 
   # Whether on type formatting supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Provider options for a {@link DocumentOnTypeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingOptions
-  # @return [DocumentOnTypeFormattingOptions] a new instance of DocumentOnTypeFormattingOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:8
   def initialize(first_trigger_character:, more_trigger_character: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:33
   def attributes; end
 
   # A character on which formatting should be triggered, like `{`.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:21
   def first_trigger_character; end
 
   # More trigger characters.
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:29
   def more_trigger_character; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_options.rb:39
   def to_json(*args); end
 end
 
 # The parameters of a {@link DocumentOnTypeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingParams
-  # @return [DocumentOnTypeFormattingParams] a new instance of DocumentOnTypeFormattingParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:8
   def initialize(text_document:, position:, ch:, options:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:56
   def attributes; end
 
   # The character that has been typed that triggered the formatting
@@ -5944,14 +5329,14 @@ class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingParams
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:44
   def ch; end
 
   # The formatting options.
   #
   # @return [FormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:52
   def options; end
 
   # The position around which the on type formatting should happen.
@@ -5960,35 +5345,31 @@ class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingParams
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:33
   def position; end
 
   # The document to format.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:58
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_params.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_params.rb:62
   def to_json(*args); end
 end
 
 # Registration options for a {@link DocumentOnTypeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingRegistrationOptions
-  # @return [DocumentOnTypeFormattingRegistrationOptions] a new instance of DocumentOnTypeFormattingRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:8
   def initialize(document_selector:, first_trigger_character:, more_trigger_character: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:43
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -5996,145 +5377,129 @@ class LanguageServer::Protocol::Interface::DocumentOnTypeFormattingRegistrationO
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:23
   def document_selector; end
 
   # A character on which formatting should be triggered, like `{`.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:31
   def first_trigger_character; end
 
   # More trigger characters.
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:39
   def more_trigger_character; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_on_type_formatting_registration_options.rb:49
   def to_json(*args); end
 end
 
 # Client capabilities of a {@link DocumentRangeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentRangeFormattingClientCapabilities
-  # @return [DocumentRangeFormattingClientCapabilities] a new instance of DocumentRangeFormattingClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:24
   def attributes; end
 
   # Whether range formatting supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Provider options for a {@link DocumentRangeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentRangeFormattingOptions
-  # @return [DocumentRangeFormattingOptions] a new instance of DocumentRangeFormattingOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_options.rb:17
   def work_done_progress; end
 end
 
 # The parameters of a {@link DocumentRangeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentRangeFormattingParams
-  # @return [DocumentRangeFormattingParams] a new instance of DocumentRangeFormattingParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:8
   def initialize(text_document:, range:, options:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:51
   def attributes; end
 
   # The format options
   #
   # @return [FormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:39
   def options; end
 
   # The range to format
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:31
   def range; end
 
   # The document to format.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:53
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:57
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_params.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_params.rb:47
   def work_done_token; end
 end
 
 # Registration options for a {@link DocumentRangeFormattingRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentRangeFormattingRegistrationOptions
-  # @return [DocumentRangeFormattingRegistrationOptions] a new instance of DocumentRangeFormattingRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -6142,18 +5507,18 @@ class LanguageServer::Protocol::Interface::DocumentRangeFormattingRegistrationOp
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_range_formatting_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_range_formatting_registration_options.rb:27
   def work_done_progress; end
 end
 
@@ -6162,45 +5527,42 @@ end
 # have two ranges: one that encloses its definition and one that points to
 # its most interesting range, e.g. the range of an identifier.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:10
 class LanguageServer::Protocol::Interface::DocumentSymbol
-  # @return [DocumentSymbol] a new instance of DocumentSymbol
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:11
   def initialize(name:, kind:, range:, selection_range:, detail: T.unsafe(nil), tags: T.unsafe(nil), deprecated: T.unsafe(nil), children: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#98
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:98
   def attributes; end
 
   # Children of this symbol, e.g. properties of a class.
   #
   # @return [DocumentSymbol[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#94
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:94
   def children; end
 
   # Indicates if this symbol is deprecated.
   #
   # @deprecated Use tags instead
+  #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:67
   def deprecated; end
 
   # More detail for this symbol, e.g the signature of a function.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:39
   def detail; end
 
   # The kind of this symbol.
   #
   # @return [SymbolKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:47
   def kind; end
 
   # The name of this symbol. Will be displayed in the user interface and therefore must not be
@@ -6208,7 +5570,7 @@ class LanguageServer::Protocol::Interface::DocumentSymbol
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:31
   def name; end
 
   # The range enclosing this symbol not including leading/trailing whitespace but everything else
@@ -6217,7 +5579,7 @@ class LanguageServer::Protocol::Interface::DocumentSymbol
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:77
   def range; end
 
   # The range that should be selected and revealed when this symbol is being picked, e.g the name of a function.
@@ -6225,59 +5587,57 @@ class LanguageServer::Protocol::Interface::DocumentSymbol
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#86
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:86
   def selection_range; end
 
   # Tags for this document symbol.
   #
-  # @return [SymbolTag[]]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#57
+  # @return [SymbolTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:57
   def tags; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#100
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:100
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol.rb#104
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol.rb:104
   def to_json(*args); end
 end
 
 # Client Capabilities for a {@link DocumentSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::DocumentSymbolClientCapabilities
-  # @return [DocumentSymbolClientCapabilities] a new instance of DocumentSymbolClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), symbol_kind: T.unsafe(nil), hierarchical_document_symbol_support: T.unsafe(nil), tag_support: T.unsafe(nil), label_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:68
   def attributes; end
 
   # Whether document symbol supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:24
   def dynamic_registration; end
 
   # The client supports hierarchical document symbols.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:41
   def hierarchical_document_symbol_support; end
 
   # The client supports an additional label presented in the UI when
   # registering a document symbol provider.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#64
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:64
   def label_support; end
 
   # Specific capabilities for the `SymbolKind` in the
@@ -6285,73 +5645,67 @@ class LanguageServer::Protocol::Interface::DocumentSymbolClientCapabilities
   #
   # @return [{ valueSet?: SymbolKind[]; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:33
   def symbol_kind; end
 
   # The client supports tags on `SymbolInformation`. Tags are supported on
   # `DocumentSymbol` if `hierarchicalDocumentSymbolSupport` is set to true.
   # Clients supporting tags have to handle unknown tags gracefully.
   #
-  # @return [{ valueSet: SymbolTag[]; }]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#53
+  # @return [{ valueSet: SymbolTag[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:53
   def tag_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:70
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_client_capabilities.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_client_capabilities.rb:74
   def to_json(*args); end
 end
 
 # Provider options for a {@link DocumentSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentSymbolOptions
-  # @return [DocumentSymbolOptions] a new instance of DocumentSymbolOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:8
   def initialize(label: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:33
   def attributes; end
 
   # A human-readable string that is shown when multiple outlines trees
   # are shown for the same document.
   #
-  # @return [string]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#24
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:24
   def label; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:39
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_options.rb:29
   def work_done_progress; end
 end
 
 # Parameters for a {@link DocumentSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:7
 class LanguageServer::Protocol::Interface::DocumentSymbolParams
-  # @return [DocumentSymbolParams] a new instance of DocumentSymbolParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -6359,42 +5713,38 @@ class LanguageServer::Protocol::Interface::DocumentSymbolParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:39
   def partial_result_token; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_params.rb:30
   def work_done_token; end
 end
 
 # Registration options for a {@link DocumentSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:7
 class LanguageServer::Protocol::Interface::DocumentSymbolRegistrationOptions
-  # @return [DocumentSymbolRegistrationOptions] a new instance of DocumentSymbolRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:8
   def initialize(document_selector:, label: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:43
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -6402,176 +5752,157 @@ class LanguageServer::Protocol::Interface::DocumentSymbolRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:23
   def document_selector; end
 
   # A human-readable string that is shown when multiple outlines trees
   # are shown for the same document.
   #
-  # @return [string]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#34
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:34
   def label; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:49
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/document_symbol_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/document_symbol_registration_options.rb:39
   def work_done_progress; end
 end
 
 # The client capabilities of a {@link ExecuteCommandRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::ExecuteCommandClientCapabilities
-  # @return [ExecuteCommandClientCapabilities] a new instance of ExecuteCommandClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:24
   def attributes; end
 
   # Execute command supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # The server capabilities of a {@link ExecuteCommandRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:7
 class LanguageServer::Protocol::Interface::ExecuteCommandOptions
-  # @return [ExecuteCommandOptions] a new instance of ExecuteCommandOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:8
   def initialize(commands:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:30
   def attributes; end
 
   # The commands to be executed on the server
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:21
   def commands; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:36
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_options.rb:26
   def work_done_progress; end
 end
 
 # The parameters of a {@link ExecuteCommandRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:7
 class LanguageServer::Protocol::Interface::ExecuteCommandParams
-  # @return [ExecuteCommandParams] a new instance of ExecuteCommandParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:8
   def initialize(command:, arguments: T.unsafe(nil), work_done_token: T.unsafe(nil)); end
 
   # Arguments that the command should be invoked with.
   #
   # @return [LSPAny[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:30
   def arguments; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:42
   def attributes; end
 
   # The identifier of the actual command handler.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:22
   def command; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:44
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_params.rb:38
   def work_done_token; end
 end
 
 # Registration options for a {@link ExecuteCommandRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:7
 class LanguageServer::Protocol::Interface::ExecuteCommandRegistrationOptions
-  # @return [ExecuteCommandRegistrationOptions] a new instance of ExecuteCommandRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:8
   def initialize(commands:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:30
   def attributes; end
 
   # The commands to be executed on the server
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:21
   def commands; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:36
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execute_command_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execute_command_registration_options.rb:26
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:4
 class LanguageServer::Protocol::Interface::ExecutionSummary
-  # @return [ExecutionSummary] a new instance of ExecutionSummary
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:5
   def initialize(execution_order:, success: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:33
   def attributes; end
 
   # A strict monotonically increasing value
@@ -6580,7 +5911,7 @@ class LanguageServer::Protocol::Interface::ExecutionSummary
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:20
   def execution_order; end
 
   # Whether the execution was successful or
@@ -6588,13 +5919,13 @@ class LanguageServer::Protocol::Interface::ExecutionSummary
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:29
   def success; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/execution_summary.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/execution_summary.rb:39
   def to_json(*args); end
 end
 
@@ -6602,35 +5933,25 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:9
 class LanguageServer::Protocol::Interface::FileCreate
-  # @return [FileCreate] a new instance of FileCreate
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:10
   def initialize(uri:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:26
   def attributes; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:32
   def to_json(*args); end
 
   # A file:// URI for the location of the file/folder being created.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_create.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_create.rb:22
   def uri; end
 end
 
@@ -6638,70 +5959,56 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:9
 class LanguageServer::Protocol::Interface::FileDelete
-  # @return [FileDelete] a new instance of FileDelete
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:10
   def initialize(uri:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:26
   def attributes; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:32
   def to_json(*args); end
 
   # A file:// URI for the location of the file/folder being deleted.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_delete.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_delete.rb:22
   def uri; end
 end
 
 # An event describing a file change.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:7
 class LanguageServer::Protocol::Interface::FileEvent
-  # @return [FileEvent] a new instance of FileEvent
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:8
   def initialize(uri:, type:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:33
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:39
   def to_json(*args); end
 
   # The change type.
   #
   # @return [FileChangeType]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:29
   def type; end
 
   # The file's uri.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_event.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_event.rb:21
   def uri; end
 end
 
@@ -6712,83 +6019,67 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#12
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:12
 class LanguageServer::Protocol::Interface::FileOperationClientCapabilities
-  # @return [FileOperationClientCapabilities] a new instance of FileOperationClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#13
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:13
   def initialize(dynamic_registration: T.unsafe(nil), did_create: T.unsafe(nil), will_create: T.unsafe(nil), did_rename: T.unsafe(nil), will_rename: T.unsafe(nil), did_delete: T.unsafe(nil), will_delete: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#83
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:83
   def attributes; end
 
   # The client has support for sending didCreateFiles notifications.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:39
   def did_create; end
 
   # The client has support for sending didDeleteFiles notifications.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:71
   def did_delete; end
 
   # The client has support for sending didRenameFiles notifications.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:55
   def did_rename; end
 
   # Whether the client supports dynamic registration for file requests/notifications.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:31
   def dynamic_registration; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:85
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#89
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:89
   def to_json(*args); end
 
   # The client has support for sending willCreateFiles requests.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:47
   def will_create; end
 
   # The client has support for sending willDeleteFiles requests.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:79
   def will_delete; end
 
   # The client has support for sending willRenameFiles requests.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_client_capabilities.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_client_capabilities.rb:63
   def will_rename; end
 end
 
@@ -6797,43 +6088,32 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:10
 class LanguageServer::Protocol::Interface::FileOperationFilter
-  # @return [FileOperationFilter] a new instance of FileOperationFilter
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:11
   def initialize(pattern:, scheme: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:36
   def attributes; end
 
   # The actual file operation pattern.
   #
   # @return [FileOperationPattern]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:32
   def pattern; end
 
   # A Uri scheme like `file` or `untitled`.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:24
   def scheme; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:38
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_filter.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_filter.rb:42
   def to_json(*args); end
 end
 
@@ -6841,75 +6121,60 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:9
 class LanguageServer::Protocol::Interface::FileOperationOptions
-  # @return [FileOperationOptions] a new instance of FileOperationOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:10
   def initialize(did_create: T.unsafe(nil), will_create: T.unsafe(nil), did_rename: T.unsafe(nil), will_rename: T.unsafe(nil), did_delete: T.unsafe(nil), will_delete: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:71
   def attributes; end
 
   # The server is interested in receiving didCreateFiles notifications.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:27
   def did_create; end
 
   # The server is interested in receiving didDeleteFiles file notifications.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:59
   def did_delete; end
 
   # The server is interested in receiving didRenameFiles notifications.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:43
   def did_rename; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:73
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:77
   def to_json(*args); end
 
   # The server is interested in receiving willCreateFiles requests.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:35
   def will_create; end
 
   # The server is interested in receiving willDeleteFiles file requests.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:67
   def will_delete; end
 
   # The server is interested in receiving willRenameFiles requests.
   #
   # @return [FileOperationRegistrationOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_options.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_options.rb:51
   def will_rename; end
 end
 
@@ -6918,17 +6183,12 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:10
 class LanguageServer::Protocol::Interface::FileOperationPattern
-  # @return [FileOperationPattern] a new instance of FileOperationPattern
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:11
   def initialize(glob:, matches: T.unsafe(nil), options: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:53
   def attributes; end
 
   # The glob pattern to match. Glob patterns can have the following syntax:
@@ -6940,9 +6200,8 @@ class LanguageServer::Protocol::Interface::FileOperationPattern
   # - `[!...]` to negate a range of characters to match in a path segment (e.g., `example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:31
   def glob; end
 
   # Whether to match files or folders with this pattern.
@@ -6950,27 +6209,21 @@ class LanguageServer::Protocol::Interface::FileOperationPattern
   # Matches both if undefined.
   #
   # @return [FileOperationPatternKind]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:41
   def matches; end
 
   # Additional options used during matching.
   #
   # @return [FileOperationPatternOptions]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:49
   def options; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:55
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern.rb:59
   def to_json(*args); end
 end
 
@@ -6978,35 +6231,25 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:9
 class LanguageServer::Protocol::Interface::FileOperationPatternOptions
-  # @return [FileOperationPatternOptions] a new instance of FileOperationPatternOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:10
   def initialize(ignore_case: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:26
   def attributes; end
 
   # The pattern should be matched ignoring casing.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:22
   def ignore_case; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_pattern_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_pattern_options.rb:32
   def to_json(*args); end
 end
 
@@ -7014,35 +6257,25 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:9
 class LanguageServer::Protocol::Interface::FileOperationRegistrationOptions
-  # @return [FileOperationRegistrationOptions] a new instance of FileOperationRegistrationOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:10
   def initialize(filters:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:26
   def attributes; end
 
   # The actual filters.
   #
   # @return [FileOperationFilter[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:22
   def filters; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_operation_registration_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_operation_registration_options.rb:32
   def to_json(*args); end
 end
 
@@ -7050,64 +6283,50 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:9
 class LanguageServer::Protocol::Interface::FileRename
-  # @return [FileRename] a new instance of FileRename
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:10
   def initialize(old_uri:, new_uri:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:35
   def attributes; end
 
   # A file:// URI for the new location of the file/folder being renamed.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:31
   def new_uri; end
 
   # A file:// URI for the original location of the file/folder being renamed.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:23
   def old_uri; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:37
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_rename.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_rename.rb:41
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:4
 class LanguageServer::Protocol::Interface::FileSystemWatcher
-  # @return [FileSystemWatcher] a new instance of FileSystemWatcher
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:5
   def initialize(glob_pattern:, kind: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:34
   def attributes; end
 
   # The glob pattern to watch. See {@link GlobPattern glob pattern} for more detail.
   #
-  # @return [GlobPattern]
   # @since 3.17.0 support for relative patterns.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#20
+  # @return [GlobPattern]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:20
   def glob_pattern; end
 
   # The kind of events of interest. If omitted it defaults
@@ -7116,46 +6335,43 @@ class LanguageServer::Protocol::Interface::FileSystemWatcher
   #
   # @return [WatchKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:30
   def kind; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/file_system_watcher.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/file_system_watcher.rb:40
   def to_json(*args); end
 end
 
 # Represents a folding range. To be valid, start and end line must be bigger than zero and smaller
 # than the number of lines in the document. Clients are free to ignore invalid ranges.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:8
 class LanguageServer::Protocol::Interface::FoldingRange
-  # @return [FoldingRange] a new instance of FoldingRange
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:9
   def initialize(start_line:, end_line:, start_character: T.unsafe(nil), end_character: T.unsafe(nil), kind: T.unsafe(nil), collapsed_text: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:78
   def attributes; end
 
   # The text that the client should show when the specified range is
   # collapsed. If not defined or not supported by the client, a default
   # will be chosen by the client.
   #
-  # @return [string]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#74
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:74
   def collapsed_text; end
 
   # The zero-based character offset before the folded range ends. If not defined, defaults to the length of the end line.
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:52
   def end_character; end
 
   # The zero-based end line of the range to fold. The folded area ends with the line's last character.
@@ -7163,7 +6379,7 @@ class LanguageServer::Protocol::Interface::FoldingRange
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:44
   def end_line; end
 
   # Describes the kind of the folding range such as `comment' or 'region'. The kind
@@ -7172,14 +6388,14 @@ class LanguageServer::Protocol::Interface::FoldingRange
   #
   # @return [FoldingRangeKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:62
   def kind; end
 
   # The zero-based character offset from where the folded range starts. If not defined, defaults to the length of the start line.
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:35
   def start_character; end
 
   # The zero-based start line of the range to fold. The folded area starts after the line's last character.
@@ -7187,26 +6403,22 @@ class LanguageServer::Protocol::Interface::FoldingRange
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:27
   def start_line; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#80
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:80
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range.rb#84
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range.rb:84
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::FoldingRangeClientCapabilities
-  # @return [FoldingRangeClientCapabilities] a new instance of FoldingRangeClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil), range_limit: T.unsafe(nil), line_folding_only: T.unsafe(nil), folding_range_kind: T.unsafe(nil), folding_range: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:68
   def attributes; end
 
   # Whether implementation supports dynamic registration for folding range
@@ -7216,23 +6428,25 @@ class LanguageServer::Protocol::Interface::FoldingRangeClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:24
   def dynamic_registration; end
 
   # Specific options for the folding range.
   #
-  # @return [{ collapsedText?: boolean; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#64
+  # @return [{ collapsedText?: boolean; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:64
   def folding_range; end
 
   # Specific options for the folding range kind.
   #
-  # @return [{ valueSet?: FoldingRangeKind[]; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#54
+  # @return [{ valueSet?: FoldingRangeKind[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:54
   def folding_range_kind; end
 
   # If set, the client signals that it only supports folding complete lines.
@@ -7241,7 +6455,7 @@ class LanguageServer::Protocol::Interface::FoldingRangeClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:44
   def line_folding_only; end
 
   # The maximum number of folding ranges that the client prefers to receive
@@ -7250,52 +6464,44 @@ class LanguageServer::Protocol::Interface::FoldingRangeClientCapabilities
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:34
   def range_limit; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:70
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_client_capabilities.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_client_capabilities.rb:74
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:4
 class LanguageServer::Protocol::Interface::FoldingRangeOptions
-  # @return [FoldingRangeOptions] a new instance of FoldingRangeOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_options.rb:14
   def work_done_progress; end
 end
 
 # Parameters for a {@link FoldingRangeRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:7
 class LanguageServer::Protocol::Interface::FoldingRangeParams
-  # @return [FoldingRangeParams] a new instance of FoldingRangeParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -7303,40 +6509,36 @@ class LanguageServer::Protocol::Interface::FoldingRangeParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:39
   def partial_result_token; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_params.rb:30
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:4
 class LanguageServer::Protocol::Interface::FoldingRangeRegistrationOptions
-  # @return [FoldingRangeRegistrationOptions] a new instance of FoldingRangeRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -7344,7 +6546,7 @@ class LanguageServer::Protocol::Interface::FoldingRangeRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:20
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -7352,77 +6554,76 @@ class LanguageServer::Protocol::Interface::FoldingRangeRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/folding_range_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/folding_range_registration_options.rb:25
   def work_done_progress; end
 end
 
 # Value-object describing what options formatting should use.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:7
 class LanguageServer::Protocol::Interface::FormattingOptions
-  # @return [FormattingOptions] a new instance of FormattingOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:8
   def initialize(tab_size:, insert_spaces:, trim_trailing_whitespace: T.unsafe(nil), insert_final_newline: T.unsafe(nil), trim_final_newlines: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#66
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:66
   def attributes; end
 
   # Insert a newline character at the end of the file if one does not exist.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#52
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:52
   def insert_final_newline; end
 
   # Prefer spaces over tabs.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:32
   def insert_spaces; end
 
   # Size of a tab in spaces.
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:24
   def tab_size; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:68
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#72
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:72
   def to_json(*args); end
 
   # Trim all newlines after the final newline at the end of the file.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#62
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:62
   def trim_final_newlines; end
 
   # Trim trailing whitespace on a line.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/formatting_options.rb#42
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/formatting_options.rb:42
   def trim_trailing_whitespace; end
 end
 
@@ -7430,33 +6631,26 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::FullDocumentDiagnosticReport
-  # @return [FullDocumentDiagnosticReport] a new instance of FullDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:10
   def initialize(kind:, items:, result_id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:46
   def attributes; end
 
   # The actual items.
   #
   # @return [Diagnostic[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:42
   def items; end
 
   # A full document diagnostic report.
   #
   # @return ["full"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:24
   def kind; end
 
   # An optional result id. If provided it will
@@ -7464,19 +6658,14 @@ class LanguageServer::Protocol::Interface::FullDocumentDiagnosticReport
   # same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:34
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:48
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/full_document_diagnostic_report.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/full_document_diagnostic_report.rb:52
   def to_json(*args); end
 end
 
@@ -7484,25 +6673,21 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::GeneralClientCapabilities
-  # @return [GeneralClientCapabilities] a new instance of GeneralClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:10
   def initialize(stale_request_support: T.unsafe(nil), regular_expressions: T.unsafe(nil), markdown: T.unsafe(nil), position_encodings: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:79
   def attributes; end
 
   # Client capabilities specific to the client's markdown parser.
   #
-  # @return [MarkdownClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#50
+  # @return [MarkdownClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:50
   def markdown; end
 
   # The position encodings supported by the client. Client and server
@@ -7522,18 +6707,20 @@ class LanguageServer::Protocol::Interface::GeneralClientCapabilities
   # is best done where the file is read which is usually on the server
   # side.
   #
-  # @return [PositionEncodingKind[]]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#75
+  # @return [PositionEncodingKind[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:75
   def position_encodings; end
 
   # Client capabilities specific to regular expressions.
   #
-  # @return [RegularExpressionsClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#40
+  # @return [RegularExpressionsClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:40
   def regular_expressions; end
 
   # Client capability that signals how the client
@@ -7541,42 +6728,35 @@ class LanguageServer::Protocol::Interface::GeneralClientCapabilities
   # for which the client will not process the response
   # anymore since the information is outdated).
   #
-  # @return [{ cancel: boolean; retryOnContentModified: string[]; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#30
+  # @return [{ cancel: boolean; retryOnContentModified: string[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:30
   def stale_request_support; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:81
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/general_client_capabilities.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/general_client_capabilities.rb:85
   def to_json(*args); end
 end
 
 # The result of a hover request.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:7
 class LanguageServer::Protocol::Interface::Hover
-  # @return [Hover] a new instance of Hover
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:8
   def initialize(contents:, range: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:34
   def attributes; end
 
   # The hover's content
   #
   # @return [MarkupContent | MarkedString | MarkedString[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:21
   def contents; end
 
   # An optional range inside the text document that is used to
@@ -7584,26 +6764,22 @@ class LanguageServer::Protocol::Interface::Hover
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:30
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover.rb:40
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::HoverClientCapabilities
-  # @return [HoverClientCapabilities] a new instance of HoverClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil), content_format: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:31
   def attributes; end
 
   # Client supports the following content formats for the content
@@ -7611,103 +6787,91 @@ class LanguageServer::Protocol::Interface::HoverClientCapabilities
   #
   # @return [MarkupKind[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:27
   def content_format; end
 
   # Whether hover supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:18
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_client_capabilities.rb:37
   def to_json(*args); end
 end
 
 # Hover options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:7
 class LanguageServer::Protocol::Interface::HoverOptions
-  # @return [HoverOptions] a new instance of HoverOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_options.rb:17
   def work_done_progress; end
 end
 
 # Parameters for a {@link HoverRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:7
 class LanguageServer::Protocol::Interface::HoverParams
-  # @return [HoverParams] a new instance of HoverParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:8
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:42
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:30
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:44
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_params.rb:38
   def work_done_token; end
 end
 
 # Registration options for a {@link HoverRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:7
 class LanguageServer::Protocol::Interface::HoverRegistrationOptions
-  # @return [HoverRegistrationOptions] a new instance of HoverRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -7715,58 +6879,49 @@ class LanguageServer::Protocol::Interface::HoverRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_registration_options.rb:27
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:4
 class LanguageServer::Protocol::Interface::HoverResult
-  # @return [HoverResult] a new instance of HoverResult
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:5
   def initialize(value:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:24
   def to_json(*args); end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/hover_result.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/hover_result.rb:14
   def value; end
 end
 
 # @since 3.6.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::ImplementationClientCapabilities
-  # @return [ImplementationClientCapabilities] a new instance of ImplementationClientCapabilities
-  # @since 3.6.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), link_support: T.unsafe(nil)); end
 
-  # @since 3.6.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:37
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -7774,64 +6929,52 @@ class LanguageServer::Protocol::Interface::ImplementationClientCapabilities
   # for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:23
   def dynamic_registration; end
 
   # The client supports additional metadata in the form of definition links.
   #
-  # @return [boolean]
   # @since 3.14.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#33
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:33
   def link_support; end
 
-  # @since 3.6.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:39
   def to_hash; end
 
-  # @since 3.6.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_client_capabilities.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_client_capabilities.rb:43
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:4
 class LanguageServer::Protocol::Interface::ImplementationOptions
-  # @return [ImplementationOptions] a new instance of ImplementationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:4
 class LanguageServer::Protocol::Interface::ImplementationParams
-  # @return [ImplementationParams] a new instance of ImplementationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:49
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -7839,47 +6982,43 @@ class LanguageServer::Protocol::Interface::ImplementationParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:45
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:28
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:51
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:55
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_params.rb:36
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:4
 class LanguageServer::Protocol::Interface::ImplementationRegistrationOptions
-  # @return [ImplementationRegistrationOptions] a new instance of ImplementationRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -7887,7 +7026,7 @@ class LanguageServer::Protocol::Interface::ImplementationRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:20
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -7895,34 +7034,30 @@ class LanguageServer::Protocol::Interface::ImplementationRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/implementation_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/implementation_registration_options.rb:25
   def work_done_progress; end
 end
 
 # The data type of the ResponseError if the
 # initialize request fails.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:8
 class LanguageServer::Protocol::Interface::InitializeError
-  # @return [InitializeError] a new instance of InitializeError
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:9
   def initialize(retry:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:28
   def attributes; end
 
   # Indicates whether the client execute the following retry logic:
@@ -7932,48 +7067,45 @@ class LanguageServer::Protocol::Interface::InitializeError
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:24
   def retry; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:30
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_error.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_error.rb:34
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:4
 class LanguageServer::Protocol::Interface::InitializeParams
-  # @return [InitializeParams] a new instance of InitializeParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:5
   def initialize(process_id:, root_uri:, capabilities:, client_info: T.unsafe(nil), locale: T.unsafe(nil), root_path: T.unsafe(nil), initialization_options: T.unsafe(nil), trace: T.unsafe(nil), work_done_token: T.unsafe(nil), workspace_folders: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#128
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:128
   def attributes; end
 
   # The capabilities provided by the client (editor or tool)
   #
   # @return [ClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#86
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:86
   def capabilities; end
 
   # Information about the client
   #
-  # @return [{ name: string; version?: string; }]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#40
+  # @return [{ name: string; version?: string; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:40
   def client_info; end
 
   # User provided initialization options.
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#94
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:94
   def initialization_options; end
 
   # The locale the client is currently showing the user interface
@@ -7983,10 +7115,11 @@ class LanguageServer::Protocol::Interface::InitializeParams
   # Uses IETF language tags as the value's syntax
   # (See https://en.wikipedia.org/wiki/IETF_language_tag)
   #
-  # @return [string]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#55
+  # @return [string]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:55
   def locale; end
 
   # The process Id of the parent process that started
@@ -7997,16 +7130,17 @@ class LanguageServer::Protocol::Interface::InitializeParams
   #
   # @return [integer | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:30
   def process_id; end
 
   # The rootPath of the workspace. Is null
   # if no folder is open.
   #
   # @deprecated in favour of rootUri.
+  #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#66
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:66
   def root_path; end
 
   # The rootUri of the workspace. Is null if no
@@ -8014,29 +7148,30 @@ class LanguageServer::Protocol::Interface::InitializeParams
   # `rootUri` wins.
   #
   # @deprecated in favour of workspaceFolders.
+  #
   # @return [DocumentUri | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:78
   def root_uri; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#130
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:130
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#134
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:134
   def to_json(*args); end
 
   # The initial trace setting. If omitted trace is disabled ('off').
   #
   # @return [TraceValues]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#102
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:102
   def trace; end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#110
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:110
   def work_done_token; end
 
   # The workspace folders configured in the client when the server starts.
@@ -8045,65 +7180,59 @@ class LanguageServer::Protocol::Interface::InitializeParams
   # It can be `null` if the client supports workspace folders but none are
   # configured.
   #
-  # @return [WorkspaceFolder[]]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_params.rb#124
+  # @return [WorkspaceFolder[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_params.rb:124
   def workspace_folders; end
 end
 
 # The result returned from an initialize request.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:7
 class LanguageServer::Protocol::Interface::InitializeResult
-  # @return [InitializeResult] a new instance of InitializeResult
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:8
   def initialize(capabilities:, server_info: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:35
   def attributes; end
 
   # The capabilities the language server provides.
   #
   # @return [ServerCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:21
   def capabilities; end
 
   # Information about the server.
   #
-  # @return [{ name: string; version?: string; }]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#31
+  # @return [{ name: string; version?: string; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:31
   def server_info; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialize_result.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialize_result.rb:41
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/initialized_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialized_params.rb:4
 class LanguageServer::Protocol::Interface::InitializedParams
-  # @return [InitializedParams] a new instance of InitializedParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialized_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialized_params.rb:5
   def initialize; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialized_params.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialized_params.rb:12
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialized_params.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialized_params.rb:14
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/initialized_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/initialized_params.rb:18
   def to_json(*args); end
 end
 
@@ -8111,35 +7240,28 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:9
 class LanguageServer::Protocol::Interface::InlayHint
-  # @return [InlayHint] a new instance of InlayHint
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:10
   def initialize(position:, label:, kind: T.unsafe(nil), text_edits: T.unsafe(nil), tooltip: T.unsafe(nil), padding_left: T.unsafe(nil), padding_right: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#106
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:106
   def attributes; end
 
   # A data entry field that is preserved on an inlay hint between
   # a `textDocument/inlayHint` and a `inlayHint/resolve` request.
   #
   # @return [LSPAny]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#102
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:102
   def data; end
 
   # The kind of this hint. Can be omitted in which case the client
   # should fall back to a reasonable default.
   #
   # @return [InlayHintKind]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:49
   def kind; end
 
   # The label of this hint. A human readable string or an array of
@@ -8148,9 +7270,8 @@ class LanguageServer::Protocol::Interface::InlayHint
   # *Note* that neither the string nor the label part can be empty.
   #
   # @return [string | InlayHintLabelPart[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:40
   def label; end
 
   # Render padding before the hint.
@@ -8160,9 +7281,8 @@ class LanguageServer::Protocol::Interface::InlayHint
   # to visually align/separate an inlay hint.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:81
   def padding_left; end
 
   # Render padding after the hint.
@@ -8172,17 +7292,15 @@ class LanguageServer::Protocol::Interface::InlayHint
   # to visually align/separate an inlay hint.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#93
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:93
   def padding_right; end
 
   # The position of this hint.
   #
   # @return [Position]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:29
   def position; end
 
   # Optional text edits that are performed when accepting this inlay hint.
@@ -8192,27 +7310,21 @@ class LanguageServer::Protocol::Interface::InlayHint
   # hint itself is now obsolete.
   #
   # @return [TextEdit[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:61
   def text_edits; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#108
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:108
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#112
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:112
   def to_json(*args); end
 
   # The tooltip text when you hover over this item.
   #
   # @return [string | MarkupContent]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint.rb:69
   def tooltip; end
 end
 
@@ -8220,44 +7332,33 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::InlayHintClientCapabilities
-  # @return [InlayHintClientCapabilities] a new instance of InlayHintClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil), resolve_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:36
   def attributes; end
 
   # Whether inlay hints support dynamic registration.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:23
   def dynamic_registration; end
 
   # Indicates which properties a client can resolve lazily on an inlay
   # hint.
   #
   # @return [{ properties: string[]; }]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:32
   def resolve_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:38
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_client_capabilities.rb:42
   def to_json(*args); end
 end
 
@@ -8266,17 +7367,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:10
 class LanguageServer::Protocol::Interface::InlayHintLabelPart
-  # @return [InlayHintLabelPart] a new instance of InlayHintLabelPart
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:11
   def initialize(value:, tooltip: T.unsafe(nil), location: T.unsafe(nil), command: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:69
   def attributes; end
 
   # An optional command for this label part.
@@ -8285,9 +7381,8 @@ class LanguageServer::Protocol::Interface::InlayHintLabelPart
   # might resolve this property late using the resolve request.
   #
   # @return [Command]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:65
   def command; end
 
   # An optional source code location that represents this
@@ -8303,19 +7398,14 @@ class LanguageServer::Protocol::Interface::InlayHintLabelPart
   # might resolve this property late using the resolve request.
   #
   # @return [Location]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:54
   def location; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:71
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:75
   def to_json(*args); end
 
   # The tooltip text when you hover over this label part. Depending on
@@ -8323,17 +7413,15 @@ class LanguageServer::Protocol::Interface::InlayHintLabelPart
   # this property late using the resolve request.
   #
   # @return [string | MarkupContent]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:36
   def tooltip; end
 
   # The value of this label part.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_label_part.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_label_part.rb:26
   def value; end
 end
 
@@ -8341,42 +7429,31 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:9
 class LanguageServer::Protocol::Interface::InlayHintOptions
-  # @return [InlayHintOptions] a new instance of InlayHintOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:10
   def initialize(resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:33
   def attributes; end
 
   # The server provides support to resolve additional
   # information for an inlay hint item.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:24
   def resolve_provider; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:35
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:39
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_options.rb:29
   def work_done_progress; end
 end
 
@@ -8384,51 +7461,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:9
 class LanguageServer::Protocol::Interface::InlayHintParams
-  # @return [InlayHintParams] a new instance of InlayHintParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:10
   def initialize(text_document:, range:, work_done_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:44
   def attributes; end
 
   # The document range for which inlay hints should be computed.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:32
   def range; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:24
   def text_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:46
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:50
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_params.rb:40
   def work_done_token; end
 end
 
@@ -8436,60 +7501,47 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:9
 class LanguageServer::Protocol::Interface::InlayHintRegistrationOptions
-  # @return [InlayHintRegistrationOptions] a new instance of InlayHintRegistrationOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:10
   def initialize(document_selector:, resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:53
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:40
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:49
   def id; end
 
   # The server provides support to resolve additional
   # information for an inlay hint item.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:26
   def resolve_provider; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:55
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:59
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_registration_options.rb:31
   def work_done_progress; end
 end
 
@@ -8497,17 +7549,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::InlayHintWorkspaceClientCapabilities
-  # @return [InlayHintWorkspaceClientCapabilities] a new instance of InlayHintWorkspaceClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:10
   def initialize(refresh_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:32
   def attributes; end
 
   # Whether the client implementation supports a refresh request sent from
@@ -8519,19 +7566,14 @@ class LanguageServer::Protocol::Interface::InlayHintWorkspaceClientCapabilities
   # change that requires such a calculation.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:28
   def refresh_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:34
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inlay_hint_workspace_client_capabilities.rb:38
   def to_json(*args); end
 end
 
@@ -8543,33 +7585,26 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:13
 class LanguageServer::Protocol::Interface::InlineValue
-  # @return [InlineValue] a new instance of InlineValue
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:14
   def initialize(range:, text: T.unsafe(nil), variable_name: T.unsafe(nil), case_sensitive_lookup: T.unsafe(nil), expression: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#76
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:76
   def attributes; end
 
   # How to perform the lookup.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:64
   def case_sensitive_lookup; end
 
   # If specified the expression overrides the extracted expression.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#72
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:72
   def expression; end
 
   # The document range for which the inline value applies.
@@ -8585,35 +7620,28 @@ class LanguageServer::Protocol::Interface::InlineValue
   # The range is used to extract the evaluatable expression from the underlying document.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:40
   def range; end
 
   # The text of the inline value.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:48
   def text; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:78
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#82
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:82
   def to_json(*args); end
 
   # If specified the name of the variable to look up.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value.rb:56
   def variable_name; end
 end
 
@@ -8621,78 +7649,57 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::InlineValueClientCapabilities
-  # @return [InlineValueClientCapabilities] a new instance of InlineValueClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:26
   def attributes; end
 
   # Whether implementation supports dynamic registration for inline value providers.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:22
   def dynamic_registration; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:28
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_client_capabilities.rb:32
   def to_json(*args); end
 end
 
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:7
 class LanguageServer::Protocol::Interface::InlineValueContext
-  # @return [InlineValueContext] a new instance of InlineValueContext
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:8
   def initialize(frame_id:, stopped_location:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:34
   def attributes; end
 
   # The stack frame (as a DAP Id) where the execution has stopped.
   #
   # @return [integer]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:21
   def frame_id; end
 
   # The document range where execution has stopped.
   # Typically the end position of the range denotes the line where the inline values are shown.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:30
   def stopped_location; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:36
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_context.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_context.rb:40
   def to_json(*args); end
 end
 
@@ -8702,44 +7709,33 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:11
 class LanguageServer::Protocol::Interface::InlineValueEvaluatableExpression
-  # @return [InlineValueEvaluatableExpression] a new instance of InlineValueEvaluatableExpression
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:12
   def initialize(range:, expression: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:38
   def attributes; end
 
   # If specified the expression overrides the extracted expression.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:34
   def expression; end
 
   # The document range for which the inline value applies.
   # The range is used to extract the evaluatable expression from the underlying document.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:26
   def range; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:40
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_evaluatable_expression.rb:44
   def to_json(*args); end
 end
 
@@ -8747,33 +7743,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:9
 class LanguageServer::Protocol::Interface::InlineValueOptions
-  # @return [InlineValueOptions] a new instance of InlineValueOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:10
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:23
   def attributes; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:29
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_options.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_options.rb:19
   def work_done_progress; end
 end
 
@@ -8781,60 +7767,47 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:9
 class LanguageServer::Protocol::Interface::InlineValueParams
-  # @return [InlineValueParams] a new instance of InlineValueParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:10
   def initialize(text_document:, range:, context:, work_done_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:54
   def attributes; end
 
   # Additional information about the context in which inline values were
   # requested.
   #
   # @return [InlineValueContext]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:42
   def context; end
 
   # The document range for which inline values should be computed.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:33
   def range; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:25
   def text_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:56
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:60
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_params.rb:50
   def work_done_token; end
 end
 
@@ -8842,51 +7815,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:9
 class LanguageServer::Protocol::Interface::InlineValueRegistrationOptions
-  # @return [InlineValueRegistrationOptions] a new instance of InlineValueRegistrationOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:10
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:43
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:30
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:39
   def id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:45
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:49
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_registration_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_registration_options.rb:21
   def work_done_progress; end
 end
 
@@ -8894,43 +7855,32 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:9
 class LanguageServer::Protocol::Interface::InlineValueText
-  # @return [InlineValueText] a new instance of InlineValueText
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:10
   def initialize(range:, text:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:35
   def attributes; end
 
   # The document range for which the inline value applies.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:23
   def range; end
 
   # The text of the inline value.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:31
   def text; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:37
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_text.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_text.rb:41
   def to_json(*args); end
 end
 
@@ -8940,52 +7890,40 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:11
 class LanguageServer::Protocol::Interface::InlineValueVariableLookup
-  # @return [InlineValueVariableLookup] a new instance of InlineValueVariableLookup
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:12
   def initialize(range:, case_sensitive_lookup:, variable_name: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:47
   def attributes; end
 
   # How to perform the lookup.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:43
   def case_sensitive_lookup; end
 
   # The document range for which the inline value applies.
   # The range is used to extract the variable name from the underlying document.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:27
   def range; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:49
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:53
   def to_json(*args); end
 
   # If specified the name of the variable to look up.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_variable_lookup.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_variable_lookup.rb:35
   def variable_name; end
 end
 
@@ -8993,17 +7931,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::InlineValueWorkspaceClientCapabilities
-  # @return [InlineValueWorkspaceClientCapabilities] a new instance of InlineValueWorkspaceClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:10
   def initialize(refresh_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:32
   def attributes; end
 
   # Whether the client implementation supports a refresh request sent from the
@@ -9015,19 +7948,14 @@ class LanguageServer::Protocol::Interface::InlineValueWorkspaceClientCapabilitie
   # change that requires such a calculation.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:28
   def refresh_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:34
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/inline_value_workspace_client_capabilities.rb:38
   def to_json(*args); end
 end
 
@@ -9035,51 +7963,39 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:9
 class LanguageServer::Protocol::Interface::InsertReplaceEdit
-  # @return [InsertReplaceEdit] a new instance of InsertReplaceEdit
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:10
   def initialize(new_text:, insert:, replace:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:44
   def attributes; end
 
   # The range if the insert is requested
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:32
   def insert; end
 
   # The string to be inserted.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:24
   def new_text; end
 
   # The range if the replace is requested.
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:40
   def replace; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:46
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/insert_replace_edit.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/insert_replace_edit.rb:50
   def to_json(*args); end
 end
 
@@ -9087,17 +8003,12 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::LinkedEditingRangeClientCapabilities
-  # @return [LinkedEditingRangeClientCapabilities] a new instance of LinkedEditingRangeClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:28
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -9105,96 +8016,79 @@ class LanguageServer::Protocol::Interface::LinkedEditingRangeClientCapabilities
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:24
   def dynamic_registration; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:30
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_client_capabilities.rb:34
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:4
 class LanguageServer::Protocol::Interface::LinkedEditingRangeOptions
-  # @return [LinkedEditingRangeOptions] a new instance of LinkedEditingRangeOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:4
 class LanguageServer::Protocol::Interface::LinkedEditingRangeParams
-  # @return [LinkedEditingRangeParams] a new instance of LinkedEditingRangeParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:39
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:27
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:19
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:41
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:45
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_params.rb:35
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:4
 class LanguageServer::Protocol::Interface::LinkedEditingRangeRegistrationOptions
-  # @return [LinkedEditingRangeRegistrationOptions] a new instance of LinkedEditingRangeRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -9202,7 +8096,7 @@ class LanguageServer::Protocol::Interface::LinkedEditingRangeRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:20
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -9210,18 +8104,18 @@ class LanguageServer::Protocol::Interface::LinkedEditingRangeRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_range_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_range_registration_options.rb:25
   def work_done_progress; end
 end
 
@@ -9229,36 +8123,26 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:9
 class LanguageServer::Protocol::Interface::LinkedEditingRanges
-  # @return [LinkedEditingRanges] a new instance of LinkedEditingRanges
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:10
   def initialize(ranges:, word_pattern: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:38
   def attributes; end
 
   # A list of ranges that can be edited together. The ranges must have
   # identical length and contain identical text content. The ranges cannot overlap.
   #
   # @return [Range[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:24
   def ranges; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:40
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:44
   def to_json(*args); end
 
   # An optional word pattern (regular expression) that describes valid contents for
@@ -9266,57 +8150,48 @@ class LanguageServer::Protocol::Interface::LinkedEditingRanges
   # pattern will be used.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/linked_editing_ranges.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/linked_editing_ranges.rb:34
   def word_pattern; end
 end
 
 # Represents a location inside a resource, such as a line
 # inside a text file.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/location.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:8
 class LanguageServer::Protocol::Interface::Location
-  # @return [Location] a new instance of Location
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:9
   def initialize(uri:, range:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:28
   def attributes; end
 
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:24
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:30
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:34
   def to_json(*args); end
 
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location.rb:19
   def uri; end
 end
 
 # Represents the connection of two locations. Provides additional metadata over normal {@link Location locations},
 # including an origin range.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:8
 class LanguageServer::Protocol::Interface::LocationLink
-  # @return [LocationLink] a new instance of LocationLink
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:9
   def initialize(target_uri:, target_range:, target_selection_range:, origin_selection_range: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:58
   def attributes; end
 
   # Span of the origin of this link.
@@ -9326,7 +8201,7 @@ class LanguageServer::Protocol::Interface::LocationLink
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:27
   def origin_selection_range; end
 
   # The full target range of this link. If the target for example is a symbol then target range is the
@@ -9335,7 +8210,7 @@ class LanguageServer::Protocol::Interface::LocationLink
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:45
   def target_range; end
 
   # The range that should be selected and revealed when this link is being followed, e.g the name of a function.
@@ -9343,84 +8218,76 @@ class LanguageServer::Protocol::Interface::LocationLink
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:54
   def target_selection_range; end
 
   # The target resource identifier of this link.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:35
   def target_uri; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:60
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/location_link.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/location_link.rb:64
   def to_json(*args); end
 end
 
 # The log message parameters.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:7
 class LanguageServer::Protocol::Interface::LogMessageParams
-  # @return [LogMessageParams] a new instance of LogMessageParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:8
   def initialize(type:, message:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:33
   def attributes; end
 
   # The actual message.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:29
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:39
   def to_json(*args); end
 
   # The message type. See {@link MessageType}
   #
   # @return [MessageType]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_message_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_message_params.rb:21
   def type; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:4
 class LanguageServer::Protocol::Interface::LogTraceParams
-  # @return [LogTraceParams] a new instance of LogTraceParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:5
   def initialize(message:, verbose: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:24
   def attributes; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#15
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:15
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:30
   def to_json(*args); end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/log_trace_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/log_trace_params.rb:20
   def verbose; end
 end
 
@@ -9428,52 +8295,42 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::MarkdownClientCapabilities
-  # @return [MarkdownClientCapabilities] a new instance of MarkdownClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:10
   def initialize(parser:, version: T.unsafe(nil), allowed_tags: T.unsafe(nil)); end
 
   # A list of HTML tags that the client allows / supports in
   # Markdown.
   #
-  # @return [string[]]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#43
+  # @return [string[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:43
   def allowed_tags; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:47
   def attributes; end
 
   # The name of the parser.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:24
   def parser; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:49
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:53
   def to_json(*args); end
 
   # The version of the parser.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markdown_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markdown_client_capabilities.rb:32
   def version; end
 end
 
@@ -9500,86 +8357,74 @@ end
 # *Please Note* that clients might sanitize the return markdown. A client could decide to
 # remove HTML from the markdown to avoid script execution.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#28
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:28
 class LanguageServer::Protocol::Interface::MarkupContent
-  # @return [MarkupContent] a new instance of MarkupContent
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:29
   def initialize(kind:, value:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:54
   def attributes; end
 
   # The type of the Markup
   #
   # @return [MarkupKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:42
   def kind; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:56
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:60
   def to_json(*args); end
 
   # The content itself
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/markup_content.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/markup_content.rb:50
   def value; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/message.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:4
 class LanguageServer::Protocol::Interface::Message
-  # @return [Message] a new instance of Message
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:5
   def initialize(jsonrpc:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:18
   def attributes; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:14
   def jsonrpc; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/message.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/message.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message.rb:24
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:4
 class LanguageServer::Protocol::Interface::MessageActionItem
-  # @return [MessageActionItem] a new instance of MessageActionItem
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:5
   def initialize(title:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:21
   def attributes; end
 
   # A short title like 'Retry', 'Open Log' etc.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:17
   def title; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/message_action_item.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/message_action_item.rb:27
   def to_json(*args); end
 end
 
@@ -9587,60 +8432,47 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:9
 class LanguageServer::Protocol::Interface::Moniker
-  # @return [Moniker] a new instance of Moniker
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:10
   def initialize(scheme:, identifier:, unique:, kind: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:54
   def attributes; end
 
   # The identifier of the moniker. The value is opaque in LSIF however
   # schema owners are allowed to define the structure if they want.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:34
   def identifier; end
 
   # The moniker kind if known.
   #
   # @return [MonikerKind]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:50
   def kind; end
 
   # The scheme of the moniker. For example tsc or .Net
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:25
   def scheme; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:56
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:60
   def to_json(*args); end
 
   # The scope in which the moniker is unique
   #
   # @return [UniquenessLevel]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker.rb:42
   def unique; end
 end
 
@@ -9648,17 +8480,12 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::MonikerClientCapabilities
-  # @return [MonikerClientCapabilities] a new instance of MonikerClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:28
   def attributes; end
 
   # Whether moniker supports dynamic registration. If this is set to `true`
@@ -9666,56 +8493,43 @@ class LanguageServer::Protocol::Interface::MonikerClientCapabilities
   # for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:24
   def dynamic_registration; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:30
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_client_capabilities.rb:34
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:4
 class LanguageServer::Protocol::Interface::MonikerOptions
-  # @return [MonikerOptions] a new instance of MonikerOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:4
 class LanguageServer::Protocol::Interface::MonikerParams
-  # @return [MonikerParams] a new instance of MonikerParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:49
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -9723,47 +8537,43 @@ class LanguageServer::Protocol::Interface::MonikerParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:45
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:28
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:51
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:55
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_params.rb:36
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:4
 class LanguageServer::Protocol::Interface::MonikerRegistrationOptions
-  # @return [MonikerRegistrationOptions] a new instance of MonikerRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:28
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -9771,18 +8581,18 @@ class LanguageServer::Protocol::Interface::MonikerRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:19
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:30
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:34
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/moniker_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/moniker_registration_options.rb:24
   def work_done_progress; end
 end
 
@@ -9794,43 +8604,35 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#13
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:13
 class LanguageServer::Protocol::Interface::NotebookCell
-  # @return [NotebookCell] a new instance of NotebookCell
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:14
   def initialize(kind:, document:, metadata: T.unsafe(nil), execution_summary: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:61
   def attributes; end
 
   # The URI of the cell's text document
   # content.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:38
   def document; end
 
   # Additional execution summary information
   # if supported by the client.
   #
   # @return [ExecutionSummary]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:57
   def execution_summary; end
 
   # The cell's kind
   #
   # @return [NotebookCellKind]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:29
   def kind; end
 
   # Additional metadata stored with the cell.
@@ -9838,19 +8640,14 @@ class LanguageServer::Protocol::Interface::NotebookCell
   # Note: should always be an object literal (e.g. LSPObject)
   #
   # @return [LSPObject]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:48
   def metadata; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:63
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell.rb:67
   def to_json(*args); end
 end
 
@@ -9859,51 +8656,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:10
 class LanguageServer::Protocol::Interface::NotebookCellArrayChange
-  # @return [NotebookCellArrayChange] a new instance of NotebookCellArrayChange
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:11
   def initialize(start:, delete_count:, cells: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:45
   def attributes; end
 
   # The new cells, if any
   #
   # @return [NotebookCell[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:41
   def cells; end
 
   # The deleted cells
   #
   # @return [uinteger]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:33
   def delete_count; end
 
   # The start oftest of the cell that changed.
   #
   # @return [uinteger]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:25
   def start; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:47
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_array_change.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_array_change.rb:51
   def to_json(*args); end
 end
 
@@ -9912,17 +8697,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:10
 class LanguageServer::Protocol::Interface::NotebookCellTextDocumentFilter
-  # @return [NotebookCellTextDocumentFilter] a new instance of NotebookCellTextDocumentFilter
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:11
   def initialize(notebook:, language: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:42
   def attributes; end
 
   # A language id like `python`.
@@ -9931,9 +8711,8 @@ class LanguageServer::Protocol::Interface::NotebookCellTextDocumentFilter
   # notebook cell document. '*' matches every language.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:38
   def language; end
 
   # A filter that matches against the notebook
@@ -9942,19 +8721,14 @@ class LanguageServer::Protocol::Interface::NotebookCellTextDocumentFilter
   # notebook type. '*' matches every notebook.
   #
   # @return [string | NotebookDocumentFilter]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:27
   def notebook; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:44
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_cell_text_document_filter.rb:48
   def to_json(*args); end
 end
 
@@ -9962,25 +8736,19 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocument
-  # @return [NotebookDocument] a new instance of NotebookDocument
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:10
   def initialize(uri:, notebook_type:, version:, cells:, metadata: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#66
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:66
   def attributes; end
 
   # The cells of a notebook.
   #
   # @return [NotebookCell[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:62
   def cells; end
 
   # Additional metadata stored with the notebook
@@ -9989,44 +8757,36 @@ class LanguageServer::Protocol::Interface::NotebookDocument
   # Note: should always be an object literal (e.g. LSPObject)
   #
   # @return [LSPObject]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:54
   def metadata; end
 
   # The type of the notebook.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:34
   def notebook_type; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:68
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#72
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:72
   def to_json(*args); end
 
   # The notebook document's uri.
   #
   # @return [URI]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:26
   def uri; end
 
   # The version number of this document (it will increase after each
   # change, including undo/redo).
   #
   # @return [integer]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document.rb:43
   def version; end
 end
 
@@ -10034,25 +8794,19 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocumentChangeEvent
-  # @return [NotebookDocumentChangeEvent] a new instance of NotebookDocumentChangeEvent
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:10
   def initialize(metadata: T.unsafe(nil), cells: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:37
   def attributes; end
 
   # Changes to cells
   #
   # @return [{ structure?: { array: NotebookCellArrayChange; didOpen?: TextDocumentItem[]; didClose?: TextDocumentIdentifier[]; }; data?: NotebookCell[]; textContent?: { document: VersionedTextDocumentIdentifier; changes: TextDocumentContentChangeEvent[]; }[]; }]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:33
   def cells; end
 
   # The changed meta data if any.
@@ -10060,19 +8814,14 @@ class LanguageServer::Protocol::Interface::NotebookDocumentChangeEvent
   # Note: should always be an object literal (e.g. LSPObject)
   #
   # @return [LSPObject]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:25
   def metadata; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:39
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_change_event.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_change_event.rb:43
   def to_json(*args); end
 end
 
@@ -10080,35 +8829,27 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocumentClientCapabilities
-  # @return [NotebookDocumentClientCapabilities] a new instance of NotebookDocumentClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:10
   def initialize(synchronization:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:28
   def attributes; end
 
   # Capabilities specific to notebook document synchronization
   #
-  # @return [NotebookDocumentSyncClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#24
+  # @return [NotebookDocumentSyncClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:24
   def synchronization; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:30
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_client_capabilities.rb:34
   def to_json(*args); end
 end
 
@@ -10118,51 +8859,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:11
 class LanguageServer::Protocol::Interface::NotebookDocumentFilter
-  # @return [NotebookDocumentFilter] a new instance of NotebookDocumentFilter
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:12
   def initialize(notebook_type: T.unsafe(nil), scheme: T.unsafe(nil), pattern: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:46
   def attributes; end
 
   # The type of the enclosing notebook.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:26
   def notebook_type; end
 
   # A glob pattern.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:42
   def pattern; end
 
   # A Uri {@link Uri.scheme scheme}, like `file` or `untitled`.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:34
   def scheme; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:48
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_filter.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_filter.rb:52
   def to_json(*args); end
 end
 
@@ -10170,35 +8899,25 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocumentIdentifier
-  # @return [NotebookDocumentIdentifier] a new instance of NotebookDocumentIdentifier
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:10
   def initialize(uri:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:26
   def attributes; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:28
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:32
   def to_json(*args); end
 
   # The notebook document's uri.
   #
   # @return [URI]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_identifier.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_identifier.rb:22
   def uri; end
 end
 
@@ -10206,17 +8925,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocumentSyncClientCapabilities
-  # @return [NotebookDocumentSyncClientCapabilities] a new instance of NotebookDocumentSyncClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:10
   def initialize(dynamic_registration: T.unsafe(nil), execution_summary_support: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:38
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is
@@ -10225,27 +8939,21 @@ class LanguageServer::Protocol::Interface::NotebookDocumentSyncClientCapabilitie
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:26
   def dynamic_registration; end
 
   # The client supports sending execution summary data per cell.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:34
   def execution_summary_support; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:40
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_client_capabilities.rb:44
   def to_json(*args); end
 end
 
@@ -10263,44 +8971,33 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#19
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:19
 class LanguageServer::Protocol::Interface::NotebookDocumentSyncOptions
-  # @return [NotebookDocumentSyncOptions] a new instance of NotebookDocumentSyncOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:20
   def initialize(notebook_selector:, save: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:46
   def attributes; end
 
   # The notebooks to be synced
   #
   # @return [{ notebook: string | NotebookDocumentFilter; cells?: { language: string; }[]; } | { notebook?: string | NotebookDocumentFilter; cells: { language: string; }[]; }[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:33
   def notebook_selector; end
 
   # Whether save notification should be forwarded to
   # the server. Will only be honored if mode === `notebook`.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:42
   def save; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:48
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_options.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_options.rb:52
   def to_json(*args); end
 end
 
@@ -10308,119 +9005,99 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:9
 class LanguageServer::Protocol::Interface::NotebookDocumentSyncRegistrationOptions
-  # @return [NotebookDocumentSyncRegistrationOptions] a new instance of NotebookDocumentSyncRegistrationOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:10
   def initialize(notebook_selector:, save: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:46
   def attributes; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:42
   def id; end
 
   # The notebooks to be synced
   #
   # @return [{ notebook: string | NotebookDocumentFilter; cells?: { language: string; }[]; } | { notebook?: string | NotebookDocumentFilter; cells: { language: string; }[]; }[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:24
   def notebook_selector; end
 
   # Whether save notification should be forwarded to
   # the server. Will only be honored if mode === `notebook`.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:33
   def save; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:48
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notebook_document_sync_registration_options.rb:52
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:4
 class LanguageServer::Protocol::Interface::NotificationMessage
-  # @return [NotificationMessage] a new instance of NotificationMessage
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:5
   def initialize(jsonrpc:, method:, params: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:36
   def attributes; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#16
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:16
   def jsonrpc; end
 
   # The method to be invoked.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:24
   def method; end
 
   # The notification's params.
   #
   # @return [any]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:32
   def params; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:38
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/notification_message.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/notification_message.rb:42
   def to_json(*args); end
 end
 
 # A text document identifier to optionally denote a specific version of a text document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:7
 class LanguageServer::Protocol::Interface::OptionalVersionedTextDocumentIdentifier
-  # @return [OptionalVersionedTextDocumentIdentifier] a new instance of OptionalVersionedTextDocumentIdentifier
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:8
   def initialize(version:, uri:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:37
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:39
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:43
   def to_json(*args); end
 
   # The text document's uri.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:33
   def uri; end
 
   # The version number of this document. If a versioned text document identifier
@@ -10431,23 +9108,19 @@ class LanguageServer::Protocol::Interface::OptionalVersionedTextDocumentIdentifi
   #
   # @return [integer | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/optional_versioned_text_document_identifier.rb:25
   def version; end
 end
 
 # Represents a parameter of a callable-signature. A parameter can
 # have a label and a doc-comment.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:8
 class LanguageServer::Protocol::Interface::ParameterInformation
-  # @return [ParameterInformation] a new instance of ParameterInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:9
   def initialize(label:, documentation: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:42
   def attributes; end
 
   # The human-readable doc-comment of this parameter. Will be shown
@@ -10455,7 +9128,7 @@ class LanguageServer::Protocol::Interface::ParameterInformation
   #
   # @return [string | MarkupContent]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:38
   def documentation; end
 
   # The label of this parameter information.
@@ -10469,26 +9142,22 @@ class LanguageServer::Protocol::Interface::ParameterInformation
   #
   # @return [string | [uinteger, uinteger]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:29
   def label; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:44
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/parameter_information.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/parameter_information.rb:48
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:4
 class LanguageServer::Protocol::Interface::PartialResultParams
-  # @return [PartialResultParams] a new instance of PartialResultParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:5
   def initialize(partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:22
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -10496,13 +9165,13 @@ class LanguageServer::Protocol::Interface::PartialResultParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:18
   def partial_result_token; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:24
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/partial_result_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/partial_result_params.rb:28
   def to_json(*args); end
 end
 
@@ -10534,17 +9203,12 @@ end
 #
 # @since 3.17.0 - support for negotiated position encoding.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/position.rb#33
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:33
 class LanguageServer::Protocol::Interface::Position
-  # @return [Position] a new instance of Position
-  # @since 3.17.0 - support for negotiated position encoding.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:34
   def initialize(line:, character:); end
 
-  # @since 3.17.0 - support for negotiated position encoding.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:68
   def attributes; end
 
   # Character offset on a line in a document (zero-based).
@@ -10556,9 +9220,8 @@ class LanguageServer::Protocol::Interface::Position
   # line length.
   #
   # @return [uinteger]
-  # @since 3.17.0 - support for negotiated position encoding.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:64
   def character; end
 
   # Line position in a document (zero-based).
@@ -10567,107 +9230,94 @@ class LanguageServer::Protocol::Interface::Position
   # If a line number is negative, it defaults to 0.
   #
   # @return [uinteger]
-  # @since 3.17.0 - support for negotiated position encoding.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:50
   def line; end
 
-  # @since 3.17.0 - support for negotiated position encoding.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:70
   def to_hash; end
 
-  # @since 3.17.0 - support for negotiated position encoding.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/position.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/position.rb:74
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:4
 class LanguageServer::Protocol::Interface::PrepareRenameParams
-  # @return [PrepareRenameParams] a new instance of PrepareRenameParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:39
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:27
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:19
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:41
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:45
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_params.rb:35
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:4
 class LanguageServer::Protocol::Interface::PrepareRenameResult
-  # @return [PrepareRenameResult] a new instance of PrepareRenameResult
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:5
   def initialize(start: T.unsafe(nil), end: T.unsafe(nil), range: T.unsafe(nil), placeholder: T.unsafe(nil), default_behavior: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:57
   def attributes; end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:53
   def default_behavior; end
 
   # The range's end position.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:29
   def end; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:45
   def placeholder; end
 
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:37
   def range; end
 
   # The range's start position.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:21
   def start; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:59
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/prepare_rename_result.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/prepare_rename_result.rb:63
   def to_json(*args); end
 end
 
@@ -10675,184 +9325,166 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:9
 class LanguageServer::Protocol::Interface::PreviousResultId
-  # @return [PreviousResultId] a new instance of PreviousResultId
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:10
   def initialize(uri:, value:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:36
   def attributes; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:38
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:42
   def to_json(*args); end
 
   # The URI for which the client knowns a
   # result id.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:24
   def uri; end
 
   # The value of the previous result id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/previous_result_id.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/previous_result_id.rb:32
   def value; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:4
 class LanguageServer::Protocol::Interface::ProgressParams
-  # @return [ProgressParams] a new instance of ProgressParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:5
   def initialize(token:, value:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:30
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:32
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:36
   def to_json(*args); end
 
   # The progress token provided by the client or server.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:18
   def token; end
 
   # The progress data.
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/progress_params.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/progress_params.rb:26
   def value; end
 end
 
 # The publish diagnostic client capabilities.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::PublishDiagnosticsClientCapabilities
-  # @return [PublishDiagnosticsClientCapabilities] a new instance of PublishDiagnosticsClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:8
   def initialize(related_information: T.unsafe(nil), tag_support: T.unsafe(nil), version_support: T.unsafe(nil), code_description_support: T.unsafe(nil), data_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#72
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:72
   def attributes; end
 
   # Client supports a codeDescription property
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#56
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:56
   def code_description_support; end
 
   # Whether code action supports the `data` property which is
   # preserved between a `textDocument/publishDiagnostics` and
   # `textDocument/codeAction` request.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#68
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:68
   def data_support; end
 
   # Whether the clients accepts diagnostics with related information.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:24
   def related_information; end
 
   # Client supports the tag property to provide meta data about a diagnostic.
   # Clients supporting tags have to handle unknown tags gracefully.
   #
-  # @return [{ valueSet: DiagnosticTag[]; }]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#35
+  # @return [{ valueSet: DiagnosticTag[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:35
   def tag_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:74
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:78
   def to_json(*args); end
 
   # Whether the client interprets the version property of the
   # `textDocument/publishDiagnostics` notification's parameter.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb#46
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_client_capabilities.rb:46
   def version_support; end
 end
 
 # The publish diagnostic notification's parameters.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:7
 class LanguageServer::Protocol::Interface::PublishDiagnosticsParams
-  # @return [PublishDiagnosticsParams] a new instance of PublishDiagnosticsParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:8
   def initialize(uri:, diagnostics:, version: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:44
   def attributes; end
 
   # An array of diagnostic information items.
   #
   # @return [Diagnostic[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:40
   def diagnostics; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:46
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:50
   def to_json(*args); end
 
   # The URI for which diagnostic information is reported.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:22
   def uri; end
 
   # Optional the version number of the document the diagnostics are published for.
   #
-  # @return [integer]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/publish_diagnostics_params.rb#32
+  # @return [integer]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/publish_diagnostics_params.rb:32
   def version; end
 end
 
@@ -10868,139 +9500,119 @@ end
 # }
 # ```
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/range.rb#17
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:17
 class LanguageServer::Protocol::Interface::Range
-  # @return [Range] a new instance of Range
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:18
   def initialize(start:, end:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:43
   def attributes; end
 
   # The range's end position.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:39
   def end; end
 
   # The range's start position.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:31
   def start; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/range.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/range.rb:49
   def to_json(*args); end
 end
 
 # Client Capabilities for a {@link ReferencesRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::ReferenceClientCapabilities
-  # @return [ReferenceClientCapabilities] a new instance of ReferenceClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:24
   def attributes; end
 
   # Whether references supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_client_capabilities.rb:30
   def to_json(*args); end
 end
 
 # Value-object that contains additional information when
 # requesting references.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:8
 class LanguageServer::Protocol::Interface::ReferenceContext
-  # @return [ReferenceContext] a new instance of ReferenceContext
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:9
   def initialize(include_declaration:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:25
   def attributes; end
 
   # Include the declaration of the current symbol.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:21
   def include_declaration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:27
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_context.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_context.rb:31
   def to_json(*args); end
 end
 
 # Reference options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:7
 class LanguageServer::Protocol::Interface::ReferenceOptions
-  # @return [ReferenceOptions] a new instance of ReferenceOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:8
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:27
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_options.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_options.rb:17
   def work_done_progress; end
 end
 
 # Parameters for a {@link ReferencesRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:7
 class LanguageServer::Protocol::Interface::ReferenceParams
-  # @return [ReferenceParams] a new instance of ReferenceParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:8
   def initialize(context:, text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:58
   def attributes; end
 
   # @return [ReferenceContext]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:21
   def context; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -11008,49 +9620,45 @@ class LanguageServer::Protocol::Interface::ReferenceParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:54
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:37
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:29
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:60
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:64
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_params.rb:45
   def work_done_token; end
 end
 
 # Registration options for a {@link ReferencesRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:7
 class LanguageServer::Protocol::Interface::ReferenceRegistrationOptions
-  # @return [ReferenceRegistrationOptions] a new instance of ReferenceRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:8
   def initialize(document_selector:, work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:31
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -11058,33 +9666,29 @@ class LanguageServer::Protocol::Interface::ReferenceRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:22
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:33
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:37
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/reference_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/reference_registration_options.rb:27
   def work_done_progress; end
 end
 
 # General parameters to register for a notification or to register a provider.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:7
 class LanguageServer::Protocol::Interface::Registration
-  # @return [Registration] a new instance of Registration
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:8
   def initialize(id:, method:, register_options: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:43
   def attributes; end
 
   # The id used to register the request. The id can be used to deregister
@@ -11092,51 +9696,47 @@ class LanguageServer::Protocol::Interface::Registration
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:23
   def id; end
 
   # The method / capability to register for.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:31
   def method; end
 
   # Options necessary for the registration.
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:39
   def register_options; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:45
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration.rb:49
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:4
 class LanguageServer::Protocol::Interface::RegistrationParams
-  # @return [RegistrationParams] a new instance of RegistrationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:5
   def initialize(registrations:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:18
   def attributes; end
 
   # @return [Registration[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:14
   def registrations; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/registration_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/registration_params.rb:24
   def to_json(*args); end
 end
 
@@ -11144,43 +9744,32 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::RegularExpressionsClientCapabilities
-  # @return [RegularExpressionsClientCapabilities] a new instance of RegularExpressionsClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:10
   def initialize(engine:, version: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:35
   def attributes; end
 
   # The engine's name.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:23
   def engine; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:37
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:41
   def to_json(*args); end
 
   # The engine's version.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/regular_expressions_client_capabilities.rb:31
   def version; end
 end
 
@@ -11188,33 +9777,26 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::RelatedFullDocumentDiagnosticReport
-  # @return [RelatedFullDocumentDiagnosticReport] a new instance of RelatedFullDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:10
   def initialize(kind:, items:, related_documents: T.unsafe(nil), result_id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:61
   def attributes; end
 
   # The actual items.
   #
   # @return [Diagnostic[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:57
   def items; end
 
   # A full document diagnostic report.
   #
   # @return ["full"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:39
   def kind; end
 
   # Diagnostics of related documents. This information is useful
@@ -11223,10 +9805,11 @@ class LanguageServer::Protocol::Interface::RelatedFullDocumentDiagnosticReport
   # such a language is C/C++ where marco definitions in a file
   # a.cpp and result in errors in a header file b.hpp.
   #
-  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#31
+  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:31
   def related_documents; end
 
   # An optional result id. If provided it will
@@ -11234,19 +9817,14 @@ class LanguageServer::Protocol::Interface::RelatedFullDocumentDiagnosticReport
   # same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:49
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:63
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_full_document_diagnostic_report.rb:67
   def to_json(*args); end
 end
 
@@ -11254,17 +9832,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::RelatedUnchangedDocumentDiagnosticReport
-  # @return [RelatedUnchangedDocumentDiagnosticReport] a new instance of RelatedUnchangedDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:10
   def initialize(kind:, result_id:, related_documents: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:54
   def attributes; end
 
   # A document diagnostic report indicating
@@ -11273,9 +9846,8 @@ class LanguageServer::Protocol::Interface::RelatedUnchangedDocumentDiagnosticRep
   # provided.
   #
   # @return ["unchanged"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:41
   def kind; end
 
   # Diagnostics of related documents. This information is useful
@@ -11284,29 +9856,25 @@ class LanguageServer::Protocol::Interface::RelatedUnchangedDocumentDiagnosticRep
   # such a language is C/C++ where marco definitions in a file
   # a.cpp and result in errors in a header file b.hpp.
   #
-  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#30
+  # @return [DocumentUri => FullDocumentDiagnosticReport | UnchangedDocumentDiagnosticReport]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:30
   def related_documents; end
 
   # A result id which will be sent on the next
   # diagnostic request for the same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:50
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:56
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/related_unchanged_document_diagnostic_report.rb:60
   def to_json(*args); end
 end
 
@@ -11316,64 +9884,49 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:11
 class LanguageServer::Protocol::Interface::RelativePattern
-  # @return [RelativePattern] a new instance of RelativePattern
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:12
   def initialize(base_uri:, pattern:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:38
   def attributes; end
 
   # A workspace folder or a base URI to which this pattern will be matched
   # against relatively.
   #
   # @return [WorkspaceFolder | URI]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:26
   def base_uri; end
 
   # The actual glob pattern;
   #
   # @return [Pattern]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:34
   def pattern; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:40
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/relative_pattern.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/relative_pattern.rb:44
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::RenameClientCapabilities
-  # @return [RenameClientCapabilities] a new instance of RenameClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil), prepare_support: T.unsafe(nil), prepare_support_default_behavior: T.unsafe(nil), honors_change_annotations: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:62
   def attributes; end
 
   # Whether rename supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:20
   def dynamic_registration; end
 
   # Whether the client honors the change annotations in
@@ -11382,19 +9935,21 @@ class LanguageServer::Protocol::Interface::RenameClientCapabilities
   # the workspace edit in the user interface and asking
   # for confirmation.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#58
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:58
   def honors_change_annotations; end
 
   # Client supports testing for validity of rename operations
   # before execution.
   #
-  # @return [boolean]
   # @since 3.12.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#31
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:31
   def prepare_support; end
 
   # Client supports the default behavior result.
@@ -11402,108 +9957,102 @@ class LanguageServer::Protocol::Interface::RenameClientCapabilities
   # The value indicates the default behavior used by the
   # client.
   #
-  # @return [PrepareSupportDefaultBehavior]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#44
+  # @return [PrepareSupportDefaultBehavior]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:44
   def prepare_support_default_behavior; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:64
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_client_capabilities.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_client_capabilities.rb:68
   def to_json(*args); end
 end
 
 # Rename file operation
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:7
 class LanguageServer::Protocol::Interface::RenameFile
-  # @return [RenameFile] a new instance of RenameFile
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:8
   def initialize(kind:, old_uri:, new_uri:, options: T.unsafe(nil), annotation_id: T.unsafe(nil)); end
 
   # An optional annotation identifier describing the operation.
   #
-  # @return [ChangeAnnotationIdentifier]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#58
+  # @return [ChangeAnnotationIdentifier]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:58
   def annotation_id; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:62
   def attributes; end
 
   # A rename
   #
   # @return ["rename"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:24
   def kind; end
 
   # The new location.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:40
   def new_uri; end
 
   # The old (existing) location.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:32
   def old_uri; end
 
   # Rename options.
   #
   # @return [RenameFileOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:48
   def options; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:64
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file.rb:68
   def to_json(*args); end
 end
 
 # Rename file options
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:7
 class LanguageServer::Protocol::Interface::RenameFileOptions
-  # @return [RenameFileOptions] a new instance of RenameFileOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:8
   def initialize(overwrite: T.unsafe(nil), ignore_if_exists: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:33
   def attributes; end
 
   # Ignores if target exists.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:29
   def ignore_if_exists; end
 
   # Overwrite target if existing. Overwrite wins over `ignoreIfExists`
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:21
   def overwrite; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_file_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_file_options.rb:39
   def to_json(*args); end
 end
 
@@ -11512,85 +10061,68 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:10
 class LanguageServer::Protocol::Interface::RenameFilesParams
-  # @return [RenameFilesParams] a new instance of RenameFilesParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:11
   def initialize(files:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:28
   def attributes; end
 
   # An array of all files/folders renamed in this operation. When a folder is renamed, only
   # the folder will be included, and not its children.
   #
   # @return [FileRename[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:24
   def files; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:30
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_files_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_files_params.rb:34
   def to_json(*args); end
 end
 
 # Provider options for a {@link RenameRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:7
 class LanguageServer::Protocol::Interface::RenameOptions
-  # @return [RenameOptions] a new instance of RenameOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:8
   def initialize(prepare_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:32
   def attributes; end
 
   # Renames should be checked and tested before being executed.
   #
-  # @return [boolean]
   # @since version 3.12.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#23
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:23
   def prepare_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:34
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:38
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_options.rb:28
   def work_done_progress; end
 end
 
 # The parameters of a {@link RenameRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:7
 class LanguageServer::Protocol::Interface::RenameParams
-  # @return [RenameParams] a new instance of RenameParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:8
   def initialize(text_document:, position:, new_name:, work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:53
   def attributes; end
 
   # The new name of the symbol. If the given name is not valid the
@@ -11599,49 +10131,45 @@ class LanguageServer::Protocol::Interface::RenameParams
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:41
   def new_name; end
 
   # The position at which this request was sent.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:31
   def position; end
 
   # The document to rename.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:55
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:59
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_params.rb:49
   def work_done_token; end
 end
 
 # Registration options for a {@link RenameRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:7
 class LanguageServer::Protocol::Interface::RenameRegistrationOptions
-  # @return [RenameRegistrationOptions] a new instance of RenameRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:8
   def initialize(document_selector:, prepare_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:42
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -11649,127 +10177,117 @@ class LanguageServer::Protocol::Interface::RenameRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:23
   def document_selector; end
 
   # Renames should be checked and tested before being executed.
   #
-  # @return [boolean]
   # @since version 3.12.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#33
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:33
   def prepare_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:44
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:48
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/rename_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/rename_registration_options.rb:38
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:4
 class LanguageServer::Protocol::Interface::RequestMessage
-  # @return [RequestMessage] a new instance of RequestMessage
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:5
   def initialize(jsonrpc:, id:, method:, params: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:45
   def attributes; end
 
   # The request id.
   #
   # @return [string | number]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:25
   def id; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:17
   def jsonrpc; end
 
   # The method to be invoked.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:33
   def method; end
 
   # The method's params.
   #
   # @return [any]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:41
   def params; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#47
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:47
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/request_message.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/request_message.rb:51
   def to_json(*args); end
 end
 
 # A generic resource operation.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:7
 class LanguageServer::Protocol::Interface::ResourceOperation
-  # @return [ResourceOperation] a new instance of ResourceOperation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:8
   def initialize(kind:, annotation_id: T.unsafe(nil)); end
 
   # An optional annotation identifier describing the operation.
   #
-  # @return [ChangeAnnotationIdentifier]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#31
+  # @return [ChangeAnnotationIdentifier]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:31
   def annotation_id; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:35
   def attributes; end
 
   # The resource operation kind.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:21
   def kind; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/resource_operation.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/resource_operation.rb:41
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:4
 class LanguageServer::Protocol::Interface::ResponseError
-  # @return [ResponseError] a new instance of ResponseError
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:5
   def initialize(code:, message:, data: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:40
   def attributes; end
 
   # A number indicating the error type that occurred.
   #
   # @return [number]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:19
   def code; end
 
   # A primitive or structured value that contains additional
@@ -11777,52 +10295,48 @@ class LanguageServer::Protocol::Interface::ResponseError
   #
   # @return [any]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:36
   def data; end
 
   # A string providing a short description of the error.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:27
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:42
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_error.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_error.rb:46
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:4
 class LanguageServer::Protocol::Interface::ResponseMessage
-  # @return [ResponseMessage] a new instance of ResponseMessage
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:5
   def initialize(jsonrpc:, id:, result: T.unsafe(nil), error: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:46
   def attributes; end
 
   # The error object in case a request fails.
   #
   # @return [ResponseError]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:42
   def error; end
 
   # The request id.
   #
   # @return [string | number]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:25
   def id; end
 
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:17
   def jsonrpc; end
 
   # The result of a request. This member is REQUIRED on success.
@@ -11830,90 +10344,78 @@ class LanguageServer::Protocol::Interface::ResponseMessage
   #
   # @return [string | number | boolean | object]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:34
   def result; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:48
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/response_message.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/response_message.rb:52
   def to_json(*args); end
 end
 
 # Save options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:7
 class LanguageServer::Protocol::Interface::SaveOptions
-  # @return [SaveOptions] a new instance of SaveOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:8
   def initialize(include_text: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:24
   def attributes; end
 
   # The client is supposed to include the content on save.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:20
   def include_text; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/save_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/save_options.rb:30
   def to_json(*args); end
 end
 
 # A selection range represents a part of a selection hierarchy. A selection range
 # may have a parent selection range that contains it.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:8
 class LanguageServer::Protocol::Interface::SelectionRange
-  # @return [SelectionRange] a new instance of SelectionRange
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:9
   def initialize(range:, parent: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:34
   def attributes; end
 
   # The parent selection range containing this range. Therefore `parent.range` must contain `this.range`.
   #
   # @return [SelectionRange]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:30
   def parent; end
 
   # The {@link Range range} of this selection range.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:22
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range.rb:40
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::SelectionRangeClientCapabilities
-  # @return [SelectionRangeClientCapabilities] a new instance of SelectionRangeClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:23
   def attributes; end
 
   # Whether implementation supports dynamic registration for selection range providers. If this is set to `true`
@@ -11922,52 +10424,44 @@ class LanguageServer::Protocol::Interface::SelectionRangeClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:19
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:25
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_client_capabilities.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_client_capabilities.rb:29
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:4
 class LanguageServer::Protocol::Interface::SelectionRangeOptions
-  # @return [SelectionRangeOptions] a new instance of SelectionRangeOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_options.rb:14
   def work_done_progress; end
 end
 
 # A parameter literal used in selection range requests.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:7
 class LanguageServer::Protocol::Interface::SelectionRangeParams
-  # @return [SelectionRangeParams] a new instance of SelectionRangeParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:8
   def initialize(text_document:, positions:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:52
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -11975,47 +10469,43 @@ class LanguageServer::Protocol::Interface::SelectionRangeParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:48
   def partial_result_token; end
 
   # The positions inside the text document.
   #
   # @return [Position[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:31
   def positions; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:23
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:54
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:58
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_params.rb:39
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:4
 class LanguageServer::Protocol::Interface::SelectionRangeRegistrationOptions
-  # @return [SelectionRangeRegistrationOptions] a new instance of SelectionRangeRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -12023,7 +10513,7 @@ class LanguageServer::Protocol::Interface::SelectionRangeRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:25
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -12031,42 +10521,36 @@ class LanguageServer::Protocol::Interface::SelectionRangeRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/selection_range_registration_options.rb#16
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/selection_range_registration_options.rb:16
   def work_done_progress; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokens
-  # @return [SemanticTokens] a new instance of SemanticTokens
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:8
   def initialize(data:, result_id: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:36
   def attributes; end
 
   # The actual tokens.
   #
   # @return [uinteger[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:32
   def data; end
 
   # An optional result id. If provided and clients support delta updating
@@ -12075,35 +10559,25 @@ class LanguageServer::Protocol::Interface::SemanticTokens
   # send a delta.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:24
   def result_id; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:38
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens.rb:42
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensClientCapabilities
-  # @return [SemanticTokensClientCapabilities] a new instance of SemanticTokensClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:8
   def initialize(requests:, token_types:, token_modifiers:, formats:, dynamic_registration: T.unsafe(nil), overlapping_token_support: T.unsafe(nil), multiline_token_support: T.unsafe(nil), server_cancel_support: T.unsafe(nil), augments_syntax_tokens: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#119
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:119
   def attributes; end
 
   # Whether the client uses semantic tokens to augment existing
@@ -12115,10 +10589,11 @@ class LanguageServer::Protocol::Interface::SemanticTokensClientCapabilities
   # If the value is `undefined` then the client behavior is not
   # specified.
   #
-  # @return [boolean]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#115
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:115
   def augments_syntax_tokens; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -12126,33 +10601,29 @@ class LanguageServer::Protocol::Interface::SemanticTokensClientCapabilities
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:30
   def dynamic_registration; end
 
   # The token formats the clients supports.
   #
   # @return [TokenFormat[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:69
   def formats; end
 
   # Whether the client supports tokens that can span multiple lines.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:85
   def multiline_token_support; end
 
   # Whether the client supports tokens that can overlap each other.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:77
   def overlapping_token_support; end
 
   # Which requests the client supports and might send to the server
@@ -12165,9 +10636,8 @@ class LanguageServer::Protocol::Interface::SemanticTokensClientCapabilities
   # even decide to not show any semantic tokens at all.
   #
   # @return [{ range?: boolean | { ; }; full?: boolean | { delta?: boolean; }; }]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:45
   def requests; end
 
   # Whether the client allows the server to actively cancel a
@@ -12175,550 +10645,420 @@ class LanguageServer::Protocol::Interface::SemanticTokensClientCapabilities
   # LSPErrorCodes.ServerCancelled. If a server does the client
   # needs to retrigger the request.
   #
-  # @return [boolean]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#98
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:98
   def server_cancel_support; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#121
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:121
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#125
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:125
   def to_json(*args); end
 
   # The token modifiers that the client supports.
   #
   # @return [string[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:61
   def token_modifiers; end
 
   # The token types that the client supports.
   #
   # @return [string[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_client_capabilities.rb:53
   def token_types; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensDelta
-  # @return [SemanticTokensDelta] a new instance of SemanticTokensDelta
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:8
   def initialize(edits:, result_id: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:30
   def attributes; end
 
   # The semantic token edits to transform a previous result into a new result.
   #
   # @return [SemanticTokensEdit[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:26
   def edits; end
 
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:18
   def result_id; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:32
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta.rb:36
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensDeltaParams
-  # @return [SemanticTokensDeltaParams] a new instance of SemanticTokensDeltaParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:8
   def initialize(text_document:, previous_result_id:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:53
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:49
   def partial_result_token; end
 
   # The result id of a previous response. The result Id can either point to a full response
   # or a delta response depending on what was received last.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:32
   def previous_result_id; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:23
   def text_document; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:55
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:59
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_params.rb:40
   def work_done_token; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensDeltaPartialResult
-  # @return [SemanticTokensDeltaPartialResult] a new instance of SemanticTokensDeltaPartialResult
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:8
   def initialize(edits:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:21
   def attributes; end
 
   # @return [SemanticTokensEdit[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:17
   def edits; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:23
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_delta_partial_result.rb:27
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensEdit
-  # @return [SemanticTokensEdit] a new instance of SemanticTokensEdit
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:8
   def initialize(start:, delete_count:, data: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:42
   def attributes; end
 
   # The elements to insert.
   #
   # @return [uinteger[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:38
   def data; end
 
   # The count of elements to remove.
   #
   # @return [uinteger]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:30
   def delete_count; end
 
   # The start offset of the edit.
   #
   # @return [uinteger]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:22
   def start; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:44
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_edit.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_edit.rb:48
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensLegend
-  # @return [SemanticTokensLegend] a new instance of SemanticTokensLegend
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:8
   def initialize(token_types:, token_modifiers:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:33
   def attributes; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:35
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:39
   def to_json(*args); end
 
   # The token modifiers a server uses.
   #
   # @return [string[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:29
   def token_modifiers; end
 
   # The token types a server uses.
   #
   # @return [string[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_legend.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_legend.rb:21
   def token_types; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensOptions
-  # @return [SemanticTokensOptions] a new instance of SemanticTokensOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:8
   def initialize(legend:, range: T.unsafe(nil), full: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:49
   def attributes; end
 
   # Server supports providing semantic tokens for a full document.
   #
   # @return [boolean | { delta?: boolean; }]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:40
   def full; end
 
   # The legend used by the server
   #
   # @return [SemanticTokensLegend]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:23
   def legend; end
 
   # Server supports providing semantic tokens for a specific range
   # of a document.
   #
   # @return [boolean | { ; }]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:32
   def range; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:51
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:55
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_options.rb:45
   def work_done_progress; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensParams
-  # @return [SemanticTokensParams] a new instance of SemanticTokensParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:8
   def initialize(text_document:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:43
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:39
   def partial_result_token; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:22
   def text_document; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:45
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:49
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_params.rb:30
   def work_done_token; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensPartialResult
-  # @return [SemanticTokensPartialResult] a new instance of SemanticTokensPartialResult
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:8
   def initialize(data:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:21
   def attributes; end
 
   # @return [uinteger[]]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:17
   def data; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:23
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_partial_result.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_partial_result.rb:27
   def to_json(*args); end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensRangeParams
-  # @return [SemanticTokensRangeParams] a new instance of SemanticTokensRangeParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:8
   def initialize(text_document:, range:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:52
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:48
   def partial_result_token; end
 
   # The range the semantic tokens are requested for.
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:31
   def range; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:23
   def text_document; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:54
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:58
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_range_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_range_params.rb:39
   def work_done_token; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensRegistrationOptions
-  # @return [SemanticTokensRegistrationOptions] a new instance of SemanticTokensRegistrationOptions
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:8
   def initialize(document_selector:, legend:, range: T.unsafe(nil), full: T.unsafe(nil), work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:69
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:26
   def document_selector; end
 
   # Server supports providing semantic tokens for a full document.
   #
   # @return [boolean | { delta?: boolean; }]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:51
   def full; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:65
   def id; end
 
   # The legend used by the server
   #
   # @return [SemanticTokensLegend]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:34
   def legend; end
 
   # Server supports providing semantic tokens for a specific range
   # of a document.
   #
   # @return [boolean | { ; }]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:43
   def range; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:71
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:75
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_registration_options.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_registration_options.rb:56
   def work_done_progress; end
 end
 
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::SemanticTokensWorkspaceClientCapabilities
-  # @return [SemanticTokensWorkspaceClientCapabilities] a new instance of SemanticTokensWorkspaceClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:8
   def initialize(refresh_support: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:30
   def attributes; end
 
   # Whether the client implementation supports a refresh request sent from
@@ -12730,43 +11070,35 @@ class LanguageServer::Protocol::Interface::SemanticTokensWorkspaceClientCapabili
   # wide change that requires such a calculation.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:26
   def refresh_support; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:32
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/semantic_tokens_workspace_client_capabilities.rb:36
   def to_json(*args); end
 end
 
 # Defines the capabilities provided by a language
 # server.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:8
 class LanguageServer::Protocol::Interface::ServerCapabilities
-  # @return [ServerCapabilities] a new instance of ServerCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:9
   def initialize(position_encoding: T.unsafe(nil), text_document_sync: T.unsafe(nil), notebook_document_sync: T.unsafe(nil), completion_provider: T.unsafe(nil), hover_provider: T.unsafe(nil), signature_help_provider: T.unsafe(nil), declaration_provider: T.unsafe(nil), definition_provider: T.unsafe(nil), type_definition_provider: T.unsafe(nil), implementation_provider: T.unsafe(nil), references_provider: T.unsafe(nil), document_highlight_provider: T.unsafe(nil), document_symbol_provider: T.unsafe(nil), code_action_provider: T.unsafe(nil), code_lens_provider: T.unsafe(nil), document_link_provider: T.unsafe(nil), color_provider: T.unsafe(nil), workspace_symbol_provider: T.unsafe(nil), document_formatting_provider: T.unsafe(nil), document_range_formatting_provider: T.unsafe(nil), document_on_type_formatting_provider: T.unsafe(nil), rename_provider: T.unsafe(nil), folding_range_provider: T.unsafe(nil), selection_range_provider: T.unsafe(nil), execute_command_provider: T.unsafe(nil), call_hierarchy_provider: T.unsafe(nil), linked_editing_range_provider: T.unsafe(nil), semantic_tokens_provider: T.unsafe(nil), moniker_provider: T.unsafe(nil), type_hierarchy_provider: T.unsafe(nil), inline_value_provider: T.unsafe(nil), inlay_hint_provider: T.unsafe(nil), diagnostic_provider: T.unsafe(nil), workspace: T.unsafe(nil), experimental: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#363
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:363
   def attributes; end
 
   # The server provides call hierarchy support.
   #
-  # @return [boolean | CallHierarchyOptions | CallHierarchyRegistrationOptions]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#273
+  # @return [boolean | CallHierarchyOptions | CallHierarchyRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:273
   def call_hierarchy_provider; end
 
   # The server provides code actions. CodeActionOptions may only be
@@ -12775,167 +11107,173 @@ class LanguageServer::Protocol::Interface::ServerCapabilities
   #
   # @return [boolean | CodeActionOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#173
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:173
   def code_action_provider; end
 
   # The server provides code lens.
   #
   # @return [CodeLensOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#181
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:181
   def code_lens_provider; end
 
   # The server provides color provider support.
   #
   # @return [boolean | DocumentColorOptions | DocumentColorRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#197
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:197
   def color_provider; end
 
   # The server provides completion support.
   #
   # @return [CompletionOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#91
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:91
   def completion_provider; end
 
   # The server provides Goto Declaration support.
   #
   # @return [boolean | DeclarationOptions | DeclarationRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#115
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:115
   def declaration_provider; end
 
   # The server provides goto definition support.
   #
   # @return [boolean | DefinitionOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#123
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:123
   def definition_provider; end
 
   # The server has support for pull model diagnostics.
   #
-  # @return [DiagnosticOptions | DiagnosticRegistrationOptions]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#343
+  # @return [DiagnosticOptions | DiagnosticRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:343
   def diagnostic_provider; end
 
   # The server provides document formatting.
   #
   # @return [boolean | DocumentFormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#213
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:213
   def document_formatting_provider; end
 
   # The server provides document highlight support.
   #
   # @return [boolean | DocumentHighlightOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#155
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:155
   def document_highlight_provider; end
 
   # The server provides document link support.
   #
   # @return [DocumentLinkOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#189
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:189
   def document_link_provider; end
 
   # The server provides document formatting on typing.
   #
   # @return [DocumentOnTypeFormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#229
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:229
   def document_on_type_formatting_provider; end
 
   # The server provides document range formatting.
   #
   # @return [boolean | DocumentRangeFormattingOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#221
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:221
   def document_range_formatting_provider; end
 
   # The server provides document symbol support.
   #
   # @return [boolean | DocumentSymbolOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#163
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:163
   def document_symbol_provider; end
 
   # The server provides execute command support.
   #
   # @return [ExecuteCommandOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#263
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:263
   def execute_command_provider; end
 
   # Experimental server capabilities.
   #
   # @return [LSPAny]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#359
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:359
   def experimental; end
 
   # The server provides folding provider support.
   #
   # @return [boolean | FoldingRangeOptions | FoldingRangeRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#247
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:247
   def folding_range_provider; end
 
   # The server provides hover support.
   #
   # @return [boolean | HoverOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#99
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:99
   def hover_provider; end
 
   # The server provides Goto Implementation support.
   #
   # @return [boolean | ImplementationOptions | ImplementationRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#139
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:139
   def implementation_provider; end
 
   # The server provides inlay hints.
   #
-  # @return [boolean | InlayHintOptions | InlayHintRegistrationOptions]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#333
+  # @return [boolean | InlayHintOptions | InlayHintRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:333
   def inlay_hint_provider; end
 
   # The server provides inline values.
   #
-  # @return [boolean | InlineValueOptions | InlineValueRegistrationOptions]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#323
+  # @return [boolean | InlineValueOptions | InlineValueRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:323
   def inline_value_provider; end
 
   # The server provides linked editing range support.
   #
-  # @return [boolean | LinkedEditingRangeOptions | LinkedEditingRangeRegistrationOptions]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#283
+  # @return [boolean | LinkedEditingRangeOptions | LinkedEditingRangeRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:283
   def linked_editing_range_provider; end
 
   # The server provides moniker support.
   #
-  # @return [boolean | MonikerOptions | MonikerRegistrationOptions]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#303
+  # @return [boolean | MonikerOptions | MonikerRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:303
   def moniker_provider; end
 
   # Defines how notebook documents are synced.
   #
-  # @return [NotebookDocumentSyncOptions | NotebookDocumentSyncRegistrationOptions]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#83
+  # @return [NotebookDocumentSyncOptions | NotebookDocumentSyncRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:83
   def notebook_document_sync; end
 
   # The position encoding the server picked from the encodings offered
@@ -12946,17 +11284,18 @@ class LanguageServer::Protocol::Interface::ServerCapabilities
   #
   # If omitted it defaults to 'utf-16'.
   #
-  # @return [PositionEncodingKind]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#63
+  # @return [PositionEncodingKind]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:63
   def position_encoding; end
 
   # The server provides find references support.
   #
   # @return [boolean | ReferenceOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#147
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:147
   def references_provider; end
 
   # The server provides rename support. RenameOptions may only be
@@ -12965,29 +11304,30 @@ class LanguageServer::Protocol::Interface::ServerCapabilities
   #
   # @return [boolean | RenameOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#239
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:239
   def rename_provider; end
 
   # The server provides selection range support.
   #
   # @return [boolean | SelectionRangeOptions | SelectionRangeRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#255
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:255
   def selection_range_provider; end
 
   # The server provides semantic tokens support.
   #
-  # @return [SemanticTokensOptions | SemanticTokensRegistrationOptions]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#293
+  # @return [SemanticTokensOptions | SemanticTokensRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:293
   def semantic_tokens_provider; end
 
   # The server provides signature help support.
   #
   # @return [SignatureHelpOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#107
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:107
   def signature_help_provider; end
 
   # Defines how text documents are synced. Is either a detailed structure
@@ -12996,66 +11336,63 @@ class LanguageServer::Protocol::Interface::ServerCapabilities
   #
   # @return [TextDocumentSyncOptions | TextDocumentSyncKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:73
   def text_document_sync; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#365
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:365
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#369
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:369
   def to_json(*args); end
 
   # The server provides Goto Type Definition support.
   #
   # @return [boolean | TypeDefinitionOptions | TypeDefinitionRegistrationOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#131
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:131
   def type_definition_provider; end
 
   # The server provides type hierarchy support.
   #
-  # @return [boolean | TypeHierarchyOptions | TypeHierarchyRegistrationOptions]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#313
+  # @return [boolean | TypeHierarchyOptions | TypeHierarchyRegistrationOptions]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:313
   def type_hierarchy_provider; end
 
   # Workspace specific server capabilities.
   #
   # @return [{ workspaceFolders?: WorkspaceFoldersServerCapabilities; fileOperations?: FileOperationOptions; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#351
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:351
   def workspace; end
 
   # The server provides workspace symbol support.
   #
   # @return [boolean | WorkspaceSymbolOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/server_capabilities.rb#205
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/server_capabilities.rb:205
   def workspace_symbol_provider; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:4
 class LanguageServer::Protocol::Interface::SetTraceParams
-  # @return [SetTraceParams] a new instance of SetTraceParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:5
   def initialize(value:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:24
   def to_json(*args); end
 
   # @return [TraceValues]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/set_trace_params.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/set_trace_params.rb:14
   def value; end
 end
 
@@ -13063,36 +11400,26 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:9
 class LanguageServer::Protocol::Interface::ShowDocumentClientCapabilities
-  # @return [ShowDocumentClientCapabilities] a new instance of ShowDocumentClientCapabilities
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:10
   def initialize(support:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:27
   def attributes; end
 
   # The client has support for the showDocument
   # request.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:23
   def support; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:29
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_client_capabilities.rb:33
   def to_json(*args); end
 end
 
@@ -13100,17 +11427,12 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:9
 class LanguageServer::Protocol::Interface::ShowDocumentParams
-  # @return [ShowDocumentParams] a new instance of ShowDocumentParams
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:10
   def initialize(uri:, external: T.unsafe(nil), take_focus: T.unsafe(nil), selection: T.unsafe(nil)); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:61
   def attributes; end
 
   # Indicates to show the resource in an external program.
@@ -13118,9 +11440,8 @@ class LanguageServer::Protocol::Interface::ShowDocumentParams
   # in the default WEB browser set `external` to `true`.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:35
   def external; end
 
   # An optional selection range if the document is a text
@@ -13129,9 +11450,8 @@ class LanguageServer::Protocol::Interface::ShowDocumentParams
   # file.
   #
   # @return [Range]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:57
   def selection; end
 
   # An optional property to indicate whether the editor
@@ -13140,27 +11460,21 @@ class LanguageServer::Protocol::Interface::ShowDocumentParams
   # program is started.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:46
   def take_focus; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:63
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:67
   def to_json(*args); end
 
   # The document uri to show.
   #
   # @return [URI]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_params.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_params.rb:25
   def uri; end
 end
 
@@ -13168,138 +11482,116 @@ end
 #
 # @since 3.16.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:9
 class LanguageServer::Protocol::Interface::ShowDocumentResult
-  # @return [ShowDocumentResult] a new instance of ShowDocumentResult
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:10
   def initialize(success:); end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:26
   def attributes; end
 
   # A boolean indicating if the show was successful.
   #
   # @return [boolean]
-  # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:22
   def success; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:28
   def to_hash; end
 
-  # @since 3.16.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_document_result.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_document_result.rb:32
   def to_json(*args); end
 end
 
 # The parameters of a notification message.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:7
 class LanguageServer::Protocol::Interface::ShowMessageParams
-  # @return [ShowMessageParams] a new instance of ShowMessageParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:8
   def initialize(type:, message:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:33
   def attributes; end
 
   # The actual message.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:29
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:39
   def to_json(*args); end
 
   # The message type. See {@link MessageType}
   #
   # @return [MessageType]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_params.rb:21
   def type; end
 end
 
 # Show message request client capabilities
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::ShowMessageRequestClientCapabilities
-  # @return [ShowMessageRequestClientCapabilities] a new instance of ShowMessageRequestClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:8
   def initialize(message_action_item: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:24
   def attributes; end
 
   # Capabilities specific to the `MessageActionItem` type.
   #
   # @return [{ additionalPropertiesSupport?: boolean; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:20
   def message_action_item; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_client_capabilities.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_client_capabilities.rb:30
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:4
 class LanguageServer::Protocol::Interface::ShowMessageRequestParams
-  # @return [ShowMessageRequestParams] a new instance of ShowMessageRequestParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:5
   def initialize(type:, message:, actions: T.unsafe(nil)); end
 
   # The message action items to present.
   #
   # @return [MessageActionItem[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:35
   def actions; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:39
   def attributes; end
 
   # The actual message.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:27
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:41
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:45
   def to_json(*args); end
 
   # The message type. See {@link MessageType}
   #
   # @return [MessageType]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/show_message_request_params.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/show_message_request_params.rb:19
   def type; end
 end
 
@@ -13307,11 +11599,9 @@ end
 # callable. There can be multiple signature but only one
 # active and only one active parameter.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:9
 class LanguageServer::Protocol::Interface::SignatureHelp
-  # @return [SignatureHelp] a new instance of SignatureHelp
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:10
   def initialize(signatures:, active_signature: T.unsafe(nil), active_parameter: T.unsafe(nil)); end
 
   # The active parameter of the active signature. If omitted or the value
@@ -13324,7 +11614,7 @@ class LanguageServer::Protocol::Interface::SignatureHelp
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:54
   def active_parameter; end
 
   # The active signature. If omitted or the value lies outside the
@@ -13339,40 +11629,34 @@ class LanguageServer::Protocol::Interface::SignatureHelp
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:40
   def active_signature; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:58
   def attributes; end
 
   # One or more signatures.
   #
   # @return [SignatureInformation[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:24
   def signatures; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:60
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help.rb:64
   def to_json(*args); end
 end
 
 # Client Capabilities for a {@link SignatureHelpRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::SignatureHelpClientCapabilities
-  # @return [SignatureHelpClientCapabilities] a new instance of SignatureHelpClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), signature_information: T.unsafe(nil), context_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:48
   def attributes; end
 
   # The client supports to send additional context information for a
@@ -13380,17 +11664,18 @@ class LanguageServer::Protocol::Interface::SignatureHelpClientCapabilities
   # contextSupport will also support the `retriggerCharacters` on
   # `SignatureHelpOptions`.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#44
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:44
   def context_support; end
 
   # Whether signature help supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:22
   def dynamic_registration; end
 
   # The client supports the following `SignatureInformation`
@@ -13398,13 +11683,13 @@ class LanguageServer::Protocol::Interface::SignatureHelpClientCapabilities
   #
   # @return [{ documentationFormat?: MarkupKind[]; parameterInformation?: { labelOffsetSupport?: boolean; }; activeParameterSupport?: boolean; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:31
   def signature_information; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:50
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_client_capabilities.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_client_capabilities.rb:54
   def to_json(*args); end
 end
 
@@ -13412,12 +11697,9 @@ end
 #
 # @since 3.15.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:9
 class LanguageServer::Protocol::Interface::SignatureHelpContext
-  # @return [SignatureHelpContext] a new instance of SignatureHelpContext
-  # @since 3.15.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:10
   def initialize(trigger_kind:, is_retrigger:, trigger_character: T.unsafe(nil), active_signature_help: T.unsafe(nil)); end
 
   # The currently active `SignatureHelp`.
@@ -13426,14 +11708,11 @@ class LanguageServer::Protocol::Interface::SignatureHelpContext
   # the user navigating through available signatures.
   #
   # @return [SignatureHelp]
-  # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:57
   def active_signature_help; end
 
-  # @since 3.15.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:61
   def attributes; end
 
   # `true` if signature help was already showing when it was triggered.
@@ -13442,19 +11721,14 @@ class LanguageServer::Protocol::Interface::SignatureHelpContext
   # typing a trigger character, a cursor move, or document content changes.
   #
   # @return [boolean]
-  # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:46
   def is_retrigger; end
 
-  # @since 3.15.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:63
   def to_hash; end
 
-  # @since 3.15.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:67
   def to_json(*args); end
 
   # Character that caused signature help to be triggered.
@@ -13462,32 +11736,26 @@ class LanguageServer::Protocol::Interface::SignatureHelpContext
   # This is undefined when `triggerKind !== SignatureHelpTriggerKind.TriggerCharacter`
   #
   # @return [string]
-  # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:35
   def trigger_character; end
 
   # Action that caused signature help to be triggered.
   #
   # @return [SignatureHelpTriggerKind]
-  # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_context.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_context.rb:25
   def trigger_kind; end
 end
 
 # Server Capabilities for a {@link SignatureHelpRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:7
 class LanguageServer::Protocol::Interface::SignatureHelpOptions
-  # @return [SignatureHelpOptions] a new instance of SignatureHelpOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:8
   def initialize(trigger_characters: T.unsafe(nil), retrigger_characters: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:44
   def attributes; end
 
   # List of characters that re-trigger signature help.
@@ -13495,94 +11763,88 @@ class LanguageServer::Protocol::Interface::SignatureHelpOptions
   # These trigger characters are only active when signature help is already showing. All trigger characters
   # are also counted as re-trigger characters.
   #
-  # @return [string[]]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#35
+  # @return [string[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:35
   def retrigger_characters; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:46
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:50
   def to_json(*args); end
 
   # List of characters that trigger signature help automatically.
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:22
   def trigger_characters; end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_options.rb:40
   def work_done_progress; end
 end
 
 # Parameters for a {@link SignatureHelpRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:7
 class LanguageServer::Protocol::Interface::SignatureHelpParams
-  # @return [SignatureHelpParams] a new instance of SignatureHelpParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:8
   def initialize(text_document:, position:, context: T.unsafe(nil), work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:54
   def attributes; end
 
   # The signature help context. This is only available if the client specifies
   # to send this using the client capability `textDocument.signatureHelp.contextSupport === true`
   #
-  # @return [SignatureHelpContext]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#26
+  # @return [SignatureHelpContext]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:26
   def context; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:42
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:34
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:56
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:60
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_params.rb:50
   def work_done_token; end
 end
 
 # Registration options for a {@link SignatureHelpRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:7
 class LanguageServer::Protocol::Interface::SignatureHelpRegistrationOptions
-  # @return [SignatureHelpRegistrationOptions] a new instance of SignatureHelpRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:8
   def initialize(document_selector:, trigger_characters: T.unsafe(nil), retrigger_characters: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:54
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -13590,7 +11852,7 @@ class LanguageServer::Protocol::Interface::SignatureHelpRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:24
   def document_selector; end
 
   # List of characters that re-trigger signature help.
@@ -13598,28 +11860,29 @@ class LanguageServer::Protocol::Interface::SignatureHelpRegistrationOptions
   # These trigger characters are only active when signature help is already showing. All trigger characters
   # are also counted as re-trigger characters.
   #
-  # @return [string[]]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#45
+  # @return [string[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:45
   def retrigger_characters; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:56
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:60
   def to_json(*args); end
 
   # List of characters that trigger signature help automatically.
   #
   # @return [string[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:32
   def trigger_characters; end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_help_registration_options.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_help_registration_options.rb:50
   def work_done_progress; end
 end
 
@@ -13627,26 +11890,23 @@ end
 # can have a label, like a function-name, a doc-comment, and
 # a set of parameters.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:9
 class LanguageServer::Protocol::Interface::SignatureInformation
-  # @return [SignatureInformation] a new instance of SignatureInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:10
   def initialize(label:, documentation: T.unsafe(nil), parameters: T.unsafe(nil), active_parameter: T.unsafe(nil)); end
 
   # The index of the active parameter.
   #
   # If provided, this is used in place of `SignatureHelp.activeParameter`.
   #
-  # @return [uinteger]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#55
+  # @return [uinteger]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:55
   def active_parameter; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:59
   def attributes; end
 
   # The human-readable doc-comment of this signature. Will be shown
@@ -13654,7 +11914,7 @@ class LanguageServer::Protocol::Interface::SignatureInformation
   #
   # @return [string | MarkupContent]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:35
   def documentation; end
 
   # The label of this signature. Will be shown in
@@ -13662,36 +11922,32 @@ class LanguageServer::Protocol::Interface::SignatureInformation
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:26
   def label; end
 
   # The parameters of this signature.
   #
   # @return [ParameterInformation[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:43
   def parameters; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:61
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/signature_information.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/signature_information.rb:65
   def to_json(*args); end
 end
 
 # Static registration options to be returned in the initialize
 # request.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:8
 class LanguageServer::Protocol::Interface::StaticRegistrationOptions
-  # @return [StaticRegistrationOptions] a new instance of StaticRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:9
   def initialize(id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:26
   def attributes; end
 
   # The id used to register the request. The id can be used to deregister
@@ -13699,29 +11955,25 @@ class LanguageServer::Protocol::Interface::StaticRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:22
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:28
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/static_registration_options.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/static_registration_options.rb:32
   def to_json(*args); end
 end
 
 # Represents information about programming constructs like variables, classes,
 # interfaces etc.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:8
 class LanguageServer::Protocol::Interface::SymbolInformation
-  # @return [SymbolInformation] a new instance of SymbolInformation
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:9
   def initialize(location:, name:, kind:, deprecated: T.unsafe(nil), tags: T.unsafe(nil), container_name: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:85
   def attributes; end
 
   # The name of the symbol containing this symbol. This information is for
@@ -13731,22 +11983,23 @@ class LanguageServer::Protocol::Interface::SymbolInformation
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#81
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:81
   def container_name; end
 
   # Indicates if this symbol is deprecated.
   #
   # @deprecated Use tags instead
+  #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:28
   def deprecated; end
 
   # The kind of this symbol.
   #
   # @return [SymbolKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:60
   def kind; end
 
   # The location of this symbol. The location's range is used by a tool
@@ -13761,43 +12014,40 @@ class LanguageServer::Protocol::Interface::SymbolInformation
   #
   # @return [Location]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:44
   def location; end
 
   # The name of this symbol.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:52
   def name; end
 
   # Tags for this symbol.
   #
-  # @return [SymbolTag[]]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#70
+  # @return [SymbolTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:70
   def tags; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#87
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:87
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/symbol_information.rb#91
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/symbol_information.rb:91
   def to_json(*args); end
 end
 
 # Describe options to be used when registered for text document change events.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:7
 class LanguageServer::Protocol::Interface::TextDocumentChangeRegistrationOptions
-  # @return [TextDocumentChangeRegistrationOptions] a new instance of TextDocumentChangeRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:8
   def initialize(sync_kind:, document_selector:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:34
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -13805,297 +12055,304 @@ class LanguageServer::Protocol::Interface::TextDocumentChangeRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:30
   def document_selector; end
 
   # How documents are synced to the server.
   #
   # @return [TextDocumentSyncKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:21
   def sync_kind; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_change_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_change_registration_options.rb:40
   def to_json(*args); end
 end
 
 # Text document specific client capabilities.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::TextDocumentClientCapabilities
-  # @return [TextDocumentClientCapabilities] a new instance of TextDocumentClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:8
   def initialize(synchronization: T.unsafe(nil), completion: T.unsafe(nil), hover: T.unsafe(nil), signature_help: T.unsafe(nil), declaration: T.unsafe(nil), definition: T.unsafe(nil), type_definition: T.unsafe(nil), implementation: T.unsafe(nil), references: T.unsafe(nil), document_highlight: T.unsafe(nil), document_symbol: T.unsafe(nil), code_action: T.unsafe(nil), code_lens: T.unsafe(nil), document_link: T.unsafe(nil), color_provider: T.unsafe(nil), formatting: T.unsafe(nil), range_formatting: T.unsafe(nil), on_type_formatting: T.unsafe(nil), rename: T.unsafe(nil), folding_range: T.unsafe(nil), selection_range: T.unsafe(nil), publish_diagnostics: T.unsafe(nil), call_hierarchy: T.unsafe(nil), semantic_tokens: T.unsafe(nil), linked_editing_range: T.unsafe(nil), moniker: T.unsafe(nil), type_hierarchy: T.unsafe(nil), inline_value: T.unsafe(nil), inlay_hint: T.unsafe(nil), diagnostic: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#314
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:314
   def attributes; end
 
   # Capabilities specific to the various call hierarchy requests.
   #
-  # @return [CallHierarchyClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#240
+  # @return [CallHierarchyClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:240
   def call_hierarchy; end
 
   # Capabilities specific to the `textDocument/codeAction` request.
   #
   # @return [CodeActionClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#143
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:143
   def code_action; end
 
   # Capabilities specific to the `textDocument/codeLens` request.
   #
   # @return [CodeLensClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#151
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:151
   def code_lens; end
 
   # Capabilities specific to the `textDocument/documentColor` and the
   # `textDocument/colorPresentation` request.
   #
-  # @return [DocumentColorClientCapabilities]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#170
+  # @return [DocumentColorClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:170
   def color_provider; end
 
   # Capabilities specific to the `textDocument/completion` request.
   #
   # @return [CompletionClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:57
   def completion; end
 
   # Capabilities specific to the `textDocument/declaration` request.
   #
-  # @return [DeclarationClientCapabilities]
   # @since 3.14.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#83
+  # @return [DeclarationClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:83
   def declaration; end
 
   # Capabilities specific to the `textDocument/definition` request.
   #
   # @return [DefinitionClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#91
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:91
   def definition; end
 
   # Capabilities specific to the diagnostic pull model.
   #
-  # @return [DiagnosticClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#310
+  # @return [DiagnosticClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:310
   def diagnostic; end
 
   # Capabilities specific to the `textDocument/documentHighlight` request.
   #
   # @return [DocumentHighlightClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#127
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:127
   def document_highlight; end
 
   # Capabilities specific to the `textDocument/documentLink` request.
   #
   # @return [DocumentLinkClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#159
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:159
   def document_link; end
 
   # Capabilities specific to the `textDocument/documentSymbol` request.
   #
   # @return [DocumentSymbolClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#135
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:135
   def document_symbol; end
 
   # Capabilities specific to the `textDocument/foldingRange` request.
   #
-  # @return [FoldingRangeClientCapabilities]
   # @since 3.10.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#212
+  # @return [FoldingRangeClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:212
   def folding_range; end
 
   # Capabilities specific to the `textDocument/formatting` request.
   #
   # @return [DocumentFormattingClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#178
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:178
   def formatting; end
 
   # Capabilities specific to the `textDocument/hover` request.
   #
   # @return [HoverClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:65
   def hover; end
 
   # Capabilities specific to the `textDocument/implementation` request.
   #
-  # @return [ImplementationClientCapabilities]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#111
+  # @return [ImplementationClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:111
   def implementation; end
 
   # Capabilities specific to the `textDocument/inlayHint` request.
   #
-  # @return [InlayHintClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#300
+  # @return [InlayHintClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:300
   def inlay_hint; end
 
   # Capabilities specific to the `textDocument/inlineValue` request.
   #
-  # @return [InlineValueClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#290
+  # @return [InlineValueClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:290
   def inline_value; end
 
   # Capabilities specific to the `textDocument/linkedEditingRange` request.
   #
-  # @return [LinkedEditingRangeClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#260
+  # @return [LinkedEditingRangeClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:260
   def linked_editing_range; end
 
   # Client capabilities specific to the `textDocument/moniker` request.
   #
-  # @return [MonikerClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#270
+  # @return [MonikerClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:270
   def moniker; end
 
   # Capabilities specific to the `textDocument/onTypeFormatting` request.
   #
   # @return [DocumentOnTypeFormattingClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#194
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:194
   def on_type_formatting; end
 
   # Capabilities specific to the `textDocument/publishDiagnostics` notification.
   #
   # @return [PublishDiagnosticsClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#230
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:230
   def publish_diagnostics; end
 
   # Capabilities specific to the `textDocument/rangeFormatting` request.
   #
   # @return [DocumentRangeFormattingClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#186
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:186
   def range_formatting; end
 
   # Capabilities specific to the `textDocument/references` request.
   #
   # @return [ReferenceClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#119
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:119
   def references; end
 
   # Capabilities specific to the `textDocument/rename` request.
   #
   # @return [RenameClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#202
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:202
   def rename; end
 
   # Capabilities specific to the `textDocument/selectionRange` request.
   #
-  # @return [SelectionRangeClientCapabilities]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#222
+  # @return [SelectionRangeClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:222
   def selection_range; end
 
   # Capabilities specific to the various semantic token request.
   #
-  # @return [SemanticTokensClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#250
+  # @return [SemanticTokensClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:250
   def semantic_tokens; end
 
   # Capabilities specific to the `textDocument/signatureHelp` request.
   #
   # @return [SignatureHelpClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:73
   def signature_help; end
 
   # Defines which synchronization capabilities the client supports.
   #
   # @return [TextDocumentSyncClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:49
   def synchronization; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#316
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:316
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#320
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:320
   def to_json(*args); end
 
   # Capabilities specific to the `textDocument/typeDefinition` request.
   #
-  # @return [TypeDefinitionClientCapabilities]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#101
+  # @return [TypeDefinitionClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:101
   def type_definition; end
 
   # Capabilities specific to the various type hierarchy requests.
   #
-  # @return [TypeHierarchyClientCapabilities]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_client_capabilities.rb#280
+  # @return [TypeHierarchyClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_client_capabilities.rb:280
   def type_hierarchy; end
 end
 
 # An event describing a change to a text document. If only a text is provided
 # it is considered to be the full content of the document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:8
 class LanguageServer::Protocol::Interface::TextDocumentContentChangeEvent
-  # @return [TextDocumentContentChangeEvent] a new instance of TextDocumentContentChangeEvent
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:9
   def initialize(text:, range: T.unsafe(nil), range_length: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:49
   def attributes; end
 
   # The range of the document that changed.
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:23
   def range; end
 
   # The optional length of the range that got replaced.
   #
   # @deprecated use range instead.
+  #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:33
   def range_length; end
 
   # The new text for the provided range.
@@ -14106,13 +12363,13 @@ class LanguageServer::Protocol::Interface::TextDocumentContentChangeEvent
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:45
   def text; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:51
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_content_change_event.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_content_change_event.rb:55
   def to_json(*args); end
 end
 
@@ -14121,39 +12378,35 @@ end
 # So the creator of a TextDocumentEdit doesn't need to sort the array of edits or do any
 # kind of ordering. However the edits must be non overlapping.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:10
 class LanguageServer::Protocol::Interface::TextDocumentEdit
-  # @return [TextDocumentEdit] a new instance of TextDocumentEdit
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:11
   def initialize(text_document:, edits:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:39
   def attributes; end
 
   # The edits to be applied.
   #
+  # @since 3.16.0 - support for AnnotatedTextEdit. This is guarded using a
   # client capability.
   #
   # @return [TextEdit | AnnotatedTextEdit[]]
-  # @since 3.16.0 - support for AnnotatedTextEdit. This is guarded using a
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:35
   def edits; end
 
   # The text document to change.
   #
   # @return [OptionalVersionedTextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:24
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:41
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_edit.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_edit.rb:45
   def to_json(*args); end
 end
 
@@ -14169,124 +12422,107 @@ end
 # - `[]` to declare a range of characters to match in a path segment (e.g., `example.[0-9]` to match on `example.0`, `example.1`, …)
 # - `[!...]` to negate a range of characters to match in a path segment (e.g., `example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)
 #
+# @sample A language filter that applies to typescript files on disk: `{ language: 'typescript', scheme: 'file' }`
+# @sample A language filter that applies to all package.json paths: `{ language: 'json', pattern: '**package.json' }`
+#
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#22
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:22
 class LanguageServer::Protocol::Interface::TextDocumentFilter
-  # @return [TextDocumentFilter] a new instance of TextDocumentFilter
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:23
   def initialize(language: T.unsafe(nil), scheme: T.unsafe(nil), pattern: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:57
   def attributes; end
 
   # A language id, like `typescript`.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:37
   def language; end
 
   # A glob pattern, like `*.{ts,js}`.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:53
   def pattern; end
 
   # A Uri {@link Uri.scheme scheme}, like `file` or `untitled`.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:45
   def scheme; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:59
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_filter.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_filter.rb:63
   def to_json(*args); end
 end
 
 # A literal to identify a text document in the client.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:7
 class LanguageServer::Protocol::Interface::TextDocumentIdentifier
-  # @return [TextDocumentIdentifier] a new instance of TextDocumentIdentifier
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:8
   def initialize(uri:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:24
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:26
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:30
   def to_json(*args); end
 
   # The text document's uri.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_identifier.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_identifier.rb:20
   def uri; end
 end
 
 # An item to transfer a text document from the client to the
 # server.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:8
 class LanguageServer::Protocol::Interface::TextDocumentItem
-  # @return [TextDocumentItem] a new instance of TextDocumentItem
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:9
   def initialize(uri:, language_id:, version:, text:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:53
   def attributes; end
 
   # The text document's language identifier.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:32
   def language_id; end
 
   # The content of the opened text document.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:49
   def text; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:55
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:59
   def to_json(*args); end
 
   # The text document's uri.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:24
   def uri; end
 
   # The version number of this document (it will increase after each
@@ -14294,58 +12530,50 @@ class LanguageServer::Protocol::Interface::TextDocumentItem
   #
   # @return [integer]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_item.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_item.rb:41
   def version; end
 end
 
 # A parameter literal used in requests to pass a text document and a position inside that
 # document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:8
 class LanguageServer::Protocol::Interface::TextDocumentPositionParams
-  # @return [TextDocumentPositionParams] a new instance of TextDocumentPositionParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#9
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:9
   def initialize(text_document:, position:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:34
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:30
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:22
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_position_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_position_params.rb:40
   def to_json(*args); end
 end
 
 # General text document registration options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:7
 class LanguageServer::Protocol::Interface::TextDocumentRegistrationOptions
-  # @return [TextDocumentRegistrationOptions] a new instance of TextDocumentRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:8
   def initialize(document_selector:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:25
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -14353,28 +12581,24 @@ class LanguageServer::Protocol::Interface::TextDocumentRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:21
   def document_selector; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:27
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_registration_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_registration_options.rb:31
   def to_json(*args); end
 end
 
 # Save registration options.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:7
 class LanguageServer::Protocol::Interface::TextDocumentSaveRegistrationOptions
-  # @return [TextDocumentSaveRegistrationOptions] a new instance of TextDocumentSaveRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:8
   def initialize(document_selector:, include_text: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:34
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -14382,60 +12606,56 @@ class LanguageServer::Protocol::Interface::TextDocumentSaveRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:22
   def document_selector; end
 
   # The client is supposed to include the content on save.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:30
   def include_text; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_save_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_save_registration_options.rb:40
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::TextDocumentSyncClientCapabilities
-  # @return [TextDocumentSyncClientCapabilities] a new instance of TextDocumentSyncClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:5
   def initialize(dynamic_registration: T.unsafe(nil), will_save: T.unsafe(nil), will_save_wait_until: T.unsafe(nil), did_save: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:50
   def attributes; end
 
   # The client supports did save notifications.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:46
   def did_save; end
 
   # Whether text document synchronization supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:20
   def dynamic_registration; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#52
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:52
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#56
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:56
   def to_json(*args); end
 
   # The client supports sending will save notifications.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:28
   def will_save; end
 
   # The client supports sending a will save request and
@@ -14444,20 +12664,16 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_client_capabilities.rb:38
   def will_save_wait_until; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:4
 class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
-  # @return [TextDocumentSyncOptions] a new instance of TextDocumentSyncOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:5
   def initialize(open_close: T.unsafe(nil), change: T.unsafe(nil), will_save: T.unsafe(nil), will_save_wait_until: T.unsafe(nil), save: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#62
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:62
   def attributes; end
 
   # Change notifications are sent to the server. See TextDocumentSyncKind.None, TextDocumentSyncKind.Full
@@ -14465,7 +12681,7 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
   #
   # @return [TextDocumentSyncKind]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:31
   def change; end
 
   # Open and close notifications are sent to the server. If omitted open close notification should not
@@ -14473,7 +12689,7 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:22
   def open_close; end
 
   # If present save notifications are sent to the server. If omitted the notification should not be
@@ -14481,13 +12697,13 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
   #
   # @return [boolean | SaveOptions]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:58
   def save; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:64
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:68
   def to_json(*args); end
 
   # If present will save notifications are sent to the server. If omitted the notification should not be
@@ -14495,7 +12711,7 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:40
   def will_save; end
 
   # If present will save wait until requests are sent to the server. If omitted the request should not be
@@ -14503,22 +12719,18 @@ class LanguageServer::Protocol::Interface::TextDocumentSyncOptions
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_document_sync_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_document_sync_options.rb:49
   def will_save_wait_until; end
 end
 
 # A text edit applicable to a text document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:7
 class LanguageServer::Protocol::Interface::TextEdit
-  # @return [TextEdit] a new instance of TextEdit
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:8
   def initialize(range:, new_text:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:35
   def attributes; end
 
   # The string to be inserted. For delete operations use an
@@ -14526,7 +12738,7 @@ class LanguageServer::Protocol::Interface::TextEdit
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:31
   def new_text; end
 
   # The range of the text document to be manipulated. To insert
@@ -14534,28 +12746,24 @@ class LanguageServer::Protocol::Interface::TextEdit
   #
   # @return [Range]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:22
   def range; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:37
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/text_edit.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/text_edit.rb:41
   def to_json(*args); end
 end
 
 # Since 3.6.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::TypeDefinitionClientCapabilities
-  # @return [TypeDefinitionClientCapabilities] a new instance of TypeDefinitionClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), link_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:37
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -14564,7 +12772,7 @@ class LanguageServer::Protocol::Interface::TypeDefinitionClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:23
   def dynamic_registration; end
 
   # The client supports additional metadata in the form of definition links.
@@ -14573,50 +12781,42 @@ class LanguageServer::Protocol::Interface::TypeDefinitionClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:33
   def link_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:39
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_client_capabilities.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_client_capabilities.rb:43
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:4
 class LanguageServer::Protocol::Interface::TypeDefinitionOptions
-  # @return [TypeDefinitionOptions] a new instance of TypeDefinitionOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:4
 class LanguageServer::Protocol::Interface::TypeDefinitionParams
-  # @return [TypeDefinitionParams] a new instance of TypeDefinitionParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:5
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:49
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -14624,47 +12824,43 @@ class LanguageServer::Protocol::Interface::TypeDefinitionParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:45
   def partial_result_token; end
 
   # The position inside the text document.
   #
   # @return [Position]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:28
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:20
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:51
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:55
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_params.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_params.rb:36
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:4
 class LanguageServer::Protocol::Interface::TypeDefinitionRegistrationOptions
-  # @return [TypeDefinitionRegistrationOptions] a new instance of TypeDefinitionRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:5
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:38
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
@@ -14672,7 +12868,7 @@ class LanguageServer::Protocol::Interface::TypeDefinitionRegistrationOptions
   #
   # @return [DocumentSelector | nil]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:20
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
@@ -14680,34 +12876,29 @@ class LanguageServer::Protocol::Interface::TypeDefinitionRegistrationOptions
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:34
   def id; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:40
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:44
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_definition_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_definition_registration_options.rb:25
   def work_done_progress; end
 end
 
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::TypeHierarchyClientCapabilities
-  # @return [TypeHierarchyClientCapabilities] a new instance of TypeHierarchyClientCapabilities
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:26
   def attributes; end
 
   # Whether implementation supports dynamic registration. If this is set to `true`
@@ -14715,35 +12906,25 @@ class LanguageServer::Protocol::Interface::TypeHierarchyClientCapabilities
   # return value for the corresponding server capability as well.
   #
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:22
   def dynamic_registration; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:28
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_client_capabilities.rb:32
   def to_json(*args); end
 end
 
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:7
 class LanguageServer::Protocol::Interface::TypeHierarchyItem
-  # @return [TypeHierarchyItem] a new instance of TypeHierarchyItem
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:8
   def initialize(name:, kind:, uri:, range:, selection_range:, tags: T.unsafe(nil), detail: T.unsafe(nil), data: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#93
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:93
   def attributes; end
 
   # A data entry field that is preserved between a type hierarchy prepare and
@@ -14752,42 +12933,37 @@ class LanguageServer::Protocol::Interface::TypeHierarchyItem
   # resolving supertypes and subtypes.
   #
   # @return [LSPAny]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#89
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:89
   def data; end
 
   # More detail for this item, e.g. the signature of a function.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:51
   def detail; end
 
   # The kind of this item.
   #
   # @return [SymbolKind]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:35
   def kind; end
 
   # The name of this item.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:27
   def name; end
 
   # The range enclosing this symbol not including leading/trailing whitespace
   # but everything else, e.g. comments and code.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:68
   def range; end
 
   # The range that should be selected and revealed when this symbol is being
@@ -14795,35 +12971,28 @@ class LanguageServer::Protocol::Interface::TypeHierarchyItem
   # {@link TypeHierarchyItem.range `range`}.
   #
   # @return [Range]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:78
   def selection_range; end
 
   # Tags for this item.
   #
   # @return [SymbolTag[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:43
   def tags; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#95
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:95
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#99
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:99
   def to_json(*args); end
 
   # The resource identifier of this item.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_item.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_item.rb:59
   def uri; end
 end
 
@@ -14831,33 +13000,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:9
 class LanguageServer::Protocol::Interface::TypeHierarchyOptions
-  # @return [TypeHierarchyOptions] a new instance of TypeHierarchyOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:10
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:23
   def attributes; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:29
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_options.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_options.rb:19
   def work_done_progress; end
 end
 
@@ -14865,51 +13024,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:9
 class LanguageServer::Protocol::Interface::TypeHierarchyPrepareParams
-  # @return [TypeHierarchyPrepareParams] a new instance of TypeHierarchyPrepareParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:10
   def initialize(text_document:, position:, work_done_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:44
   def attributes; end
 
   # The position inside the text document.
   #
   # @return [Position]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:32
   def position; end
 
   # The text document.
   #
   # @return [TextDocumentIdentifier]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:24
   def text_document; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:46
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:50
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_prepare_params.rb:40
   def work_done_token; end
 end
 
@@ -14917,51 +13064,39 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:9
 class LanguageServer::Protocol::Interface::TypeHierarchyRegistrationOptions
-  # @return [TypeHierarchyRegistrationOptions] a new instance of TypeHierarchyRegistrationOptions
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:10
   def initialize(document_selector:, work_done_progress: T.unsafe(nil), id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:43
   def attributes; end
 
   # A document selector to identify the scope of the registration. If set to null
   # the document selector provided on the client side will be used.
   #
   # @return [DocumentSelector | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:25
   def document_selector; end
 
   # The id used to register the request. The id can be used to deregister
   # the request again. See also Registration#id.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:39
   def id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:45
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#49
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:49
   def to_json(*args); end
 
   # @return [boolean]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_registration_options.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_registration_options.rb:30
   def work_done_progress; end
 end
 
@@ -14969,50 +13104,38 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:9
 class LanguageServer::Protocol::Interface::TypeHierarchySubtypesParams
-  # @return [TypeHierarchySubtypesParams] a new instance of TypeHierarchySubtypesParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:10
   def initialize(item:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:42
   def attributes; end
 
   # @return [TypeHierarchyItem]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:21
   def item; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:38
   def partial_result_token; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:44
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_subtypes_params.rb:29
   def work_done_token; end
 end
 
@@ -15020,50 +13143,38 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:9
 class LanguageServer::Protocol::Interface::TypeHierarchySupertypesParams
-  # @return [TypeHierarchySupertypesParams] a new instance of TypeHierarchySupertypesParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:10
   def initialize(item:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:42
   def attributes; end
 
   # @return [TypeHierarchyItem]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:21
   def item; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:38
   def partial_result_token; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:44
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#48
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:48
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/type_hierarchy_supertypes_params.rb:29
   def work_done_token; end
 end
 
@@ -15072,17 +13183,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#10
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:10
 class LanguageServer::Protocol::Interface::UnchangedDocumentDiagnosticReport
-  # @return [UnchangedDocumentDiagnosticReport] a new instance of UnchangedDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#11
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:11
   def initialize(kind:, result_id:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:40
   def attributes; end
 
   # A document diagnostic report indicating
@@ -15091,43 +13197,33 @@ class LanguageServer::Protocol::Interface::UnchangedDocumentDiagnosticReport
   # provided.
   #
   # @return ["unchanged"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:27
   def kind; end
 
   # A result id which will be sent on the next
   # diagnostic request for the same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:36
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:42
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unchanged_document_diagnostic_report.rb:46
   def to_json(*args); end
 end
 
 # General parameters to unregister a request or notification.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:7
 class LanguageServer::Protocol::Interface::Unregistration
-  # @return [Unregistration] a new instance of Unregistration
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:8
   def initialize(id:, method:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:34
   def attributes; end
 
   # The id used to unregister the request or notification. Usually an id
@@ -15135,44 +13231,40 @@ class LanguageServer::Protocol::Interface::Unregistration
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#22
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:22
   def id; end
 
   # The method to unregister for.
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:30
   def method; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration.rb:40
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:4
 class LanguageServer::Protocol::Interface::UnregistrationParams
-  # @return [UnregistrationParams] a new instance of UnregistrationParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:5
   def initialize(unregisterations:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:24
   def to_json(*args); end
 
   # @return [Unregistration[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/unregistration_params.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/unregistration_params.rb:14
   def unregisterations; end
 end
 
@@ -15180,148 +13272,127 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:9
 class LanguageServer::Protocol::Interface::VersionedNotebookDocumentIdentifier
-  # @return [VersionedNotebookDocumentIdentifier] a new instance of VersionedNotebookDocumentIdentifier
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:10
   def initialize(version:, uri:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:35
   def attributes; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#37
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:37
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#41
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:41
   def to_json(*args); end
 
   # The notebook document's uri.
   #
   # @return [URI]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:31
   def uri; end
 
   # The version number of this notebook document.
   #
   # @return [integer]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_notebook_document_identifier.rb:23
   def version; end
 end
 
 # A text document identifier to denote a specific version of a text document.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:7
 class LanguageServer::Protocol::Interface::VersionedTextDocumentIdentifier
-  # @return [VersionedTextDocumentIdentifier] a new instance of VersionedTextDocumentIdentifier
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:8
   def initialize(version:, uri:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:33
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:39
   def to_json(*args); end
 
   # The text document's uri.
   #
   # @return [DocumentUri]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:29
   def uri; end
 
   # The version number of this document.
   #
   # @return [integer]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/versioned_text_document_identifier.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/versioned_text_document_identifier.rb:21
   def version; end
 end
 
 # The parameters sent in a will save text document notification.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:7
 class LanguageServer::Protocol::Interface::WillSaveTextDocumentParams
-  # @return [WillSaveTextDocumentParams] a new instance of WillSaveTextDocumentParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:8
   def initialize(text_document:, reason:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:33
   def attributes; end
 
   # The 'TextDocumentSaveReason'.
   #
   # @return [TextDocumentSaveReason]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:29
   def reason; end
 
   # The document that will be saved.
   #
   # @return [TextDocumentIdentifier]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:21
   def text_document; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/will_save_text_document_params.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/will_save_text_document_params.rb:39
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::WindowClientCapabilities
-  # @return [WindowClientCapabilities] a new instance of WindowClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:5
   def initialize(work_done_progress: T.unsafe(nil), show_message: T.unsafe(nil), show_document: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:51
   def attributes; end
 
   # Capabilities specific to the showDocument request.
   #
-  # @return [ShowDocumentClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#47
+  # @return [ShowDocumentClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:47
   def show_document; end
 
   # Capabilities specific to the showMessage request.
   #
-  # @return [ShowMessageRequestClientCapabilities]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#37
+  # @return [ShowMessageRequestClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:37
   def show_message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:53
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:57
   def to_json(*args); end
 
   # It indicates whether the client supports server initiated
@@ -15332,23 +13403,20 @@ class LanguageServer::Protocol::Interface::WindowClientCapabilities
   # `workDoneProgress` property in the request specific server
   # capabilities.
   #
-  # @return [boolean]
   # @since 3.15.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/window_client_capabilities.rb#27
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/window_client_capabilities.rb:27
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressBegin
-  # @return [WorkDoneProgressBegin] a new instance of WorkDoneProgressBegin
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:5
   def initialize(kind:, title:, cancellable: T.unsafe(nil), message: T.unsafe(nil), percentage: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#68
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:68
   def attributes; end
 
   # Controls if a cancel button should show to allow the user to cancel the
@@ -15357,12 +13425,12 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressBegin
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:39
   def cancellable; end
 
   # @return ["begin"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:18
   def kind; end
 
   # Optional, more detailed associated progress message. Contains
@@ -15373,7 +13441,7 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressBegin
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:51
   def message; end
 
   # Optional progress percentage to display (value 100 is considered 100%).
@@ -15385,7 +13453,7 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressBegin
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:64
   def percentage; end
 
   # Mandatory title of the progress operation. Used to briefly inform about
@@ -15395,83 +13463,71 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressBegin
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:29
   def title; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#70
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:70
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_begin.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_begin.rb:74
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressCancelParams
-  # @return [WorkDoneProgressCancelParams] a new instance of WorkDoneProgressCancelParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:5
   def initialize(token:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:27
   def to_json(*args); end
 
   # The token to be used to report progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_cancel_params.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_cancel_params.rb:17
   def token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressCreateParams
-  # @return [WorkDoneProgressCreateParams] a new instance of WorkDoneProgressCreateParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:5
   def initialize(token:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:27
   def to_json(*args); end
 
   # The token to be used to report progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_create_params.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_create_params.rb:17
   def token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressEnd
-  # @return [WorkDoneProgressEnd] a new instance of WorkDoneProgressEnd
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:5
   def initialize(kind:, message: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:28
   def attributes; end
 
   # @return ["end"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#15
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:15
   def kind; end
 
   # Optional, a final message indicating to for example indicate the outcome
@@ -15479,76 +13535,64 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressEnd
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:24
   def message; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:30
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_end.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_end.rb:34
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressOptions
-  # @return [WorkDoneProgressOptions] a new instance of WorkDoneProgressOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:5
   def initialize(work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:18
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#20
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:20
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:24
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_options.rb#14
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_options.rb:14
   def work_done_progress; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressParams
-  # @return [WorkDoneProgressParams] a new instance of WorkDoneProgressParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:5
   def initialize(work_done_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:21
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:23
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:27
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_params.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_params.rb:17
   def work_done_token; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:4
 class LanguageServer::Protocol::Interface::WorkDoneProgressReport
-  # @return [WorkDoneProgressReport] a new instance of WorkDoneProgressReport
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:5
   def initialize(kind:, cancellable: T.unsafe(nil), message: T.unsafe(nil), percentage: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:57
   def attributes; end
 
   # Controls enablement state of a cancel button.
@@ -15558,12 +13602,12 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressReport
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#28
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:28
   def cancellable; end
 
   # @return ["report"]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#17
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:17
   def kind; end
 
   # Optional, more detailed associated progress message. Contains
@@ -15574,7 +13618,7 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressReport
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:40
   def message; end
 
   # Optional progress percentage to display (value 100 is considered 100%).
@@ -15586,23 +13630,21 @@ class LanguageServer::Protocol::Interface::WorkDoneProgressReport
   #
   # @return [uinteger]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:53
   def percentage; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:59
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/work_done_progress_report.rb#63
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/work_done_progress_report.rb:63
   def to_json(*args); end
 end
 
 # Workspace specific client capabilities.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceClientCapabilities
-  # @return [WorkspaceClientCapabilities] a new instance of WorkspaceClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:8
   def initialize(apply_edit: T.unsafe(nil), workspace_edit: T.unsafe(nil), did_change_configuration: T.unsafe(nil), did_change_watched_files: T.unsafe(nil), symbol: T.unsafe(nil), execute_command: T.unsafe(nil), workspace_folders: T.unsafe(nil), configuration: T.unsafe(nil), semantic_tokens: T.unsafe(nil), code_lens: T.unsafe(nil), file_operations: T.unsafe(nil), inline_value: T.unsafe(nil), inlay_hint: T.unsafe(nil), diagnostics: T.unsafe(nil)); end
 
   # The client supports applying batch edits
@@ -15611,59 +13653,60 @@ class LanguageServer::Protocol::Interface::WorkspaceClientCapabilities
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:35
   def apply_edit; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#164
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:164
   def attributes; end
 
   # Capabilities specific to the code lens requests scoped to the
   # workspace.
   #
-  # @return [CodeLensWorkspaceClientCapabilities]
   # @since 3.16.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#117
+  # @return [CodeLensWorkspaceClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:117
   def code_lens; end
 
   # The client supports `workspace/configuration` requests.
   #
-  # @return [boolean]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#95
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:95
   def configuration; end
 
   # Capabilities specific to the diagnostic requests scoped to the
   # workspace.
   #
-  # @return [DiagnosticWorkspaceClientCapabilities]
   # @since 3.17.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#160
+  # @return [DiagnosticWorkspaceClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:160
   def diagnostics; end
 
   # Capabilities specific to the `workspace/didChangeConfiguration` notification.
   #
   # @return [DidChangeConfigurationClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:51
   def did_change_configuration; end
 
   # Capabilities specific to the `workspace/didChangeWatchedFiles` notification.
   #
   # @return [DidChangeWatchedFilesClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#59
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:59
   def did_change_watched_files; end
 
   # Capabilities specific to the `workspace/executeCommand` request.
   #
   # @return [ExecuteCommandClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#75
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:75
   def execute_command; end
 
   # The client has support for file notifications/requests for user operations on files.
@@ -15672,62 +13715,66 @@ class LanguageServer::Protocol::Interface::WorkspaceClientCapabilities
   #
   # @return [FileOperationClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#127
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:127
   def file_operations; end
 
   # Capabilities specific to the inlay hint requests scoped to the
   # workspace.
   #
-  # @return [InlayHintWorkspaceClientCapabilities]
   # @since 3.17.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#149
+  # @return [InlayHintWorkspaceClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:149
   def inlay_hint; end
 
   # Capabilities specific to the inline values requests scoped to the
   # workspace.
   #
-  # @return [InlineValueWorkspaceClientCapabilities]
   # @since 3.17.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#138
+  # @return [InlineValueWorkspaceClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:138
   def inline_value; end
 
   # Capabilities specific to the semantic token requests scoped to the
   # workspace.
   #
-  # @return [SemanticTokensWorkspaceClientCapabilities]
   # @since 3.16.0.
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#106
+  # @return [SemanticTokensWorkspaceClientCapabilities]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:106
   def semantic_tokens; end
 
   # Capabilities specific to the `workspace/symbol` request.
   #
   # @return [WorkspaceSymbolClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:67
   def symbol; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#166
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:166
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#170
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:170
   def to_json(*args); end
 
   # Capabilities specific to `WorkspaceEdit`s.
   #
   # @return [WorkspaceEditClientCapabilities]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:43
   def workspace_edit; end
 
   # The client has support for workspace folders.
   #
-  # @return [boolean]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_client_capabilities.rb#85
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_client_capabilities.rb:85
   def workspace_folders; end
 end
 
@@ -15735,61 +13782,48 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceDiagnosticParams
-  # @return [WorkspaceDiagnosticParams] a new instance of WorkspaceDiagnosticParams
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:10
   def initialize(previous_result_ids:, identifier: T.unsafe(nil), work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#55
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:55
   def attributes; end
 
   # The additional identifier provided during registration.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:25
   def identifier; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
   # the client.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#51
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:51
   def partial_result_token; end
 
   # The currently known diagnostic reports with their
   # previous result ids.
   #
   # @return [PreviousResultId[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:34
   def previous_result_ids; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#57
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:57
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:61
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_params.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_params.rb:42
   def work_done_token; end
 end
 
@@ -15797,33 +13831,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceDiagnosticReport
-  # @return [WorkspaceDiagnosticReport] a new instance of WorkspaceDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:10
   def initialize(items:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:23
   def attributes; end
 
   # @return [WorkspaceDocumentDiagnosticReport[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:19
   def items; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report.rb:29
   def to_json(*args); end
 end
 
@@ -15831,33 +13855,23 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceDiagnosticReportPartialResult
-  # @return [WorkspaceDiagnosticReportPartialResult] a new instance of WorkspaceDiagnosticReportPartialResult
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:10
   def initialize(items:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:23
   def attributes; end
 
   # @return [WorkspaceDocumentDiagnosticReport[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:19
   def items; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:25
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_diagnostic_report_partial_result.rb:29
   def to_json(*args); end
 end
 
@@ -15865,25 +13879,19 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceDocumentDiagnosticReport
-  # @return [WorkspaceDocumentDiagnosticReport] a new instance of WorkspaceDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:10
   def initialize(uri:, version:, kind:, result_id: T.unsafe(nil), items: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#77
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:77
   def attributes; end
 
   # The actual items.
   #
   # @return [Diagnostic[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:73
   def items; end
 
   # A full document diagnostic report.
@@ -15896,9 +13904,8 @@ class LanguageServer::Protocol::Interface::WorkspaceDocumentDiagnosticReport
   # provided.
   #
   # @return ["full" | "unchanged"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:50
   def kind; end
 
   # An optional result id. If provided it will
@@ -15911,36 +13918,29 @@ class LanguageServer::Protocol::Interface::WorkspaceDocumentDiagnosticReport
   # diagnostic request for the same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:65
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:79
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#83
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:83
   def to_json(*args); end
 
   # The URI for which diagnostic information is reported.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:26
   def uri; end
 
   # The version number for which the diagnostics are reported.
   # If the document is not marked as open `null` can be provided.
   #
   # @return [integer | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_document_diagnostic_report.rb:35
   def version; end
 end
 
@@ -15957,16 +13957,12 @@ end
 # cause failure of the operation. How the client recovers from the failure is described by
 # the client capability: `workspace.workspaceEdit.failureHandling`
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#18
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:18
 class LanguageServer::Protocol::Interface::WorkspaceEdit
-  # @return [WorkspaceEdit] a new instance of WorkspaceEdit
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#19
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:19
   def initialize(changes: T.unsafe(nil), document_changes: T.unsafe(nil), change_annotations: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:67
   def attributes; end
 
   # A map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and
@@ -15974,17 +13970,18 @@ class LanguageServer::Protocol::Interface::WorkspaceEdit
   #
   # Whether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.
   #
-  # @return [ChangeAnnotationIdentifier => ChangeAnnotation]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#63
+  # @return [ChangeAnnotationIdentifier => ChangeAnnotation]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:63
   def change_annotations; end
 
   # Holds changes to existing resources.
   #
   # @return [DocumentUri => TextEdit[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:33
   def changes; end
 
   # Depending on the client capability `workspace.workspaceEdit.resourceOperations` document changes
@@ -16000,51 +13997,49 @@ class LanguageServer::Protocol::Interface::WorkspaceEdit
   #
   # @return [TextDocumentEdit | CreateFile | RenameFile | DeleteFile[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:50
   def document_changes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#69
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:69
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit.rb#73
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit.rb:73
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:4
 class LanguageServer::Protocol::Interface::WorkspaceEditClientCapabilities
-  # @return [WorkspaceEditClientCapabilities] a new instance of WorkspaceEditClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:5
   def initialize(document_changes: T.unsafe(nil), resource_operations: T.unsafe(nil), failure_handling: T.unsafe(nil), normalizes_line_endings: T.unsafe(nil), change_annotation_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#72
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:72
   def attributes; end
 
   # Whether the client in general supports change annotations on text edits,
   # create file, rename file and delete file changes.
   #
-  # @return [{ groupsOnLabel?: boolean; }]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#68
+  # @return [{ groupsOnLabel?: boolean; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:68
   def change_annotation_support; end
 
   # The client supports versioned document changes in `WorkspaceEdit`s
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:21
   def document_changes; end
 
   # The failure handling strategy of a client if applying the workspace edit
   # fails.
   #
-  # @return [FailureHandlingKind]
   # @since 3.13.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#43
+  # @return [FailureHandlingKind]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:43
   def failure_handling; end
 
   # Whether the client normalizes line endings to the client specific
@@ -16053,40 +14048,38 @@ class LanguageServer::Protocol::Interface::WorkspaceEditClientCapabilities
   # in a workspace edit to the client-specified new line
   # character.
   #
-  # @return [boolean]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#57
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:57
   def normalizes_line_endings; end
 
   # The resource operations the client supports. Clients should at least
   # support 'create', 'rename' and 'delete' files and folders.
   #
-  # @return [ResourceOperationKind[]]
   # @since 3.13.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#32
+  # @return [ResourceOperationKind[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:32
   def resource_operations; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#74
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:74
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb#78
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_edit_client_capabilities.rb:78
   def to_json(*args); end
 end
 
 # A workspace folder inside a client.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceFolder
-  # @return [WorkspaceFolder] a new instance of WorkspaceFolder
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:8
   def initialize(uri:, name:); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:34
   def attributes; end
 
   # The name of the workspace folder. Used to refer to this
@@ -16094,74 +14087,66 @@ class LanguageServer::Protocol::Interface::WorkspaceFolder
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:30
   def name; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:36
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:40
   def to_json(*args); end
 
   # The associated URI for this workspace folder.
   #
   # @return [URI]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folder.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folder.rb:21
   def uri; end
 end
 
 # The workspace folder change event.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceFoldersChangeEvent
-  # @return [WorkspaceFoldersChangeEvent] a new instance of WorkspaceFoldersChangeEvent
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:8
   def initialize(added:, removed:); end
 
   # The array of added workspace folders
   #
   # @return [WorkspaceFolder[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#21
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:21
   def added; end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:33
   def attributes; end
 
   # The array of the removed workspace folders
   #
   # @return [WorkspaceFolder[]]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:29
   def removed; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_change_event.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_change_event.rb:39
   def to_json(*args); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:4
 class LanguageServer::Protocol::Interface::WorkspaceFoldersInitializeParams
-  # @return [WorkspaceFoldersInitializeParams] a new instance of WorkspaceFoldersInitializeParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:5
   def initialize(workspace_folders: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#27
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:27
   def attributes; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:29
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:33
   def to_json(*args); end
 
   # The workspace folders configured in the client when the server starts.
@@ -16170,23 +14155,20 @@ class LanguageServer::Protocol::Interface::WorkspaceFoldersInitializeParams
   # It can be `null` if the client supports workspace folders but none are
   # configured.
   #
-  # @return [WorkspaceFolder[]]
   # @since 3.6.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_initialize_params.rb#23
+  # @return [WorkspaceFolder[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_initialize_params.rb:23
   def workspace_folders; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:4
 class LanguageServer::Protocol::Interface::WorkspaceFoldersServerCapabilities
-  # @return [WorkspaceFoldersServerCapabilities] a new instance of WorkspaceFoldersServerCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#5
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:5
   def initialize(supported: T.unsafe(nil), change_notifications: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#36
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:36
   def attributes; end
 
   # Whether the server wants to receive workspace folder
@@ -16199,20 +14181,20 @@ class LanguageServer::Protocol::Interface::WorkspaceFoldersServerCapabilities
   #
   # @return [string | boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:32
   def change_notifications; end
 
   # The server has support for workspace folders
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#18
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:18
   def supported; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#38
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:38
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_folders_server_capabilities.rb:42
   def to_json(*args); end
 end
 
@@ -16220,33 +14202,26 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceFullDocumentDiagnosticReport
-  # @return [WorkspaceFullDocumentDiagnosticReport] a new instance of WorkspaceFullDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:10
   def initialize(uri:, version:, kind:, items:, result_id: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#65
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:65
   def attributes; end
 
   # The actual items.
   #
   # @return [Diagnostic[]]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#61
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:61
   def items; end
 
   # A full document diagnostic report.
   #
   # @return ["full"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#43
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:43
   def kind; end
 
   # An optional result id. If provided it will
@@ -16254,36 +14229,29 @@ class LanguageServer::Protocol::Interface::WorkspaceFullDocumentDiagnosticReport
   # same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#53
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:53
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#67
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:67
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#71
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:71
   def to_json(*args); end
 
   # The URI for which diagnostic information is reported.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#26
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:26
   def uri; end
 
   # The version number for which the diagnostics are reported.
   # If the document is not marked as open `null` can be provided.
   #
   # @return [integer | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_full_document_diagnostic_report.rb:35
   def version; end
 end
 
@@ -16293,17 +14261,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#11
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:11
 class LanguageServer::Protocol::Interface::WorkspaceSymbol
-  # @return [WorkspaceSymbol] a new instance of WorkspaceSymbol
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#12
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:12
   def initialize(location:, name:, kind:, data: T.unsafe(nil), tags: T.unsafe(nil), container_name: T.unsafe(nil)); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#83
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:83
   def attributes; end
 
   # The name of the symbol containing this symbol. This information is for
@@ -16312,26 +14275,23 @@ class LanguageServer::Protocol::Interface::WorkspaceSymbol
   # symbols.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#79
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:79
   def container_name; end
 
   # A data entry field that is preserved on a workspace symbol between a
   # workspace symbol request and a workspace symbol resolve request.
   #
   # @return [LSPAny]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#42
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:42
   def data; end
 
   # The kind of this symbol.
   #
   # @return [SymbolKind]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:58
   def kind; end
 
   # The location of the symbol. Whether a server is allowed to
@@ -16341,139 +14301,125 @@ class LanguageServer::Protocol::Interface::WorkspaceSymbol
   # See SymbolInformation#location for more details.
   #
   # @return [Location | { uri: DocumentUri; }]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:33
   def location; end
 
   # The name of this symbol.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:50
   def name; end
 
   # Tags for this symbol.
   #
-  # @return [SymbolTag[]]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#68
+  # @return [SymbolTag[]]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:68
   def tags; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#85
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:85
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol.rb#89
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol.rb:89
   def to_json(*args); end
 end
 
 # Client capabilities for a {@link WorkspaceSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceSymbolClientCapabilities
-  # @return [WorkspaceSymbolClientCapabilities] a new instance of WorkspaceSymbolClientCapabilities
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:8
   def initialize(dynamic_registration: T.unsafe(nil), symbol_kind: T.unsafe(nil), tag_support: T.unsafe(nil), resolve_support: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:58
   def attributes; end
 
   # Symbol request supports dynamic registration.
   #
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:23
   def dynamic_registration; end
 
   # The client support partial workspace symbols. The client will send the
   # request `workspaceSymbol/resolve` to the server to resolve additional
   # properties.
   #
-  # @return [{ properties: string[]; }]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#54
+  # @return [{ properties: string[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:54
   def resolve_support; end
 
   # Specific capabilities for the `SymbolKind` in the `workspace/symbol` request.
   #
   # @return [{ valueSet?: SymbolKind[]; }]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:31
   def symbol_kind; end
 
   # The client supports tags on `SymbolInformation`.
   # Clients supporting tags have to handle unknown tags gracefully.
   #
-  # @return [{ valueSet: SymbolTag[]; }]
   # @since 3.16.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#42
+  # @return [{ valueSet: SymbolTag[]; }]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:42
   def tag_support; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:60
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_client_capabilities.rb:64
   def to_json(*args); end
 end
 
 # Server capabilities for a {@link WorkspaceSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceSymbolOptions
-  # @return [WorkspaceSymbolOptions] a new instance of WorkspaceSymbolOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:8
   def initialize(resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:33
   def attributes; end
 
   # The server provides support to resolve additional
   # information for a workspace symbol.
   #
-  # @return [boolean]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#24
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:24
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:39
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_options.rb:29
   def work_done_progress; end
 end
 
 # The parameters of a {@link WorkspaceSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceSymbolParams
-  # @return [WorkspaceSymbolParams] a new instance of WorkspaceSymbolParams
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:8
   def initialize(query:, work_done_token: T.unsafe(nil), partial_result_token: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#44
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:44
   def attributes; end
 
   # An optional token that a server can use to report partial results (e.g. streaming) to
@@ -16481,7 +14427,7 @@ class LanguageServer::Protocol::Interface::WorkspaceSymbolParams
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#40
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:40
   def partial_result_token; end
 
   # A query string to filter symbols by. Clients may send an empty
@@ -16489,55 +14435,52 @@ class LanguageServer::Protocol::Interface::WorkspaceSymbolParams
   #
   # @return [string]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#23
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:23
   def query; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#46
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:46
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#50
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:50
   def to_json(*args); end
 
   # An optional token that a server can use to report work done progress.
   #
   # @return [ProgressToken]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_params.rb#31
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_params.rb:31
   def work_done_token; end
 end
 
 # Registration options for a {@link WorkspaceSymbolRequest}.
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:7
 class LanguageServer::Protocol::Interface::WorkspaceSymbolRegistrationOptions
-  # @return [WorkspaceSymbolRegistrationOptions] a new instance of WorkspaceSymbolRegistrationOptions
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:8
   def initialize(resolve_provider: T.unsafe(nil), work_done_progress: T.unsafe(nil)); end
 
-  # Returns the value of attribute attributes.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#33
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:33
   def attributes; end
 
   # The server provides support to resolve additional
   # information for a workspace symbol.
   #
-  # @return [boolean]
   # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#24
+  # @return [boolean]
+  #
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:24
   def resolve_provider; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#35
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:35
   def to_hash; end
 
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#39
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:39
   def to_json(*args); end
 
   # @return [boolean]
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_symbol_registration_options.rb#29
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_symbol_registration_options.rb:29
   def work_done_progress; end
 end
 
@@ -16545,17 +14488,12 @@ end
 #
 # @since 3.17.0
 #
-# source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:9
 class LanguageServer::Protocol::Interface::WorkspaceUnchangedDocumentDiagnosticReport
-  # @return [WorkspaceUnchangedDocumentDiagnosticReport] a new instance of WorkspaceUnchangedDocumentDiagnosticReport
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:10
   def initialize(uri:, version:, kind:, result_id:); end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#58
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:58
   def attributes; end
 
   # A document diagnostic report indicating
@@ -16564,112 +14502,92 @@ class LanguageServer::Protocol::Interface::WorkspaceUnchangedDocumentDiagnosticR
   # provided.
   #
   # @return ["unchanged"]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#45
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:45
   def kind; end
 
   # A result id which will be sent on the next
   # diagnostic request for the same document.
   #
   # @return [string]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#54
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:54
   def result_id; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#60
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:60
   def to_hash; end
 
-  # @since 3.17.0
-  #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#64
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:64
   def to_json(*args); end
 
   # The URI for which diagnostic information is reported.
   #
   # @return [DocumentUri]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#25
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:25
   def uri; end
 
   # The version number for which the diagnostics are reported.
   # If the document is not marked as open `null` can be provided.
   #
   # @return [integer | nil]
-  # @since 3.17.0
   #
-  # source://language_server-protocol//lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb#34
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/interface/workspace_unchanged_document_diagnostic_report.rb:34
   def version; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#7
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:7
 module LanguageServer::Protocol::Transport; end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#8
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:8
 module LanguageServer::Protocol::Transport::Io; end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#9
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:9
 class LanguageServer::Protocol::Transport::Io::Reader
-  # @return [Reader] a new instance of Reader
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#10
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:10
   def initialize(io); end
 
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#24
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:24
   def close; end
 
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#15
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:15
   def read(&block); end
 
   private
 
-  # Returns the value of attribute io.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/reader.rb#30
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/reader.rb:30
   def io; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/io/writer.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/writer.rb:5
 class LanguageServer::Protocol::Transport::Io::Writer
-  # @return [Writer] a new instance of Writer
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/writer.rb#8
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/writer.rb:8
   def initialize(io); end
 
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/writer.rb#32
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/writer.rb:32
   def close; end
 
-  # Returns the value of attribute io.
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/writer.rb#6
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/writer.rb:6
   def io; end
 
-  # source://language_server-protocol//lib/language_server/protocol/transport/io/writer.rb#13
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/io/writer.rb:13
   def write(response); end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/stdio/reader.rb#4
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/stdio/reader.rb:4
 module LanguageServer::Protocol::Transport::Stdio; end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/stdio/reader.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/stdio/reader.rb:5
 class LanguageServer::Protocol::Transport::Stdio::Reader < ::LanguageServer::Protocol::Transport::Io::Reader
-  # @return [Reader] a new instance of Reader
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/stdio/reader.rb#6
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/stdio/reader.rb:6
   def initialize; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/transport/stdio/writer.rb#5
+# pkg:gem/language_server-protocol#lib/language_server/protocol/transport/stdio/writer.rb:5
 class LanguageServer::Protocol::Transport::Stdio::Writer < ::LanguageServer::Protocol::Transport::Io::Writer
-  # @return [Writer] a new instance of Writer
-  #
-  # source://language_server-protocol//lib/language_server/protocol/transport/stdio/writer.rb#6
+  # pkg:gem/language_server-protocol#lib/language_server/protocol/transport/stdio/writer.rb:6
   def initialize; end
 end
 
-# source://language_server-protocol//lib/language_server/protocol/version.rb#3
+# pkg:gem/language_server-protocol#lib/language_server/protocol/version.rb:3
 LanguageServer::Protocol::VERSION = T.let(T.unsafe(nil), String)
