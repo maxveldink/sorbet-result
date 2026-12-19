@@ -27,7 +27,7 @@ class TestGenerics
   def test_case
     result = do_something(true)
 
-    case do_something(true)
+    case result
     when Typed::Success
       T.assert_type!(result.payload, Integer)
     when Typed::Failure

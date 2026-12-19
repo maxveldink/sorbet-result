@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING** Require Ruby `>= 4.0` and `sorbet-runtime` `~> 0.6` in `sorbet-result.gemspec`, and target Ruby `4.0` in `.standard.yml`.
 - Upgrade development Ruby to `4.0.10`, Bundler to `4.1.2`, `sorbet` to `0.6.13766`, and `tapioca` to `0.20.0` (with `rubydex` `0.4.4`, `parallel` `2.3.0`, and `rexml` `3.4.8`, removing `yard` and `yard-sorbet`), regenerate gem RBIs and Sorbet 0.6 compiler snapshots, and ignore build-specific Sorbet RBI links in `test/test_type_checker.sh`.
+- Upgrade development `sorbet`, `sorbet-runtime`, `sorbet-static`, and `sorbet-static-and-runtime` to `0.6.13796`, `debug` to `1.12.0`, and `json` to `3.3.1`.
 - Type `Typed::Success#==` and `Typed::Failure#==` parameters as `T.anything` with `case` narrowing for Sorbet 0.6 compatibility.
 - Update CI to run the `Ruby 4.0.10 Tooling` gate and test the packaged gem on Ruby `4.0` against both latest `sorbet-runtime` and the `0.6.12449` lower bound.
 
