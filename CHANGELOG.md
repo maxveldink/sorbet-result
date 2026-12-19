@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-19
+
 ### Added
 
 - Add `Typed::Result#map` and `Typed::Result#map_err` to transform the payload of a `Typed::Success` or the error of a `Typed::Failure` with a block that returns a plain value. Sorbet tracks the new payload or error type, so `map_err` can turn the mixed errors of an `and_then` chain into one error type (#81).
@@ -14,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **BREAKING** `Success` and `Failure` are covariant; widening their type arguments is supported, and narrowing an unknown object to either variant yields `T.anything` rather than `T.untyped`.
 - **BREAKING** `NoPayloadOnFailureError#failure` now holds `Failure[T.anything]`; callers must narrow its error before using it.
-- `Success#and_then` always rejects a non-Result block value with a `TypeError` recommending `#map`, even when signature checks are disabled.
+- **BREAKING** `Success#and_then` always rejects a non-Result block value with a `TypeError` recommending `#map`, even when signature checks are disabled. Code that returned plain values from `and_then` blocks now raises; use `#map` for them.
 - The README demonstrates Sorbet narrowing with `is_a?`, exhaustive `case` handling, and a `T::Enum` error recipe.
 - Public library APIs have documentation comments for editor hovers and generated RBIs.
 - Minitest assertions have Sorbet signatures, and their comparison helper no longer leaks into test classes.

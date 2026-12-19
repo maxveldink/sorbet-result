@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    sorbet-result (1.5.0)
+    sorbet-result (2.0.0)
       sorbet-runtime (~> 0.6)
 
 GEM
@@ -197,7 +197,7 @@ CHECKSUMS
   rubydex (0.4.4-x86_64-darwin) sha256=596c0820bc12c475321550dbb3320d8fe7f08f2f068565884ba3a02ca39acb50
   rubydex (0.4.4-x86_64-linux) sha256=6c9144ac21ec4455850bc3b087f0bdce350af9358429675610c9d61fb8bfccfd
   sorbet (0.6.13796) sha256=70927b6f1a43db95cc18fefb5adfc6c4597b215a70b048c2a42849a4e2fe719b
-  sorbet-result (1.5.0)
+  sorbet-result (2.0.0)
   sorbet-runtime (0.6.13796) sha256=47dce23b12e12c10b3ee907c85f5d88c9e1bd4652155f9d2f8e02b5b92e4eda9
   sorbet-static (0.6.13796-aarch64-linux) sha256=65b479afd492b04e75dcfe4c0548f78c7198cd97c60d4bcca90618821d3c9134
   sorbet-static (0.6.13796-universal-darwin) sha256=18926f15ae8ad36f855059e0d1d99b9cdf59f6a4c2346a7c951423d1ec8c27d7
