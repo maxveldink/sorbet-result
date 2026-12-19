@@ -216,7 +216,8 @@ We ship with a few Minitest assertions that can be used to easily verify Results
 # test_helper.rb
 
 require "minitest/result_assertions"
-# You also need add this to `sorbet/tapioca/require.rb` and rebuild the Minitest gem RBIs
+# Add the same require to `sorbet/tapioca/require.rb`, then regenerate the
+# sorbet-result RBI with `bin/tapioca gem sorbet-result` (or regenerate all gem RBIs).
 
 # *_test.rb
 
