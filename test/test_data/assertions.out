@@ -1,0 +1,14 @@
+test/test_data/assertions.rb:15: Method `assert_payload_equal` does not exist on `AssertionConsumer` https://srb.help/7003
+    15 |    assert_payload_equal(1, 1, nil)
+            ^^^^^^^^^^^^^^^^^^^^
+  Got `AssertionConsumer` originating from:
+    test/test_data/assertions.rb:11:
+    11 |  def check_result
+          ^
+  Did you mean `assert_payload`? Use `-a` to autocorrect
+    test/test_data/assertions.rb:15: Replace with `assert_payload`
+    15 |    assert_payload_equal(1, 1, nil)
+            ^^^^^^^^^^^^^^^^^^^^
+    ./lib/minitest/result_assertions.rb:25: Defined here
+    25 |    def assert_payload(exp, result, msg = nil)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

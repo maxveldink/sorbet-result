@@ -12,9 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **BREAKING** `Success` and `Failure` are covariant; widening their type arguments is supported, and narrowing an unknown object to either variant yields `T.anything` rather than `T.untyped`.
+- **BREAKING** `NoPayloadOnFailureError#failure` now holds `Failure[T.anything]`; callers must narrow its error before using it.
+- `Success#and_then` always rejects a non-Result block value with a `TypeError` recommending `#map`, even when signature checks are disabled.
+- The README demonstrates Sorbet narrowing with `is_a?`, exhaustive `case` handling, and a `T::Enum` error recipe.
+- Public library APIs have documentation comments for editor hovers and generated RBIs.
+- Minitest assertions have Sorbet signatures, and their comparison helper no longer leaks into test classes.
 - **BREAKING** `Typed::Success` and `Typed::Failure` now define `eql?` and `hash`, so equal results work with `uniq`, `Hash` keys and `Set`. `==` is unchanged, while `eql?` follows Ruby's key equality, so `Success.new(1)` and `Success.new(1.0)` are `==` but remain separate keys. A `Success` and a `Failure` holding the same value are never equal or `eql?`. Code that relied on results being distinct `Hash` keys or `Set` members when equal must now expect them to collapse.
 - **BREAKING** `Typed::Success` and `Typed::Failure` instances are now frozen when created and raise `FrozenError` if modified, for example by `instance_variable_set`. Freezing is shallow: mutating a payload or error that is an array, string or hash after using a result as a `Hash` key or `Set` member can still break that lookup.
-- **BREAKING** Every signature in `lib/` is now `.checked(:tests)`, so Sorbet verifies them at runtime only after `T::Configuration.enable_checking_for_sigs_marked_checked_tests` is called, and production code no longer raises `TypeError` from signatures. Call it at boot, before any signature runs: Sorbet rejects enabling it later. A three-step `and_then` chain measured about 3x faster under YJIT.
+- **BREAKING** Every signature in `lib/` is now `.checked(:tests)`, so Sorbet verifies them at runtime only after `T::Configuration.enable_checking_for_sigs_marked_checked_tests` is called, and signature checks do not raise `TypeError` unless enabled. The separate `and_then` Result guard remains active. Call it at boot, before any signature runs: Sorbet rejects enabling it later. A three-step `and_then` chain measured about 3x faster under YJIT.
 - Package only `lib/**/*.rb`, `README.md`, `CHANGELOG.md` and `LICENSE.txt` in the gem (about 12 KB instead of 1 MB), drop `bindir` and `executables`, and name `Typed::Result` in the gemspec summary. CI now also forbids `sorbet/`, `Gemfile*`, `mise.toml` and `GEMINI.md` in the package.
 - `assert_payload`, `assert_error`, `refute_payload` and `refute_error` first assert the variant, so a wrong variant fails the test instead of raising `NoPayloadOnFailureError` or `NoErrorOnSuccessError`. Every Minitest assertion now accepts an optional `msg`.
 - Add `Typed::NoPayloadOnFailureError#failure`, and chain the original exception as its `cause` when a `Typed::Failure` holds an `Exception`. Correct the doc comment of `Typed::NoErrorOnSuccessError`.

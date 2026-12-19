@@ -1,0 +1,15 @@
+test/test_data/variance.rb:20: Revealed type: `T.anything` https://srb.help/7014
+    20 |      T.reveal_type(value.payload)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Got `T.anything` originating from:
+    test/test_data/variance.rb:20:
+    20 |      T.reveal_type(value.payload)
+                            ^^^^^^^^^^^^^
+
+test/test_data/variance.rb:26: Revealed type: `T.anything` https://srb.help/7014
+    26 |    T.reveal_type(exception.failure.error)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Got `T.anything` originating from:
+    test/test_data/variance.rb:26:
+    26 |    T.reveal_type(exception.failure.error)
+                          ^^^^^^^^^^^^^^^^^^^^^^^

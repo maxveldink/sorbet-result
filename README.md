@@ -84,13 +84,48 @@ result.payload # => raises error on failure, payload type on success
 result.error # => raises error on success, error type on failure
 result.payload_or("fallback") # => returns payload on success, given value on failure
 
-# You can combine all the above to write flow-sensitive type-checked code
-if result.success?
+# `success?` reports the variant but does not narrow it for Sorbet.
+if result.is_a?(Typed::Success)
   T.assert_type!(result.payload, Float)
 else
   T.assert_type!(result.error, String)
 end
 ```
+
+For exhaustive handling, use `case` and `T.absurd`:
+
+```ruby
+case result
+when Typed::Success
+  puts result.payload
+when Typed::Failure
+  warn result.error
+else
+  T.absurd(result)
+end
+```
+
+A `T::Enum` can make a known set of errors exhaustive too:
+
+```ruby
+class ApiError < T::Enum
+  enums do
+    Unauthorized = new
+    Timeout = new
+  end
+end
+
+sig { params(error: ApiError).returns(String) }
+def describe_error(error)
+  case error
+  when ApiError::Unauthorized then "Sign in again"
+  when ApiError::Timeout then "Try again"
+  else T.absurd(error)
+  end
+end
+```
+
+Sorbet reports an error if an enum value is omitted from this case.
 
 ### Chaining
 
@@ -107,12 +142,13 @@ res = retrieve_user(user_id)
 
 # The actual type of `res` is Typed::Result[T::Boolean, T.any(RetrieveUserError, SendNotificationError)]
 # because only the last operation can return a success, but any operation can return a failure.
-if res.success?
-  # Notification sent successfully, we can do something with res.payload coming from send_notification.
+case res
+when Typed::Success
   res.payload # => T::Boolean
-else
-  # Something went wrong, res.error could be either from retrieve_user or send_notification
+when Typed::Failure
   res.error # => T.any(RetrieveUserError, SendNotificationError)
+else
+  T.absurd(res)
 end
 ```
 
@@ -157,7 +193,7 @@ res = retrieve_user(user_id)
 
 ### Runtime type checks
 
-Every method signature in this gem is marked `.checked(:tests)`, so Sorbet only verifies them at runtime when you opt in. In production they cost nothing. To check them in your own test suite, add this to your test helper, before any of these signatures run:
+Every method signature in this gem is marked `.checked(:tests)`, so Sorbet only verifies those signatures at runtime when you opt in. Independently of that setting, `Success#and_then` checks that its block returns a `Result` and raises `TypeError` otherwise; use `#map` for a plain value. To check signatures in your own test suite, add this to your test helper, before any of these signatures run:
 
 ```ruby
 T::Configuration.enable_checking_for_sigs_marked_checked_tests
