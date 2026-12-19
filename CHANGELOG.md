@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **BREAKING** `Typed::Success` and `Typed::Failure` now define `eql?` and `hash`, so equal results work with `uniq`, `Hash` keys and `Set`. `==` is unchanged, while `eql?` follows Ruby's key equality, so `Success.new(1)` and `Success.new(1.0)` are `==` but remain separate keys. A `Success` and a `Failure` holding the same value are never equal or `eql?`. Code that relied on results being distinct `Hash` keys or `Set` members when equal must now expect them to collapse.
+- **BREAKING** `Typed::Success` and `Typed::Failure` instances are now frozen when created and raise `FrozenError` if modified, for example by `instance_variable_set`. Freezing is shallow: mutating a payload or error that is an array, string or hash after using a result as a `Hash` key or `Set` member can still break that lookup.
+- **BREAKING** Every signature in `lib/` is now `.checked(:tests)`, so Sorbet verifies them at runtime only after `T::Configuration.enable_checking_for_sigs_marked_checked_tests` is called, and production code no longer raises `TypeError` from signatures. Call it at boot, before any signature runs: Sorbet rejects enabling it later. A three-step `and_then` chain measured about 3x faster under YJIT.
+- Package only `lib/**/*.rb`, `README.md`, `CHANGELOG.md` and `LICENSE.txt` in the gem (about 12 KB instead of 1 MB), drop `bindir` and `executables`, and name `Typed::Result` in the gemspec summary. CI now also forbids `sorbet/`, `Gemfile*`, `mise.toml` and `GEMINI.md` in the package.
+- `assert_payload`, `assert_error`, `refute_payload` and `refute_error` first assert the variant, so a wrong variant fails the test instead of raising `NoPayloadOnFailureError` or `NoErrorOnSuccessError`. Every Minitest assertion now accepts an optional `msg`.
+- Add `Typed::NoPayloadOnFailureError#failure`, and chain the original exception as its `cause` when a `Typed::Failure` holds an `Exception`. Correct the doc comment of `Typed::NoErrorOnSuccessError`.
+- Shorten the return type of the abstract `Typed::Result#and_then` to `Result[T.type_parameter(:U), T.any(T.type_parameter(:T), Error)]`; there is no runtime change.
+- Fix README typos and `blob/master` links.
+- Normalize `./lib/typed/*.rb` line numbers in `test/test_type_checker.sh` snapshots.
 - **BREAKING** Require Ruby `>= 4.0` and `sorbet-runtime` `~> 0.6` in `sorbet-result.gemspec`, and target Ruby `4.0` in `.standard.yml`.
 - Upgrade development Ruby to `4.0.10`, Bundler to `4.1.2`, `sorbet` to `0.6.13766`, and `tapioca` to `0.20.0` (with `rubydex` `0.4.4`, `parallel` `2.3.0`, and `rexml` `3.4.8`, removing `yard` and `yard-sorbet`), regenerate gem RBIs and Sorbet 0.6 compiler snapshots, and ignore build-specific Sorbet RBI links in `test/test_type_checker.sh`.
 - Upgrade development `sorbet`, `sorbet-runtime`, `sorbet-static`, and `sorbet-static-and-runtime` to `0.6.13796`, `debug` to `1.12.0`, and `json` to `3.3.1`.

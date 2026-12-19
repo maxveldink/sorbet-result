@@ -21,6 +21,28 @@ normalize() {
       print
       next
     }
+    /^[[:space:]]*\.\/lib\/typed\/[a-z_]+\.rb:[0-9]+:/ {
+      sub(/\.rb:[0-9]+:/, ".rb:<line>:")
+      in_lib = 2
+      print
+      next
+    }
+    in_lib == 2 {
+      match($0, /^[[:space:]]*[0-9]+ \|/)
+      prefix_length = RLENGTH
+      sub(/^[[:space:]]*[0-9]+ \|/, "    <line> |")
+      in_lib = 1
+      print
+      next
+    }
+    in_lib == 1 {
+      match($0, /^[[:space:]]*\^/)
+      column = RLENGTH - 1 - prefix_length
+      sub(/^[[:space:]]*\^/, sprintf("%*s^", 12 + column, ""))
+      in_lib = 0
+      print
+      next
+    }
     { print }
   '
 }

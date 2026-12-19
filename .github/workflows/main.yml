@@ -116,7 +116,10 @@ jobs:
           ].each do |path|
             abort "Missing packaged file: #{path}" unless contents.include?(path)
           end
-          forbidden = contents.grep(%r{\A(?:bin|test|spec|features|\.git|\.github)/|\Asorbet-result\.gemspec\z})
+          allowed_docs = %w[README.md CHANGELOG.md LICENSE.txt]
+          missing_docs = allowed_docs - contents
+          abort "Missing packaged docs: #{missing_docs.inspect}" unless missing_docs.empty?
+          forbidden = contents.reject { |f| allowed_docs.include?(f) || File.fnmatch?("lib/**/*.rb", f, File::FNM_PATHNAME) }
           abort "Forbidden files in package: #{forbidden.inspect}" unless forbidden.empty?
           puts "Verified #{spec.full_name} metadata and #{contents.size} packaged files"
         RUBY
