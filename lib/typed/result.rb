@@ -159,10 +159,11 @@ module Typed
     end
     def and_then(&block)
       result = block.call(payload)
-      return result if T.unsafe(result).is_a?(Result)
+      return result if Result === T.unsafe(result)
 
+      result_class = Kernel.instance_method(:class).bind_call(result)
       raise TypeError, "Typed::Success#and_then expects its block to return a Typed::Result, " \
-        "got #{T.unsafe(result).class}. Use #map to wrap a plain value in a Typed::Success."
+        "got #{result_class}. Use #map to wrap a plain value in a Typed::Success."
     end
 
     # Wraps the block’s transformed payload in a new success.

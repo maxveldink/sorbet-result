@@ -12,14 +12,21 @@ class AndThenGuardTest < Minitest::Test
       script = <<~RUBY
         require "sorbet-result"
         T::Configuration.enable_checking_for_sigs_marked_checked_tests if ARGV.fetch(0) == "enabled"
+        class PretendResult
+          def is_a?(_type) = true
+          def class = String
+        end
         success = Typed::Success.new(1)
-        expected = Typed::Failure.new("failure")
-        abort "valid result changed" unless success.and_then { expected }.equal?(expected)
-        begin
-          success.and_then { 5 }
-          abort "non-Result escaped"
-        rescue TypeError => error
-          abort error.message unless error.message.include?("Integer") && error.message.include?("#map")
+        [Typed::Success.new(2), Typed::Failure.new("failure")].each do |expected|
+          abort "valid result changed" unless success.and_then { expected }.equal?(expected)
+        end
+        [[5, "Integer"], [PretendResult.new, "PretendResult"], [BasicObject.new, "BasicObject"]].each do |value, class_name|
+          begin
+            success.and_then { value }
+            abort "non-Result escaped"
+          rescue TypeError => error
+            abort error.message unless error.message.include?(class_name) && error.message.include?("#map")
+          end
         end
         puts "guard works"
       RUBY

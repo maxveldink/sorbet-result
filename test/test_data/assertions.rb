@@ -11,7 +11,12 @@ class AssertionConsumer
   def check_result
     result = Typed::Success.new(1)
     T.assert_type!(assert_success(result), T::Boolean)
+    T.assert_type!(assert_failure(result), T::Boolean)
     T.assert_type!(assert_payload(1, result), T::Boolean)
-    assert_payload_equal(1, 1, nil)
+    T.assert_type!(assert_error(1, result), T::Boolean)
+    T.assert_type!(refute_success(result), T::Boolean)
+    T.assert_type!(refute_failure(result), T::Boolean)
+    T.assert_type!(refute_payload(1, result), T::Boolean)
+    T.assert_type!(refute_error(1, result), T::Boolean)
   end
 end
