@@ -165,7 +165,12 @@ T::Configuration.enable_checking_for_sigs_marked_checked_tests
 
 Sorbet rejects this setting process-wide once a `.checked(:tests)` signature has already been called, so set it at boot.
 
-`Typed::Success` and `Typed::Failure` are frozen, but only the result itself: if the payload or error is a mutable array, string or hash, changing it after using the result as a `Hash` key or `Set` member can break that lookup.
+
+### Equality, hashing and freezing
+
+Since 2.0, `Typed::Success` and `Typed::Failure` can be used as `Hash` keys, in a `Set` and with `uniq`. Two results of the same variant are `==` when their payloads (or errors) are `==`, and `eql?` when they are `eql?`, following Ruby's own key equality. So `Typed::Success.new(1) == Typed::Success.new(1.0)`, but the two are separate keys, just as `1` and `1.0` are. A `Success` and a `Failure` holding the same value are never equal.
+
+Results are frozen when created, so setting an instance variable raises `FrozenError`. Freezing is shallow: if the payload or error is a mutable array, string or hash, changing it after using the result as a `Hash` key or `Set` member can break that lookup.
 
 ### Testing
 
