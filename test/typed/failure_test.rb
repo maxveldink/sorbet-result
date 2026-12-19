@@ -73,17 +73,24 @@ class FailureTest < Minitest::Test
   def test_eql_matches_equal_results
     assert_operator(@failure, :eql?, Typed::Failure.new("Something bad"))
     refute_operator(@failure, :eql?, Typed::Failure.new("Other"))
+    refute_operator(@failure, :eql?, Typed::Success.new("Something bad"))
+    refute_operator(Typed::Failure.new(1), :eql?, Typed::Failure.new(1.0))
   end
 
   def test_equal_results_share_a_hash
     assert_equal(@failure.hash, Typed::Failure.new("Something bad").hash)
-    refute_equal(Typed::Failure.new(1).hash, Typed::Success.new(1).hash)
   end
 
   def test_uniq_collapses_equal_results
     results = [Typed::Failure.new("x"), Typed::Failure.new("x"), Typed::Failure.new("y")]
 
     assert_equal([Typed::Failure.new("x"), Typed::Failure.new("y")], results.uniq)
+  end
+
+  def test_integer_and_float_errors_stay_distinct_entries
+    assert_equal(Typed::Failure.new(1), Typed::Failure.new(1.0))
+    assert_equal(2, [Typed::Failure.new(1), Typed::Failure.new(1.0)].uniq.size)
+    assert_nil({Typed::Failure.new(1) => :found}[Typed::Failure.new(1.0)])
   end
 
   def test_works_as_hash_key

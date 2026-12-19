@@ -194,7 +194,13 @@ module Typed
       end
     end
 
-    alias_method :eql?, :==
+    sig { params(other: T.anything).returns(T::Boolean).checked(:tests) }
+    def eql?(other)
+      case other
+      when Success then other.payload.eql?(payload)
+      else false
+      end
+    end
 
     sig { returns(Integer).checked(:tests) }
     def hash
@@ -337,7 +343,13 @@ module Typed
       end
     end
 
-    alias_method :eql?, :==
+    sig { params(other: T.anything).returns(T::Boolean).checked(:tests) }
+    def eql?(other)
+      case other
+      when Failure then other.error.eql?(error)
+      else false
+      end
+    end
 
     sig { returns(Integer).checked(:tests) }
     def hash

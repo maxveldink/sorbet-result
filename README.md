@@ -157,11 +157,15 @@ res = retrieve_user(user_id)
 
 ### Runtime type checks
 
-Every method signature in this gem is marked `.checked(:tests)`, so Sorbet only verifies them at runtime when you opt in. In production they cost nothing. To check them in your own test suite, add this to your test helper:
+Every method signature in this gem is marked `.checked(:tests)`, so Sorbet only verifies them at runtime when you opt in. In production they cost nothing. To check them in your own test suite, add this to your test helper, before any of these signatures run:
 
 ```ruby
 T::Configuration.enable_checking_for_sigs_marked_checked_tests
 ```
+
+Sorbet rejects this setting process-wide once a `.checked(:tests)` signature has already been called, so set it at boot.
+
+`Typed::Success` and `Typed::Failure` are frozen, but only the result itself: if the payload or error is a mutable array, string or hash, changing it after using the result as a `Hash` key or `Set` member can break that lookup.
 
 ### Testing
 

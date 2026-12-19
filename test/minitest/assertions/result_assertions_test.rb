@@ -73,4 +73,19 @@ class ResultAssertionsTest < Minitest::Test
       assert_includes(error.message, message)
     end
   end
+
+  def test_nil_payload_and_error_assertions
+    assert_payload(nil, Typed::Success.blank)
+    assert_error(nil, Typed::Failure.blank)
+    refute_payload(nil, @success)
+    refute_error(nil, @failure)
+  end
+
+  def test_nil_expectation_mismatch_uses_the_custom_message
+    payload_error = assert_raises(Minitest::Assertion) { assert_payload(nil, @success, "custom") }
+    error_error = assert_raises(Minitest::Assertion) { assert_error(nil, @failure, "custom") }
+
+    assert_includes(payload_error.message, "custom")
+    assert_includes(error_error.message, "custom")
+  end
 end

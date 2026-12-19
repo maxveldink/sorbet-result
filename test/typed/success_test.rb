@@ -70,17 +70,29 @@ class SuccessTest < Minitest::Test
   def test_eql_matches_equal_results
     assert_operator(@success, :eql?, Typed::Success.new("Testing"))
     refute_operator(@success, :eql?, Typed::Success.new("Other"))
+    refute_operator(@success, :eql?, Typed::Failure.new("Testing"))
+    refute_operator(Typed::Success.new(1), :eql?, Typed::Success.new(1.0))
   end
 
   def test_equal_results_share_a_hash
     assert_equal(@success.hash, Typed::Success.new("Testing").hash)
-    refute_equal(Typed::Success.new(1).hash, Typed::Failure.new(1).hash)
   end
 
   def test_uniq_collapses_equal_results
     results = [Typed::Success.new("x"), Typed::Success.new("x"), Typed::Success.new("y")]
 
     assert_equal([Typed::Success.new("x"), Typed::Success.new("y")], results.uniq)
+  end
+
+  def test_integer_and_float_payloads_stay_distinct_entries
+    assert_equal(Typed::Success.new(1), Typed::Success.new(1.0))
+    assert_equal(2, [Typed::Success.new(1), Typed::Success.new(1.0)].uniq.size)
+    assert_nil({Typed::Success.new(1) => :found}[Typed::Success.new(1.0)])
+  end
+
+  def test_success_and_failure_with_the_same_value_are_distinct_entries
+    assert_equal(2, [Typed::Success.new(1), Typed::Failure.new(1)].uniq.size)
+    assert_equal(2, Set.new([Typed::Success.new(1), Typed::Failure.new(1)]).size)
   end
 
   def test_works_as_hash_key

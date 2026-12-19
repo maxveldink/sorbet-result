@@ -18,14 +18,24 @@ module Minitest
     # Fails unless result is a Success whose payload equals exp
     def assert_payload(exp, result, msg = nil)
       assert_success(result, msg)
-      assert_equal(exp, result.payload, msg)
+      assert_payload_equal(exp, result.payload, msg)
     end
 
     # Fails unless result is a Failure whose error equals exp
     def assert_error(exp, result, msg = nil)
       assert_failure(result, msg)
-      assert_equal(exp, result.error, msg)
+      assert_payload_equal(exp, result.error, msg)
     end
+
+    # Minitest 6's assert_equal rejects a nil expectation and ignores msg, so route nil through assert_nil.
+    def assert_payload_equal(exp, act, msg)
+      if exp.nil?
+        assert_nil(act, msg)
+      else
+        assert_equal(exp, act, msg)
+      end
+    end
+    private :assert_payload_equal
 
     # Fails if Result is a Success
     def refute_success(result, msg = nil)
