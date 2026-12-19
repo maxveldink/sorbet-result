@@ -48,6 +48,15 @@ class SuccessTest < Minitest::Test
     assert_equal(@success, @success.on_error { raise "Ran on_error block on Success type" })
   end
 
+  # map and map_err come from issue #81: transform a payload or error without re-wrapping it.
+  def test_map_calls_block_with_payload_and_wraps_its_value_in_success
+    assert_equal(Typed::Success.new(7), @success.map { |payload| payload.length })
+  end
+
+  def test_map_err_does_not_call_block_and_returns_self
+    assert_same(@success, @success.map_err { raise "Ran map_err block on Success type" })
+  end
+
   def test_payload_or_returns_payload
     assert_equal("Testing", @success.payload_or(2))
   end

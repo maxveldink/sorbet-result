@@ -51,6 +51,15 @@ class FailureTest < Minitest::Test
     assert_equal("Something bad", captured_error)
   end
 
+  # map and map_err come from issue #81: transform a payload or error without re-wrapping it.
+  def test_map_does_not_call_block_and_returns_self
+    assert_same(@failure, @failure.map { raise "Ran map block on Failure type" })
+  end
+
+  def test_map_err_calls_block_with_error_and_wraps_its_value_in_failure
+    assert_equal(Typed::Failure.new(13), @failure.map_err { |error| error.length })
+  end
+
   def test_payload_or_returns_value
     assert_equal(2, @failure.payload_or(2))
   end

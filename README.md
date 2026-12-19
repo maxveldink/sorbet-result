@@ -129,6 +129,32 @@ res = retrieve_user(user_id)
 
 If the above chain does not fail, the `puts` statement is never run. If the chain does yield a `Failure`, the `puts` block is executed and the `Failure` is ultimately returned.
 
+### Transforming payloads and errors
+
+Use `#map` to transform the payload of a `Typed::Success` into a plain value. Unlike `#and_then`, the block does not need to return a `Typed::Result`; its value is wrapped in a new `Typed::Success` for you. A `Typed::Failure` is returned as is and the block is not run.
+
+```ruby
+# retrieve_user: Typed::Result[User, RetrieveUserError]
+res = retrieve_user(user_id)
+  .map { |user| user.email } # this block will only run if retrieve_user returns a Typed::Success
+
+# The type of `res` is Typed::Result[String, RetrieveUserError]
+```
+
+Use `#map_err` to do the same for the error of a `Typed::Failure`: the block's value is wrapped in a new `Typed::Failure`, and a `Typed::Success` is returned as is. Unlike `#on_error`, which runs a side effect and returns the same `Typed::Failure`, `#map_err` changes the error. This is handy for turning the different errors of a chain into one error type for your caller.
+
+```ruby
+# In this example, retrieve_user and send_notification both return a Typed::Result
+#  retrieve_user: Typed::Result[User, RetrieveUserError]
+#  send_notification: Typed::Result[T::Boolean, SendNotificationError]
+res = retrieve_user(user_id)
+  .and_then { |user| send_notification(user.email) }
+  .map_err { |error| NotifyUserError.new(error.message) } # this block will only run on a Typed::Failure
+
+# The type of `res` is Typed::Result[T::Boolean, NotifyUserError]
+# instead of Typed::Result[T::Boolean, T.any(RetrieveUserError, SendNotificationError)]
+```
+
 ### Testing
 
 We ship with a few Minitest assertions that can be used to easily verify Results.

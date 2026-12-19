@@ -46,6 +46,24 @@ module Typed
 
     sig do
       abstract
+        .type_parameters(:NewPayload)
+        .params(_block: T.proc.params(arg0: Payload).returns(T.type_parameter(:NewPayload)))
+        .returns(Result[T.type_parameter(:NewPayload), Error])
+    end
+    def map(&_block)
+    end
+
+    sig do
+      abstract
+        .type_parameters(:NewError)
+        .params(_block: T.proc.params(arg0: Error).returns(T.type_parameter(:NewError)))
+        .returns(Result[Payload, T.type_parameter(:NewError)])
+    end
+    def map_err(&_block)
+    end
+
+    sig do
+      abstract
         .params(block: T.proc.params(arg0: Error).void)
         .returns(T.self_type)
     end
@@ -115,6 +133,26 @@ module Typed
     end
     def and_then(&block)
       block.call(payload)
+    end
+
+    sig do
+      override
+        .type_parameters(:NewPayload)
+        .params(block: T.proc.params(arg0: Payload).returns(T.type_parameter(:NewPayload)))
+        .returns(Success[T.type_parameter(:NewPayload)])
+    end
+    def map(&block)
+      Success.new(block.call(payload))
+    end
+
+    sig do
+      override
+        .type_parameters(:NewError)
+        .params(_block: T.proc.params(arg0: Error).returns(T.type_parameter(:NewError)))
+        .returns(Success[Payload])
+    end
+    def map_err(&_block)
+      self
     end
 
     sig do
@@ -216,6 +254,26 @@ module Typed
     end
     def and_then(&_block)
       self
+    end
+
+    sig do
+      override
+        .type_parameters(:NewPayload)
+        .params(_block: T.proc.params(arg0: Payload).returns(T.type_parameter(:NewPayload)))
+        .returns(Failure[Error])
+    end
+    def map(&_block)
+      self
+    end
+
+    sig do
+      override
+        .type_parameters(:NewError)
+        .params(block: T.proc.params(arg0: Error).returns(T.type_parameter(:NewError)))
+        .returns(Failure[T.type_parameter(:NewError)])
+    end
+    def map_err(&block)
+      Failure.new(block.call(error))
     end
 
     sig do
