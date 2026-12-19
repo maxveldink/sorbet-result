@@ -29,7 +29,7 @@ module Minitest
 
     # Minitest 6's assert_equal rejects a nil expectation and ignores msg, so route nil through assert_nil.
     def assert_payload_equal(exp, act, msg)
-      if exp.nil?
+      if nil.equal?(exp)
         assert_nil(act, msg)
       else
         assert_equal(exp, act, msg)

@@ -88,4 +88,12 @@ class ResultAssertionsTest < Minitest::Test
     assert_includes(payload_error.message, "custom")
     assert_includes(error_error.message, "custom")
   end
+
+  def test_non_nil_payload_claiming_to_be_nil_still_compares_equal
+    liar = Object.new
+    liar.define_singleton_method(:nil?) { true }
+
+    assert_payload(liar, Typed::Success.new(liar))
+    assert_error(liar, Typed::Failure.new(liar))
+  end
 end
