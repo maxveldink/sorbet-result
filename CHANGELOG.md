@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `Typed::Result#map` and `Typed::Result#map_err` to transform the payload of a `Typed::Success` or the error of a `Typed::Failure` with a block that returns a plain value. Sorbet tracks the new payload or error type, so `map_err` can turn the mixed errors of an `and_then` chain into one error type (#81).
+
 ### Changed
 
 - **BREAKING** Require Ruby `>= 4.0` and `sorbet-runtime` `~> 0.6` in `sorbet-result.gemspec`, and target Ruby `4.0` in `.standard.yml`.

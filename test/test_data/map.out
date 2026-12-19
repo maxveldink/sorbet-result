@@ -1,0 +1,27 @@
+test/test_data/map.rb:65: Expected `Typed::Result[Integer, String]` but found `Typed::Result[String, String]` for method result type https://srb.help/7005
+    65 |    do_something(true).map { |payload| payload.to_s }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Expected `Typed::Result[Integer, String]` for result type of method `test_map_payload_type_must_match_signature`:
+    test/test_data/map.rb:64:
+    64 |  def test_map_payload_type_must_match_signature
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Got `Typed::Result[String, String]` originating from:
+    test/test_data/map.rb:65:
+    65 |    do_something(true).map { |payload| payload.to_s }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Detailed explanation:
+    `String` is not a subtype of `Integer` for covariant type member `Typed::Result::Payload`
+
+test/test_data/map.rb:70: Expected `Typed::Result[Integer, String]` but found `Typed::Result[Integer, Symbol]` for method result type https://srb.help/7005
+    70 |    do_something(true).map_err { |error| error.to_sym }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Expected `Typed::Result[Integer, String]` for result type of method `test_map_err_error_type_must_match_signature`:
+    test/test_data/map.rb:69:
+    69 |  def test_map_err_error_type_must_match_signature
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Got `Typed::Result[Integer, Symbol]` originating from:
+    test/test_data/map.rb:70:
+    70 |    do_something(true).map_err { |error| error.to_sym }
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Detailed explanation:
+    `Symbol` is not a subtype of `String` for covariant type member `Typed::Result::Error`
