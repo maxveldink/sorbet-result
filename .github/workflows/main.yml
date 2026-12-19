@@ -116,7 +116,7 @@ jobs:
           ].each do |path|
             abort "Missing packaged file: #{path}" unless contents.include?(path)
           end
-          forbidden = contents.grep(%r{\A(?:bin|test|spec|features|\.git|\.github)/|\Asorbet-result\.gemspec\z})
+          forbidden = contents.grep(%r{\A(?:bin|test|spec|features|sorbet|\.git|\.github)/|\Asorbet-result\.gemspec\z|\AGemfile|\Amise\.toml\z|\AGEMINI\.md\z})
           abort "Forbidden files in package: #{forbidden.inspect}" unless forbidden.empty?
           puts "Verified #{spec.full_name} metadata and #{contents.size} packaged files"
         RUBY

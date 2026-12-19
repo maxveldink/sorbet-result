@@ -69,4 +69,56 @@ class FailureTest < Minitest::Test
     refute_equal(@failure, Typed::Failure.blank)
     refute_equal(@failure, Typed::Success.new("Something bad"))
   end
+
+  def test_eql_matches_equal_results
+    assert_operator(@failure, :eql?, Typed::Failure.new("Something bad"))
+    refute_operator(@failure, :eql?, Typed::Failure.new("Other"))
+  end
+
+  def test_equal_results_share_a_hash
+    assert_equal(@failure.hash, Typed::Failure.new("Something bad").hash)
+    refute_equal(Typed::Failure.new(1).hash, Typed::Success.new(1).hash)
+  end
+
+  def test_uniq_collapses_equal_results
+    results = [Typed::Failure.new("x"), Typed::Failure.new("x"), Typed::Failure.new("y")]
+
+    assert_equal([Typed::Failure.new("x"), Typed::Failure.new("y")], results.uniq)
+  end
+
+  def test_works_as_hash_key
+    lookup = {Typed::Failure.new("x") => :found}
+
+    assert_equal(:found, lookup[Typed::Failure.new("x")])
+    assert_nil(lookup[Typed::Success.new("x")])
+  end
+
+  def test_set_deduplicates_equal_results
+    assert_equal(1, Set.new([Typed::Failure.new("x"), Typed::Failure.new("x")]).size)
+  end
+
+  def test_is_frozen
+    assert_predicate(@failure, :frozen?)
+    assert_raises(FrozenError) { @failure.instance_variable_set(:@error, "Changed") }
+    assert_equal("Something bad", @failure.error)
+  end
+
+  def test_payload_error_exposes_the_failure
+    error = assert_raises(Typed::NoPayloadOnFailureError) { @failure.payload }
+
+    assert_same(@failure, error.failure)
+  end
+
+  def test_payload_error_has_no_cause_for_non_exception_errors
+    error = assert_raises(Typed::NoPayloadOnFailureError) { @failure.payload }
+
+    assert_nil(error.cause)
+  end
+
+  def test_payload_error_chains_exception_errors_as_cause
+    original = ArgumentError.new("bad input")
+    error = assert_raises(Typed::NoPayloadOnFailureError) { Typed::Failure.new(original).payload }
+
+    assert_same(original, error.cause)
+  end
 end

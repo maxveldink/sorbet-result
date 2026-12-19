@@ -94,7 +94,7 @@ end
 
 ### Chaining
 
-`Typed::Result` supports chaining, so you can chain together methods that return `Typed::Result`s using.
+`Typed::Result` supports chaining, so you can chain together methods that return `Typed::Result`s.
 
 To do so, use the `#and_then` method to transform the payload of a `Typed::Success` into another `Typed::Result`, or return a `Typed::Failure` as is.
 
@@ -120,7 +120,7 @@ You can also use the `#on_error` chain to take an action only on failure, such a
 
 ```ruby
 # In this example, retrieve_user and send_notification both return a Typed::Result
-#  retrieve_user: Typed::Result[User, RetrieveUserError
+#  retrieve_user: Typed::Result[User, RetrieveUserError]
 #  send_notification: Typed::Result[T::Boolean, SendNotificationError]
 res = retrieve_user(user_id)
   .and_then { |user| send_notification(user.email) } # this block will only run if retrieve_user returns a Typed::Success
@@ -153,6 +153,14 @@ res = retrieve_user(user_id)
 
 # The type of `res` is Typed::Result[T::Boolean, NotifyUserError]
 # instead of Typed::Result[T::Boolean, T.any(RetrieveUserError, SendNotificationError)]
+```
+
+### Runtime type checks
+
+Every method signature in this gem is marked `.checked(:tests)`, so Sorbet only verifies them at runtime when you opt in. In production they cost nothing. To check them in your own test suite, add this to your test helper:
+
+```ruby
+T::Configuration.enable_checking_for_sigs_marked_checked_tests
 ```
 
 ### Testing
@@ -224,13 +232,13 @@ Our caller doesn't need to guess which errors to rescue from (or doesn't need to
 
 Development and quality tooling (Standard, Sorbet, Spoom, and Tapioca RBI generation) target Ruby 4.0.10 as pinned in `.ruby-version` and `mise.toml`, and the gem requires Ruby 4.0 or newer.
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to run Rubocop and the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake` to run Standard and the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
 To install this gem onto your local machine, run `bundle exec rake install`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/maxveldink/sorbet-result. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/maxveldink/sorbet-result/blob/master/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/maxveldink/sorbet-result. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/maxveldink/sorbet-result/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -238,7 +246,7 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in this project's codebase, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/maxveldink/sorbet-result/blob/master/CODE_OF_CONDUCT.md).
+Everyone interacting in this project's codebase, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/maxveldink/sorbet-result/blob/main/CODE_OF_CONDUCT.md).
 
 ## Sponsorships
 

@@ -6,7 +6,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Max VelDink"]
   spec.email = ["maxveldink@gmail.com"]
 
-  spec.summary = "Adds T::Result to sorbet-runtime, which is a basic, strongly-typed monad"
+  spec.summary = "Adds Typed::Result to sorbet-runtime, which is a basic, strongly-typed monad"
   spec.homepage = "https://github.com/maxveldink/sorbet-result"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0"
@@ -18,15 +18,7 @@ Gem::Specification.new do |spec|
   spec.metadata["source_code_uri"] = spec.homepage
   spec.metadata["changelog_uri"] = "https://github.com/maxveldink/sorbet-result/blob/main/CHANGELOG.md"
 
-  # Specify which files should be added to the gem when it is released.
-  # The `git ls-files -z` loads the files in the RubyGem that have been added into git.
-  spec.files = Dir.chdir(__dir__) do
-    `git ls-files -z`.split("\x0").reject do |f|
-      (f == __FILE__) || f.match(%r{\A(?:(?:bin|test|spec|features)/|\.(?:git|travis|circleci)|appveyor)})
-    end
-  end
-  spec.bindir = "exe"
-  spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
+  spec.files = Dir.glob("lib/**/*.rb", base: __dir__) + %w[README.md CHANGELOG.md LICENSE.txt]
   spec.require_paths = ["lib"]
 
   spec.add_runtime_dependency "sorbet-runtime", "~> 0.6"

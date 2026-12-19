@@ -66,4 +66,37 @@ class SuccessTest < Minitest::Test
     refute_equal(@success, Typed::Success.blank)
     refute_equal(@success, Typed::Failure.new("Testing"))
   end
+
+  def test_eql_matches_equal_results
+    assert_operator(@success, :eql?, Typed::Success.new("Testing"))
+    refute_operator(@success, :eql?, Typed::Success.new("Other"))
+  end
+
+  def test_equal_results_share_a_hash
+    assert_equal(@success.hash, Typed::Success.new("Testing").hash)
+    refute_equal(Typed::Success.new(1).hash, Typed::Failure.new(1).hash)
+  end
+
+  def test_uniq_collapses_equal_results
+    results = [Typed::Success.new("x"), Typed::Success.new("x"), Typed::Success.new("y")]
+
+    assert_equal([Typed::Success.new("x"), Typed::Success.new("y")], results.uniq)
+  end
+
+  def test_works_as_hash_key
+    lookup = {Typed::Success.new("x") => :found}
+
+    assert_equal(:found, lookup[Typed::Success.new("x")])
+    assert_nil(lookup[Typed::Failure.new("x")])
+  end
+
+  def test_set_deduplicates_equal_results
+    assert_equal(1, Set.new([Typed::Success.new("x"), Typed::Success.new("x")]).size)
+  end
+
+  def test_is_frozen
+    assert_predicate(@success, :frozen?)
+    assert_raises(FrozenError) { @success.instance_variable_set(:@payload, "Changed") }
+    assert_equal("Testing", @success.payload)
+  end
 end

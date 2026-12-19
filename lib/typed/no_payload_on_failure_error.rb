@@ -6,8 +6,12 @@ module Typed
   class NoPayloadOnFailureError < StandardError
     extend T::Sig
 
-    sig { params(failure: Failure[T.untyped]).void }
+    sig { returns(Failure[T.untyped]).checked(:tests) }
+    attr_reader :failure
+
+    sig { params(failure: Failure[T.untyped]).void.checked(:tests) }
     def initialize(failure)
+      @failure = failure
       super(
         "Attempted to access `payload` from a Failure Result. " \
         "You were probably expecting a Success Result. " \

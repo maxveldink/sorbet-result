@@ -27,4 +27,50 @@ class ResultAssertionsTest < Minitest::Test
     assert_error("Test Error", @failure)
     refute_error("Error", @failure)
   end
+
+  def test_assert_payload_fails_on_a_failure
+    error = assert_raises(Minitest::Assertion) { assert_payload("Test Payload", @failure) }
+
+    assert_match(/Expected .*Failure/, error.message)
+  end
+
+  def test_refute_payload_fails_on_a_failure
+    assert_raises(Minitest::Assertion) { refute_payload("Payload", @failure) }
+  end
+
+  def test_assert_error_fails_on_a_success
+    error = assert_raises(Minitest::Assertion) { assert_error("Test Error", @success) }
+
+    assert_match(/Expected .*Success/, error.message)
+  end
+
+  def test_refute_error_fails_on_a_success
+    assert_raises(Minitest::Assertion) { refute_error("Error", @success) }
+  end
+
+  def test_payload_and_error_assertions_fail_on_a_mismatch
+    assert_raises(Minitest::Assertion) { assert_payload("Other", @success) }
+    assert_raises(Minitest::Assertion) { refute_payload("Test Payload", @success) }
+    assert_raises(Minitest::Assertion) { assert_error("Other", @failure) }
+    assert_raises(Minitest::Assertion) { refute_error("Test Error", @failure) }
+  end
+
+  def test_every_assertion_accepts_a_custom_message
+    {
+      -> { assert_success(@failure, "custom") } => "custom",
+      -> { assert_failure(@success, "custom") } => "custom",
+      -> { refute_success(@success, "custom") } => "custom",
+      -> { refute_failure(@failure, "custom") } => "custom",
+      -> { assert_payload("Other", @success, "custom") } => "custom",
+      -> { refute_payload("Test Payload", @success, "custom") } => "custom",
+      -> { assert_error("Other", @failure, "custom") } => "custom",
+      -> { refute_error("Test Error", @failure, "custom") } => "custom",
+      -> { assert_payload("Test Payload", @failure, "custom") } => "custom",
+      -> { assert_error("Test Error", @success, "custom") } => "custom"
+    }.each do |assertion, message|
+      error = assert_raises(Minitest::Assertion, &assertion)
+
+      assert_includes(error.message, message)
+    end
+  end
 end

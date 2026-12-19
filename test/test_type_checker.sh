@@ -21,6 +21,18 @@ normalize() {
       print
       next
     }
+    /^[[:space:]]*\.\/lib\/typed\/[a-z_]+\.rb:[0-9]+:/ {
+      sub(/\.rb:[0-9]+:/, ".rb:<line>:")
+      in_lib = 2
+      print
+      next
+    }
+    in_lib == 2 {
+      sub(/^[[:space:]]*[0-9]+ \|/, "    <line> |")
+      in_lib = 0
+      print
+      next
+    }
     { print }
   '
 }
